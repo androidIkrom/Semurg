@@ -5,7 +5,9 @@
 // Static bundle root: web/public/data/  (generated, gitignored; built in CI by
 //   `python -m semurg.export --out web/public/data`)
 // All JSON is UTF-8, no BOM. Dates: ISO 8601 strings; months: "YYYY-MM".
-// Shard of an id: shardOf(id) = fnv1a32(id) % SHARDS, SHARDS = manifest.shards (64).
+// Shard of an id: fnv1a32 over the UTF-8 bytes of the full id string ("person:0012345"),
+//   offset 2166136261, prime 16777619, unsigned 32-bit, then % manifest.shards (64).
+// Routes take the full object id: /obyekt/case/case:A1 (URL-encode it).
 //
 // Files:
 //   manifest.json                         Manifest

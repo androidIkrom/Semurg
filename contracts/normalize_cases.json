@@ -1,33 +1,153 @@
 {
   "_doc": "Shared cases for normalize(). Python (platform/semurg/normalize.py) and TypeScript (web/src/lib/normalize.ts) must both pass all of them. Owner: coordinator.",
   "cases": [
-    { "in": "Şerzod Karimov", "out": "serzodkarimov" },
-    { "in": "Sherzod Karimov", "out": "serzodkarimov" },
-    { "in": "Шерзод Каримов", "out": "serzodkarimov" },
-    { "in": "Ötkir", "out": "otkir" },
-    { "in": "O'tkir", "out": "otkir" },
-    { "in": "Oʻtkir", "out": "otkir" },
-    { "in": "O‘tkir", "out": "otkir" },
-    { "in": "Ўткир", "out": "otkir" },
-    { "in": "Ğayrat", "out": "gayrat" },
-    { "in": "G'ayrat", "out": "gayrat" },
-    { "in": "Ғайрат", "out": "gayrat" },
-    { "in": "Çilonzor", "out": "cilonzor" },
-    { "in": "Chilonzor", "out": "cilonzor" },
-    { "in": "Чилонзор", "out": "cilonzor" },
-    { "in": "Maʼruf", "out": "maruf" },
-    { "in": "Qodirov", "out": "qodirov" },
-    { "in": "Қодиров", "out": "qodirov" },
-    { "in": "Hasan", "out": "hasan" },
-    { "in": "Ҳасан", "out": "hasan" },
-    { "in": "+998 90 123-45-67", "out": "998901234567" },
-    { "in": "01 A 123 BC", "out": "01a123bc" },
-    { "in": "8600 1234 5678 9012", "out": "8600123456789012" },
-    { "in": "  Yunusobod  tumani ", "out": "yunusobodtumani" }
+    {
+      "in": "Şerzod Karimov",
+      "out": "serzodkarimov"
+    },
+    {
+      "in": "Sherzod Karimov",
+      "out": "serzodkarimov"
+    },
+    {
+      "in": "Шерзод Каримов",
+      "out": "serzodkarimov"
+    },
+    {
+      "in": "Ötkir",
+      "out": "otkir"
+    },
+    {
+      "in": "O'tkir",
+      "out": "otkir"
+    },
+    {
+      "in": "Oʻtkir",
+      "out": "otkir"
+    },
+    {
+      "in": "O‘tkir",
+      "out": "otkir"
+    },
+    {
+      "in": "Ўткир",
+      "out": "otkir"
+    },
+    {
+      "in": "Ğayrat",
+      "out": "gayrat"
+    },
+    {
+      "in": "G'ayrat",
+      "out": "gayrat"
+    },
+    {
+      "in": "Ғайрат",
+      "out": "gayrat"
+    },
+    {
+      "in": "Çilonzor",
+      "out": "cilonzor"
+    },
+    {
+      "in": "Chilonzor",
+      "out": "cilonzor"
+    },
+    {
+      "in": "Чилонзор",
+      "out": "cilonzor"
+    },
+    {
+      "in": "Maʼruf",
+      "out": "maruf"
+    },
+    {
+      "in": "Qodirov",
+      "out": "qodirov"
+    },
+    {
+      "in": "Қодиров",
+      "out": "qodirov"
+    },
+    {
+      "in": "Hasan",
+      "out": "hasan"
+    },
+    {
+      "in": "Ҳасан",
+      "out": "hasan"
+    },
+    {
+      "in": "+998 90 123-45-67",
+      "out": "998901234567"
+    },
+    {
+      "in": "01 A 123 BC",
+      "out": "01a123bc"
+    },
+    {
+      "in": "8600 1234 5678 9012",
+      "out": "8600123456789012"
+    },
+    {
+      "in": "  Yunusobod  tumani ",
+      "out": "yunusobodtumani"
+    },
+    {
+      "in": "Ёқубов",
+      "out": "yoqubov"
+    },
+    {
+      "in": "Юлдуз",
+      "out": "yulduz"
+    },
+    {
+      "in": "Яшнобод",
+      "out": "yasnobod"
+    },
+    {
+      "in": "Yashnobod",
+      "out": "yasnobod"
+    },
+    {
+      "in": "Хоразм",
+      "out": "xorazm"
+    },
+    {
+      "in": "Олмазор",
+      "out": "olmazor"
+    },
+    {
+      "in": "Маъруф",
+      "out": "maruf"
+    },
+    {
+      "in": "Цех",
+      "out": "tsex"
+    },
+    {
+      "in": "Ерганов",
+      "out": "erganov"
+    },
+    {
+      "in": "Йўлдош",
+      "out": "yoldos"
+    }
   ],
   "searchKey": [
-    { "in": "Şerzod", "key": "se" },
-    { "in": "Ш", "key": "s_" },
-    { "in": "01 A 123 BC", "key": "01" }
-  ]
+    {
+      "in": "Şerzod",
+      "key": "se"
+    },
+    {
+      "in": "Ш",
+      "key": "s_"
+    },
+    {
+      "in": "01 A 123 BC",
+      "key": "01"
+    }
+  ],
+  "_cyrillic_map": "а a, б b, в v, г g, д d, е e, ё yo, ж j, з z, и i, й y, к k, л l, м m, н n, о o, п p, р r, с s, т t, у u, ф f, х x, ц ts, ч ch, ш sh, щ sh, ъ (removed), ы i, ь (removed), э e, ю yu, я ya, ў o', қ q, ғ g', ҳ h. Then the Latin rules (o' -> o, g' -> g, sh -> s, ch -> c, apostrophes removed).",
+  "_shard": "shardOf(id) = fnv1a32 over the UTF-8 bytes of the full id string (e.g. 'person:0012345'), offset 2166136261, prime 16777619, unsigned 32-bit, then % manifest.shards."
 }

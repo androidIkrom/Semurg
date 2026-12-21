@@ -5,7 +5,15 @@
 // Static bundle root: web/public/data/  (generated, gitignored; built in CI by
 //   `python -m semurg.export --out web/public/data`)
 // All JSON is UTF-8, no BOM. Dates: ISO 8601 strings; months: "YYYY-MM".
-// Shard of an id: shardOf(id) = fnv1a32(id) % SHARDS, SHARDS = manifest.shards (64).
+// Compression: objects/<shard>, links/<shard>, events/<shard> and search/<key> are stored gzipped as
+//   `.json.gz` at every scale (deterministic: gzip mtime 0, no file name). Readers fetch the bytes, check the gzip
+//   magic 1f 8b, and if present decompress with DecompressionStream("gzip"); if a server already decoded them
+//   (no magic), parse as is. Every other file stays plain `.json` / `.geojson`.
+// Budgets: --scale full = full sizes in docs/product/semurg-spec.md (100,000 persons); compressed bundle at most
+//   250 MB, every single file at most 5 MB compressed; export under 10 minutes and under 2.5 GB RAM.
+// Shard of an id: fnv1a32 over the UTF-8 bytes of the full id string ("person:0012345"),
+//   offset 2166136261, prime 16777619, unsigned 32-bit, then % manifest.shards (64).
+// Routes take the full object id: /obyekt/case/case:A1 (URL-encode it).
 //
 // Files:
 //   manifest.json                         Manifest
@@ -16,11 +24,13 @@
 //   geo/districts.geojson                 FeatureCollection, properties.id = District.id
 //   sources.json                          SourceInfo[]
 //   er_stats.json                         EntityResolutionStats
-//   objects/<shard>.json                  Record<id, OntologyObject>
-//   links/<shard>.json                    Record<id, Link[]>        (both directions stored)
-//   events/<shard>.json                   Record<id, TimelineEvent[]> (sorted by time asc)
-//   search/<key>.json                     SearchHit[]  key = searchKey(first 2 normalized chars)
-//   cases/index.json                      CaseSummary[]
+//   objects/<shard>.json.gz                Record<id, OntologyObject>
+//   links/<shard>.json.gz                  Record<id, Link[]>        (both directions stored)
+//   events/<shard>.json.gz                 Record<id, TimelineEvent[]> (sorted by time asc)
+//   search/<key>.json.gz                   SearchHit[]  key = searchKey(first 2 normalized chars)
+//   cases/index.json                      CaseSummary[]  recent cases only: opened in the last 90 days, plus every case
+//                                         with linkedCaseIds, plus scenario cases (under 2 MB)
+//   cases/regions/<regionId>.json         CaseSummary[]  every case of that region (loaded when the list filters by region)
 //   incidents/<regionId>.json             Incident[]   (map points)
 //   stats/national.json                   SeriesSet
 //   stats/regions/<regionId>.json         SeriesSet
@@ -38,7 +48,9 @@
 //   lowercase; map 1995 and 2026 alphabets together (o' oʻ o‘ ö -> o, g' gʻ g‘ ğ -> g, sh ş -> s,
 //   ch ç -> c, ʼ ' ` removed); transliterate Cyrillic to Latin first (ш->sh, ч->ch, ў->o', ғ->g', қ->q, ҳ->h, ...);
 //   strip spaces and punctuation from phones, plates and cards.
-//   searchKey(s) = first 2 chars of normalize(s), padded with "_" when shorter.
+//   searchKey(s): see `_searchKey` in contracts/normalize_cases.json (text: first 2 chars; digits: 998 stripped from
+//   12-digit phones, cards key on the first 8 digits, other numbers on the first 4).
+//   manifest.shards is 64 for --scale small and may be 128 for --scale full: readers must use manifest.shards, never a constant.
 //   S1 ships the reference implementation in platform/semurg/normalize.py; S2 ports it to
 //   web/src/lib/normalize.ts and both run the shared cases in contracts/normalize_cases.json.
 
@@ -68,7 +80,7 @@ export interface Manifest {
   generatedAt: Iso;
   seed: number;
   synthetic: true;
-  shards: number;           // 64
+  shards: number;           // 64 (small) or 128 (full); always read it
   counts: Partial<Record<ObjectType, number>> & { links: number; events: number };
   months: { first: Month; last: Month };     // aggregate history range
   forecastMonths: Month[];                    // e.g. ["2026-12","2027-01","2027-02"]
@@ -116,6 +128,9 @@ export interface Link {
   id: string;
   from: string; to: string;  // object ids
   type: LinkType;
+  dir: "out" | "in";        // "out": `from` is the subject of `type` (person owns vehicle).
+                             // "in": reversed copy stored under the other end (vehicle <- owns <- person);
+                             // its id = original id + ":r". UI labels by (type, dir): owns/out "egalik qiladi", owns/in "egasi".
   toType: ObjectType;        // type of `to`, for UI grouping without loading it
   toLabel: string;
   weight: number;            // count or strength

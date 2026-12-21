@@ -1,0 +1,2628 @@
+{
+ "regions": [
+  {
+   "id": "TK",
+   "name": "Toşkent şahri",
+   "population": 3095000,
+   "center": [
+    41.3111,
+    69.2797
+   ]
+  },
+  {
+   "id": "QR",
+   "name": "Qoraqalpoğiston Respublikasi",
+   "population": 2000000,
+   "center": [
+    43.3167,
+    59.052
+   ]
+  },
+  {
+   "id": "AN",
+   "name": "Andijon viloyati",
+   "population": 3420100,
+   "center": [
+    40.7312,
+    72.3043
+   ]
+  },
+  {
+   "id": "BU",
+   "name": "Buxoro viloyati",
+   "population": 2000000,
+   "center": [
+    40.1932,
+    63.6357
+   ]
+  },
+  {
+   "id": "FA",
+   "name": "Farğona viloyati",
+   "population": 4000000,
+   "center": [
+    40.4558,
+    71.2179
+   ]
+  },
+  {
+   "id": "JI",
+   "name": "Jizzax viloyati",
+   "population": 1480000,
+   "center": [
+    40.3841,
+    67.5467
+   ]
+  },
+  {
+   "id": "NG",
+   "name": "Namangan viloyati",
+   "population": 2999900,
+   "center": [
+    41.0963,
+    71.3326
+   ]
+  },
+  {
+   "id": "NW",
+   "name": "Navoiy viloyati",
+   "population": 1060000,
+   "center": [
+    41.6241,
+    64.2045
+   ]
+  },
+  {
+   "id": "QA",
+   "name": "Qaşqadaryo viloyati",
+   "population": 3569900,
+   "center": [
+    38.7339,
+    66.14
+   ]
+  },
+  {
+   "id": "SA",
+   "name": "Samarqand viloyati",
+   "population": 4200100,
+   "center": [
+    39.9498,
+    66.452
+   ]
+  },
+  {
+   "id": "SI",
+   "name": "Sirdaryo viloyati",
+   "population": 910000,
+   "center": [
+    40.5822,
+    68.6268
+   ]
+  },
+  {
+   "id": "SU",
+   "name": "Surxondaryo viloyati",
+   "population": 2830000,
+   "center": [
+    38.1107,
+    67.5893
+   ]
+  },
+  {
+   "id": "TO",
+   "name": "Toşkent viloyati",
+   "population": 3010100,
+   "center": [
+    41.2386,
+    69.8688
+   ]
+  },
+  {
+   "id": "XO",
+   "name": "Xorazm viloyati",
+   "population": 1980100,
+   "center": [
+    41.2515,
+    60.8075
+   ]
+  }
+ ],
+ "districts": [
+  {
+   "id": "AN-andijon",
+   "regionId": "AN",
+   "name": "Andijon tumani",
+   "population": 202900,
+   "center": [
+    40.7985,
+    72.444
+   ],
+   "gbName": "Andijan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "AN-andijon-sh",
+   "regionId": "AN",
+   "name": "Andijon şahri",
+   "population": 470000,
+   "center": [
+    40.8089,
+    72.3277
+   ],
+   "gbName": "Andijan city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "AN-asaka",
+   "regionId": "AN",
+   "name": "Asaka tumani",
+   "population": 242600,
+   "center": [
+    40.6788,
+    72.2152
+   ],
+   "gbName": "Asaka",
+   "polygon": "adm2"
+  },
+  {
+   "id": "AN-baliqci",
+   "regionId": "AN",
+   "name": "Baliqçi tumani",
+   "population": 241300,
+   "center": [
+    40.8594,
+    71.878
+   ],
+   "gbName": "Balikchi",
+   "polygon": "adm2"
+  },
+  {
+   "id": "AN-boz",
+   "regionId": "AN",
+   "name": "Böz tumani",
+   "population": 198900,
+   "center": [
+    40.715,
+    71.903
+   ],
+   "gbName": "Boz",
+   "polygon": "adm2"
+  },
+  {
+   "id": "AN-buloqbosi",
+   "regionId": "AN",
+   "name": "Buloqboşi tumani",
+   "population": 215000,
+   "center": [
+    40.6384,
+    72.4864
+   ],
+   "gbName": "Bulakbashi",
+   "polygon": "adm2"
+  },
+  {
+   "id": "AN-izboskan",
+   "regionId": "AN",
+   "name": "Izboskan tumani",
+   "population": 177600,
+   "center": [
+    40.9278,
+    72.2472
+   ],
+   "gbName": "Izboskan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "AN-jalaquduq",
+   "regionId": "AN",
+   "name": "Jalaquduq tumani",
+   "population": 230200,
+   "center": [
+    40.7483,
+    72.6175
+   ],
+   "gbName": "Djalalkuduk",
+   "polygon": "adm2"
+  },
+  {
+   "id": "AN-marhamat",
+   "regionId": "AN",
+   "name": "Marhamat tumani",
+   "population": 177800,
+   "center": [
+    40.5239,
+    72.2818
+   ],
+   "gbName": "Markhamat",
+   "polygon": "adm2"
+  },
+  {
+   "id": "AN-oltinkol",
+   "regionId": "AN",
+   "name": "Oltinköl tumani",
+   "population": 191600,
+   "center": [
+    40.8125,
+    72.1644
+   ],
+   "gbName": "Altinkul",
+   "polygon": "adm2"
+  },
+  {
+   "id": "AN-paxtaobod",
+   "regionId": "AN",
+   "name": "Paxtaobod tumani",
+   "population": 196700,
+   "center": [
+    40.9812,
+    72.3415
+   ],
+   "gbName": "Paxtaabad",
+   "polygon": "adm2"
+  },
+  {
+   "id": "AN-qorgontepa",
+   "regionId": "AN",
+   "name": "Qörğontepa tumani",
+   "population": 247500,
+   "center": [
+    40.7935,
+    72.9216
+   ],
+   "gbName": "Kurgantepa",
+   "polygon": "adm2"
+  },
+  {
+   "id": "AN-sahrixon",
+   "regionId": "AN",
+   "name": "Şahrixon tumani",
+   "population": 188600,
+   "center": [
+    40.7374,
+    72.0481
+   ],
+   "gbName": "Shakhrixan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "AN-ulugnor",
+   "regionId": "AN",
+   "name": "Uluğnor tumani",
+   "population": 178200,
+   "center": [
+    40.7763,
+    71.6971
+   ],
+   "gbName": "Ulugnar",
+   "polygon": "adm2"
+  },
+  {
+   "id": "AN-xojaobod",
+   "regionId": "AN",
+   "name": "Xöjaobod tumani",
+   "population": 216200,
+   "center": [
+    40.6429,
+    72.6372
+   ],
+   "gbName": "Khadjaabad",
+   "polygon": "adm2"
+  },
+  {
+   "id": "AN-xonobod-sh",
+   "regionId": "AN",
+   "name": "Xonobod şahri",
+   "population": 45000,
+   "center": [
+    40.8253,
+    72.9848
+   ],
+   "gbName": "Khanabad city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "BU-buxoro",
+   "regionId": "BU",
+   "name": "Buxoro tumani",
+   "population": 166700,
+   "center": [
+    39.5812,
+    64.6411
+   ],
+   "gbName": "Bukhara",
+   "polygon": "adm2"
+  },
+  {
+   "id": "BU-buxoro-sh",
+   "regionId": "BU",
+   "name": "Buxoro şahri",
+   "population": 290000,
+   "center": [
+    39.7102,
+    64.4119
+   ],
+   "gbName": "Bukhara city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "BU-gijduvon",
+   "regionId": "BU",
+   "name": "Ğijduvon tumani",
+   "population": 159200,
+   "center": [
+    40.4374,
+    64.8889
+   ],
+   "gbName": "Gijduvan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "BU-jondor",
+   "regionId": "BU",
+   "name": "Jondor tumani",
+   "population": 136400,
+   "center": [
+    39.9277,
+    63.623
+   ],
+   "gbName": "Jondor",
+   "polygon": "adm2"
+  },
+  {
+   "id": "BU-kogon",
+   "regionId": "BU",
+   "name": "Kogon tumani",
+   "population": 159400,
+   "center": [
+    39.6983,
+    64.5822
+   ],
+   "gbName": "Kagan city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "BU-kogon-sh",
+   "regionId": "BU",
+   "name": "Kogon şahri",
+   "population": 65000,
+   "center": [
+    39.6765,
+    64.5447
+   ],
+   "gbName": "Kagan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "BU-olot",
+   "regionId": "BU",
+   "name": "Olot tumani",
+   "population": 146400,
+   "center": [
+    39.1909,
+    64.1294
+   ],
+   "gbName": "Alat",
+   "polygon": "adm2"
+  },
+  {
+   "id": "BU-pesku",
+   "regionId": "BU",
+   "name": "Peşku tumani",
+   "population": 97500,
+   "center": [
+    40.6847,
+    63.2538
+   ],
+   "gbName": "Peshku",
+   "polygon": "adm2"
+  },
+  {
+   "id": "BU-qorakol",
+   "regionId": "BU",
+   "name": "Qoraköl tumani",
+   "population": 100600,
+   "center": [
+    39.8519,
+    62.9726
+   ],
+   "gbName": "Karakul",
+   "polygon": "adm2"
+  },
+  {
+   "id": "BU-qorovulbozor",
+   "regionId": "BU",
+   "name": "Qorovulbozor tumani",
+   "population": 211000,
+   "center": [
+    39.3842,
+    64.7974
+   ],
+   "gbName": "Karaulbazar",
+   "polygon": "adm2"
+  },
+  {
+   "id": "BU-romitan",
+   "regionId": "BU",
+   "name": "Romitan tumani",
+   "population": 141400,
+   "center": [
+    40.6666,
+    62.5679
+   ],
+   "gbName": "Rаmitan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "BU-sofirkon",
+   "regionId": "BU",
+   "name": "Şofirkon tumani",
+   "population": 158600,
+   "center": [
+    40.4507,
+    64.2044
+   ],
+   "gbName": "Shafirkan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "BU-vobkent",
+   "regionId": "BU",
+   "name": "Vobkent tumani",
+   "population": 167800,
+   "center": [
+    39.931,
+    64.5245
+   ],
+   "gbName": "Vabkent",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-bagdod",
+   "regionId": "FA",
+   "name": "Bağdod tumani",
+   "population": 223500,
+   "center": [
+    40.4971,
+    71.231
+   ],
+   "gbName": "Bagdad",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-besariq",
+   "regionId": "FA",
+   "name": "Beşariq tumani",
+   "population": 207900,
+   "center": [
+    40.3635,
+    70.6068
+   ],
+   "gbName": "Besharik",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-buvayda",
+   "regionId": "FA",
+   "name": "Buvayda tumani",
+   "population": 206700,
+   "center": [
+    40.6503,
+    71.1092
+   ],
+   "gbName": "Buvayda",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-dangara",
+   "regionId": "FA",
+   "name": "Dangʼara tumani",
+   "population": 188500,
+   "center": [
+    40.6262,
+    70.8148
+   ],
+   "gbName": "Dangara",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-fargona",
+   "regionId": "FA",
+   "name": "Farğona tumani",
+   "population": 196700,
+   "center": [
+    40.3206,
+    71.7314
+   ],
+   "gbName": "Fergana",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-fargona-sh",
+   "regionId": "FA",
+   "name": "Farğona şahri",
+   "population": 300000,
+   "center": [
+    40.3898,
+    71.8049
+   ],
+   "gbName": "Fergana city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-furqat",
+   "regionId": "FA",
+   "name": "Furqat tumani",
+   "population": 186600,
+   "center": [
+    40.5021,
+    70.7661
+   ],
+   "gbName": "Furkat",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-margilon-sh",
+   "regionId": "FA",
+   "name": "Marğilon şahri",
+   "population": 240000,
+   "center": [
+    40.4839,
+    71.7255
+   ],
+   "gbName": "Margilan city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-oltiariq",
+   "regionId": "FA",
+   "name": "Oltiariq tumani",
+   "population": 232600,
+   "center": [
+    40.4953,
+    71.4575
+   ],
+   "gbName": "Altiarik",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-ozbekiston",
+   "regionId": "FA",
+   "name": "Özbekiston tumani",
+   "population": 232100,
+   "center": [
+    40.3397,
+    70.8595
+   ],
+   "gbName": "Uzbekistan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-qoqon-sh",
+   "regionId": "FA",
+   "name": "Qöqon şahri",
+   "population": 260000,
+   "center": [
+    40.5302,
+    70.9318
+   ],
+   "gbName": "Kokand city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-qostepa",
+   "regionId": "FA",
+   "name": "Qöştepa tumani",
+   "population": 204100,
+   "center": [
+    40.5364,
+    71.6
+   ],
+   "gbName": "Kushtepa",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-quva",
+   "regionId": "FA",
+   "name": "Quva tumani",
+   "population": 175900,
+   "center": [
+    40.5314,
+    72.0392
+   ],
+   "gbName": "Kuva",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-quvasoy-sh",
+   "regionId": "FA",
+   "name": "Quvasoy şahri",
+   "population": 95000,
+   "center": [
+    40.3289,
+    71.9429
+   ],
+   "gbName": "Kuvasay city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-riston",
+   "regionId": "FA",
+   "name": "Rişton tumani",
+   "population": 206200,
+   "center": [
+    40.3871,
+    71.2407
+   ],
+   "gbName": "Rishtan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-sox",
+   "regionId": "FA",
+   "name": "Söx tumani",
+   "population": 236000,
+   "center": [
+    40.0469,
+    71.0731
+   ],
+   "gbName": "Sokh",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-tosloq",
+   "regionId": "FA",
+   "name": "Toşloq tumani",
+   "population": 197100,
+   "center": [
+    40.5363,
+    71.8248
+   ],
+   "gbName": "Tashlak",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-uckoprik",
+   "regionId": "FA",
+   "name": "Uçköprik tumani",
+   "population": 214000,
+   "center": [
+    40.5106,
+    71.0385
+   ],
+   "gbName": "Uchkuprik",
+   "polygon": "adm2"
+  },
+  {
+   "id": "FA-yozyovon",
+   "regionId": "FA",
+   "name": "Yozyovon tumani",
+   "population": 197100,
+   "center": [
+    40.661,
+    71.7216
+   ],
+   "gbName": "Yazyavan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "JI-arnasoy",
+   "regionId": "JI",
+   "name": "Arnasoy tumani",
+   "population": 99000,
+   "center": [
+    40.5499,
+    67.7926
+   ],
+   "gbName": "Arnasay",
+   "polygon": "adm2"
+  },
+  {
+   "id": "JI-baxmal",
+   "regionId": "JI",
+   "name": "Baxmal tumani",
+   "population": 128600,
+   "center": [
+    39.7023,
+    67.8243
+   ],
+   "gbName": "Bakhmal",
+   "polygon": "adm2"
+  },
+  {
+   "id": "JI-dostlik",
+   "regionId": "JI",
+   "name": "Döstlik tumani",
+   "population": 127600,
+   "center": [
+    40.4758,
+    68.0674
+   ],
+   "gbName": "Dustlik",
+   "polygon": "adm2"
+  },
+  {
+   "id": "JI-foris",
+   "regionId": "JI",
+   "name": "Foriş tumani",
+   "population": 49300,
+   "center": [
+    40.6603,
+    67.2747
+   ],
+   "gbName": "Farish",
+   "polygon": "adm2"
+  },
+  {
+   "id": "JI-gallaorol",
+   "regionId": "JI",
+   "name": "Ğallaorol tumani",
+   "population": 120000,
+   "center": [
+    39.988,
+    67.3757
+   ],
+   "gbName": "Gallyaaral",
+   "polygon": "adm2"
+  },
+  {
+   "id": "JI-jizzax-sh",
+   "regionId": "JI",
+   "name": "Jizzax şahri",
+   "population": 185000,
+   "center": [
+    40.0835,
+    67.819
+   ],
+   "gbName": "Dzhizak city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "JI-mirzacol",
+   "regionId": "JI",
+   "name": "Mirzaçöl tumani",
+   "population": 127100,
+   "center": [
+    40.6776,
+    68.0745
+   ],
+   "gbName": "Mirzachul",
+   "polygon": "adm2"
+  },
+  {
+   "id": "JI-paxtakor",
+   "regionId": "JI",
+   "name": "Paxtakor tumani",
+   "population": 103800,
+   "center": [
+    40.3062,
+    68.0396
+   ],
+   "gbName": "Paxtakor",
+   "polygon": "adm2"
+  },
+  {
+   "id": "JI-sarofrasidov",
+   "regionId": "JI",
+   "name": "Şarof Raşidov tumani",
+   "population": 114500,
+   "center": [
+    40.0258,
+    67.8646
+   ],
+   "gbName": "Sharof Rashidov",
+   "polygon": "adm2"
+  },
+  {
+   "id": "JI-yangiobod",
+   "regionId": "JI",
+   "name": "Yangiobod tumani",
+   "population": 96700,
+   "center": [
+    39.9876,
+    68.7218
+   ],
+   "gbName": "Yangiabad",
+   "polygon": "adm2"
+  },
+  {
+   "id": "JI-zafarobod",
+   "regionId": "JI",
+   "name": "Zafarobod tumani",
+   "population": 111300,
+   "center": [
+    40.3237,
+    67.815
+   ],
+   "gbName": "Zafarabad",
+   "polygon": "adm2"
+  },
+  {
+   "id": "JI-zarbdor",
+   "regionId": "JI",
+   "name": "Zarbdor tumani",
+   "population": 99500,
+   "center": [
+    40.1112,
+    68.1518
+   ],
+   "gbName": "Zarbdar",
+   "polygon": "adm2"
+  },
+  {
+   "id": "JI-zomin",
+   "regionId": "JI",
+   "name": "Zomin tumani",
+   "population": 117600,
+   "center": [
+    39.8868,
+    68.3205
+   ],
+   "gbName": "Zaаmin",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NG-cortoq",
+   "regionId": "NG",
+   "name": "Çortoq tumani",
+   "population": 175100,
+   "center": [
+    41.2532,
+    71.8348
+   ],
+   "gbName": "Chartak",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NG-cust",
+   "regionId": "NG",
+   "name": "Çust tumani",
+   "population": 163800,
+   "center": [
+    41.0286,
+    71.1668
+   ],
+   "gbName": "Chust",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NG-davlatobod",
+   "regionId": "NG",
+   "name": "Davlatobod tumani",
+   "population": 149900,
+   "center": [
+    41.03,
+    71.6
+   ],
+   "gbName": null,
+   "polygon": null
+  },
+  {
+   "id": "NG-kosonsoy",
+   "regionId": "NG",
+   "name": "Kosonsoy tumani",
+   "population": 185900,
+   "center": [
+    41.1706,
+    71.5522
+   ],
+   "gbName": "Kasansay",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NG-mingbuloq",
+   "regionId": "NG",
+   "name": "Mingbuloq tumani",
+   "population": 183800,
+   "center": [
+    40.7665,
+    71.3187
+   ],
+   "gbName": "Mingbulak",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NG-namangan",
+   "regionId": "NG",
+   "name": "Namangan tumani",
+   "population": 180100,
+   "center": [
+    40.9704,
+    71.628
+   ],
+   "gbName": "Namangan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NG-namangan-sh",
+   "regionId": "NG",
+   "name": "Namangan şahri",
+   "population": 650000,
+   "center": [
+    41.0101,
+    71.652
+   ],
+   "gbName": "Namangan city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NG-norin",
+   "regionId": "NG",
+   "name": "Norin tumani",
+   "population": 157900,
+   "center": [
+    40.9502,
+    71.9238
+   ],
+   "gbName": "Narin",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NG-pop",
+   "regionId": "NG",
+   "name": "Pop tumani",
+   "population": 172300,
+   "center": [
+    41.093,
+    70.6787
+   ],
+   "gbName": "Pap",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NG-toraqorgon",
+   "regionId": "NG",
+   "name": "Töraqörğon tumani",
+   "population": 207500,
+   "center": [
+    40.9917,
+    71.4529
+   ],
+   "gbName": "Turakurgan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NG-ucqorgon",
+   "regionId": "NG",
+   "name": "Uçqörğon tumani",
+   "population": 196100,
+   "center": [
+    41.0557,
+    72.0959
+   ],
+   "gbName": "Uchkurgan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NG-uyci",
+   "regionId": "NG",
+   "name": "Uyçi tumani",
+   "population": 209400,
+   "center": [
+    41.0568,
+    71.9051
+   ],
+   "gbName": "Uychi",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NG-yanginamangan",
+   "regionId": "NG",
+   "name": "Yangi Namangan tumani",
+   "population": 158600,
+   "center": [
+    40.98,
+    71.69
+   ],
+   "gbName": null,
+   "polygon": null
+  },
+  {
+   "id": "NG-yangiqorgon",
+   "regionId": "NG",
+   "name": "Yangiqörğon tumani",
+   "population": 209500,
+   "center": [
+    41.2958,
+    71.6719
+   ],
+   "gbName": "Yangikurgan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NW-gozgon-sh",
+   "regionId": "NW",
+   "name": "Ğozğon şahri",
+   "population": 10000,
+   "center": [
+    40.59,
+    65.49
+   ],
+   "gbName": null,
+   "polygon": null
+  },
+  {
+   "id": "NW-karmana",
+   "regionId": "NW",
+   "name": "Karmana tumani",
+   "population": 127500,
+   "center": [
+    40.0126,
+    65.1924
+   ],
+   "gbName": "Karmana",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NW-konimex",
+   "regionId": "NW",
+   "name": "Konimex tumani",
+   "population": 54900,
+   "center": [
+    40.9473,
+    64.4747
+   ],
+   "gbName": "Kanimekh",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NW-navbahor",
+   "regionId": "NW",
+   "name": "Navbahor tumani",
+   "population": 166300,
+   "center": [
+    40.1537,
+    65.2801
+   ],
+   "gbName": "Navbakhor",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NW-navoiy-sh",
+   "regionId": "NW",
+   "name": "Navoiy şahri",
+   "population": 155000,
+   "center": [
+    40.0459,
+    65.3554
+   ],
+   "gbName": "Navoi city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NW-nurota",
+   "regionId": "NW",
+   "name": "Nurota tumani",
+   "population": 95100,
+   "center": [
+    40.552,
+    65.8077
+   ],
+   "gbName": "Nurata",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NW-qiziltepa",
+   "regionId": "NW",
+   "name": "Qiziltepa tumani",
+   "population": 152900,
+   "center": [
+    39.8076,
+    64.8984
+   ],
+   "gbName": "Kiziltepa",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NW-tomdi",
+   "regionId": "NW",
+   "name": "Tomdi tumani",
+   "population": 33800,
+   "center": [
+    42.345,
+    65.1641
+   ],
+   "gbName": "Tamdi",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NW-ucquduq",
+   "regionId": "NW",
+   "name": "Uçquduq tumani",
+   "population": 41200,
+   "center": [
+    42.3312,
+    63.0879
+   ],
+   "gbName": "Uchkuduk",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NW-xatirci",
+   "regionId": "NW",
+   "name": "Xatirçi tumani",
+   "population": 138300,
+   "center": [
+    40.1597,
+    65.9142
+   ],
+   "gbName": "Khatirchi",
+   "polygon": "adm2"
+  },
+  {
+   "id": "NW-zarafson-sh",
+   "regionId": "NW",
+   "name": "Zarafşon şahri",
+   "population": 85000,
+   "center": [
+    41.5045,
+    64.1872
+   ],
+   "gbName": "Zarafshan city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QA-ciroqci",
+   "regionId": "QA",
+   "name": "Çiroqçi tumani",
+   "population": 271500,
+   "center": [
+    39.1139,
+    66.3444
+   ],
+   "gbName": "Chirakchi",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QA-dehqonobod",
+   "regionId": "QA",
+   "name": "Dehqonobod tumani",
+   "population": 205700,
+   "center": [
+    38.3478,
+    66.6542
+   ],
+   "gbName": "Dehkanabad",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QA-guzor",
+   "regionId": "QA",
+   "name": "Ğuzor tumani",
+   "population": 206900,
+   "center": [
+    38.5205,
+    66.185
+   ],
+   "gbName": "Guzar",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QA-kasbi",
+   "regionId": "QA",
+   "name": "Kasbi tumani",
+   "population": 277700,
+   "center": [
+    38.8643,
+    65.4785
+   ],
+   "gbName": "Kasbi",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QA-kitob",
+   "regionId": "QA",
+   "name": "Kitob tumani",
+   "population": 201600,
+   "center": [
+    39.0823,
+    67.1845
+   ],
+   "gbName": "Kitab",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QA-kokdala",
+   "regionId": "QA",
+   "name": "Kökdala tumani",
+   "population": 187700,
+   "center": [
+    38.92,
+    66.38
+   ],
+   "gbName": null,
+   "polygon": null
+  },
+  {
+   "id": "QA-koson",
+   "regionId": "QA",
+   "name": "Koson tumani",
+   "population": 207300,
+   "center": [
+    39.1277,
+    65.7517
+   ],
+   "gbName": "Kasan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QA-miriskor",
+   "regionId": "QA",
+   "name": "Mirişkor tumani",
+   "population": 245700,
+   "center": [
+    38.7981,
+    64.974
+   ],
+   "gbName": "Mirishkar",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QA-muborak",
+   "regionId": "QA",
+   "name": "Muborak tumani",
+   "population": 246000,
+   "center": [
+    39.2113,
+    65.2121
+   ],
+   "gbName": "Mubarek",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QA-nison",
+   "regionId": "QA",
+   "name": "Nişon tumani",
+   "population": 208400,
+   "center": [
+    38.4742,
+    65.563
+   ],
+   "gbName": "Nishan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QA-qamasi",
+   "regionId": "QA",
+   "name": "Qamaşi tumani",
+   "population": 272800,
+   "center": [
+    38.7631,
+    67.2374
+   ],
+   "gbName": "Kamashi",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QA-qarsi",
+   "regionId": "QA",
+   "name": "Qarşi tumani",
+   "population": 210900,
+   "center": [
+    38.7318,
+    65.7207
+   ],
+   "gbName": "Karshi",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QA-qarsi-sh",
+   "regionId": "QA",
+   "name": "Qarşi şahri",
+   "population": 290000,
+   "center": [
+    38.8088,
+    65.82
+   ],
+   "gbName": "Karshi city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QA-sahrisabz",
+   "regionId": "QA",
+   "name": "Şahrisabz tumani",
+   "population": 153800,
+   "center": [
+    39.03,
+    66.88
+   ],
+   "gbName": null,
+   "polygon": null
+  },
+  {
+   "id": "QA-sahrisabz-sh",
+   "regionId": "QA",
+   "name": "Şahrisabz şahri",
+   "population": 145000,
+   "center": [
+    39.057,
+    66.834
+   ],
+   "gbName": null,
+   "polygon": null
+  },
+  {
+   "id": "QA-yakkabog",
+   "regionId": "QA",
+   "name": "Yakkaboğ tumani",
+   "population": 238900,
+   "center": [
+    38.8537,
+    66.8741
+   ],
+   "gbName": "Yakkabag",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QR-amudaryo",
+   "regionId": "QR",
+   "name": "Amudaryo tumani",
+   "population": 129800,
+   "center": [
+    42.1226,
+    60.098
+   ],
+   "gbName": "Amudarya",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QR-beruniy",
+   "regionId": "QR",
+   "name": "Beruniy tumani",
+   "population": 127600,
+   "center": [
+    42.0127,
+    60.9457
+   ],
+   "gbName": "Beruniy",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QR-bozatov",
+   "regionId": "QR",
+   "name": "Bozatov tumani",
+   "population": 97100,
+   "center": [
+    43.03,
+    59.3
+   ],
+   "gbName": null,
+   "polygon": null
+  },
+  {
+   "id": "QR-cimboy",
+   "regionId": "QR",
+   "name": "Çimboy tumani",
+   "population": 146100,
+   "center": [
+    43.0321,
+    59.5423
+   ],
+   "gbName": "Chimbay",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QR-ellikqala",
+   "regionId": "QR",
+   "name": "Ellikqalʼa tumani",
+   "population": 83000,
+   "center": [
+    42.2068,
+    61.6926
+   ],
+   "gbName": "Ellikkala",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QR-kegeyli",
+   "regionId": "QR",
+   "name": "Kegeyli tumani",
+   "population": 121600,
+   "center": [
+    42.8641,
+    59.3364
+   ],
+   "gbName": "Kegeyli",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QR-moynoq",
+   "regionId": "QR",
+   "name": "Möynoq tumani",
+   "population": 41000,
+   "center": [
+    44.3548,
+    59.6526
+   ],
+   "gbName": "Muynak",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QR-nukus",
+   "regionId": "QR",
+   "name": "Nukus tumani",
+   "population": 156400,
+   "center": [
+    42.542,
+    59.4413
+   ],
+   "gbName": "Nukus",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QR-nukus-sh",
+   "regionId": "QR",
+   "name": "Nukus şahri",
+   "population": 330000,
+   "center": [
+    42.4187,
+    59.5708
+   ],
+   "gbName": "Nukus city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QR-qanlikol",
+   "regionId": "QR",
+   "name": "Qanliköl tumani",
+   "population": 155400,
+   "center": [
+    42.7373,
+    59.0374
+   ],
+   "gbName": "Kanlikul",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QR-qongirot",
+   "regionId": "QR",
+   "name": "Qönğirot tumani",
+   "population": 42500,
+   "center": [
+    43.429,
+    57.1455
+   ],
+   "gbName": "Kungrad",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QR-qoraozak",
+   "regionId": "QR",
+   "name": "Qoraözak tumani",
+   "population": 97500,
+   "center": [
+    42.6927,
+    60.1123
+   ],
+   "gbName": "Karauzyak",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QR-sumanay",
+   "regionId": "QR",
+   "name": "Şumanay tumani",
+   "population": 132700,
+   "center": [
+    42.6637,
+    58.8844
+   ],
+   "gbName": "Shumanay",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QR-taxiatos-sh",
+   "regionId": "QR",
+   "name": "Taxiatoş şahri",
+   "population": 80000,
+   "center": [
+    42.32,
+    59.6
+   ],
+   "gbName": null,
+   "polygon": null
+  },
+  {
+   "id": "QR-taxtakopir",
+   "regionId": "QR",
+   "name": "Taxtaköpir tumani",
+   "population": 38100,
+   "center": [
+    43.1966,
+    61.231
+   ],
+   "gbName": "Takhtakupir",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QR-tortkol",
+   "regionId": "QR",
+   "name": "Törtköl tumani",
+   "population": 78400,
+   "center": [
+    41.459,
+    61.4677
+   ],
+   "gbName": "Turtkul",
+   "polygon": "adm2"
+  },
+  {
+   "id": "QR-xojayli",
+   "regionId": "QR",
+   "name": "Xöjayli tumani",
+   "population": 142800,
+   "center": [
+    42.4736,
+    59.3072
+   ],
+   "gbName": "Khojeyli",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SA-bulungur",
+   "regionId": "SA",
+   "name": "Bulunğur tumani",
+   "population": 270500,
+   "center": [
+    39.6892,
+    67.354
+   ],
+   "gbName": "Bulungur",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SA-istixon",
+   "regionId": "SA",
+   "name": "Iştixon tumani",
+   "population": 214400,
+   "center": [
+    40.0063,
+    66.5551
+   ],
+   "gbName": "Ishtikhan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SA-jomboy",
+   "regionId": "SA",
+   "name": "Jomboy tumani",
+   "population": 297900,
+   "center": [
+    39.7316,
+    67.1018
+   ],
+   "gbName": "Dzhambay",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SA-kattaqorgon",
+   "regionId": "SA",
+   "name": "Kattaqörğon tumani",
+   "population": 300600,
+   "center": [
+    39.922,
+    66.2248
+   ],
+   "gbName": "Kattakurgan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SA-kattaqorgon-sh",
+   "regionId": "SA",
+   "name": "Kattaqörğon şahri",
+   "population": 95000,
+   "center": [
+    39.8598,
+    66.276
+   ],
+   "gbName": "Kattakurgan city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SA-narpay",
+   "regionId": "SA",
+   "name": "Narpay tumani",
+   "population": 224200,
+   "center": [
+    39.8626,
+    66.0045
+   ],
+   "gbName": "Narpay",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SA-nurobod",
+   "regionId": "SA",
+   "name": "Nurobod tumani",
+   "population": 211500,
+   "center": [
+    39.5656,
+    65.8658
+   ],
+   "gbName": "Nurabad",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SA-oqdaryo",
+   "regionId": "SA",
+   "name": "Oqdaryo tumani",
+   "population": 290000,
+   "center": [
+    39.7868,
+    66.7544
+   ],
+   "gbName": "Akdarya",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SA-pastdargom",
+   "regionId": "SA",
+   "name": "Pastdarğom tumani",
+   "population": 242200,
+   "center": [
+    39.6793,
+    66.6831
+   ],
+   "gbName": "Pastdargom",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SA-paxtaci",
+   "regionId": "SA",
+   "name": "Paxtaçi tumani",
+   "population": 215900,
+   "center": [
+    39.8713,
+    65.6274
+   ],
+   "gbName": "Pakhtachi",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SA-payariq",
+   "regionId": "SA",
+   "name": "Payariq tumani",
+   "population": 224600,
+   "center": [
+    40.0866,
+    66.8544
+   ],
+   "gbName": "Payarik",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SA-qosrabot",
+   "regionId": "SA",
+   "name": "Qöşrabot tumani",
+   "population": 250200,
+   "center": [
+    40.3392,
+    66.5306
+   ],
+   "gbName": "Koshrabad",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SA-samarqand",
+   "regionId": "SA",
+   "name": "Samarqand tumani",
+   "population": 227200,
+   "center": [
+    39.5632,
+    66.9305
+   ],
+   "gbName": "Samarkand",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SA-samarqand-sh",
+   "regionId": "SA",
+   "name": "Samarqand şahri",
+   "population": 580000,
+   "center": [
+    39.6248,
+    66.9725
+   ],
+   "gbName": "Samarkand city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SA-tayloq",
+   "regionId": "SA",
+   "name": "Tayloq tumani",
+   "population": 285900,
+   "center": [
+    39.5445,
+    67.1658
+   ],
+   "gbName": "Taylak",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SA-urgut",
+   "regionId": "SA",
+   "name": "Urgut tumani",
+   "population": 270000,
+   "center": [
+    39.3704,
+    67.1912
+   ],
+   "gbName": "Urgut",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SI-boyovut",
+   "regionId": "SI",
+   "name": "Boyovut tumani",
+   "population": 92900,
+   "center": [
+    40.3374,
+    68.9426
+   ],
+   "gbName": "Bayaut",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SI-guliston",
+   "regionId": "SI",
+   "name": "Guliston tumani",
+   "population": 79600,
+   "center": [
+    40.4775,
+    68.9433
+   ],
+   "gbName": "Gulistan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SI-guliston-sh",
+   "regionId": "SI",
+   "name": "Guliston şahri",
+   "population": 95000,
+   "center": [
+    40.4726,
+    68.7642
+   ],
+   "gbName": "Gulistan city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SI-mirzaobod",
+   "regionId": "SI",
+   "name": "Mirzaobod tumani",
+   "population": 109500,
+   "center": [
+    40.4762,
+    68.6184
+   ],
+   "gbName": "Mirzaabad",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SI-oqoltin",
+   "regionId": "SI",
+   "name": "Oqoltin tumani",
+   "population": 93600,
+   "center": [
+    40.5442,
+    68.3236
+   ],
+   "gbName": "Akaltin",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SI-sardoba",
+   "regionId": "SI",
+   "name": "Sardoba tumani",
+   "population": 79900,
+   "center": [
+    40.3343,
+    68.3109
+   ],
+   "gbName": "Sardoba",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SI-sayxunobod",
+   "regionId": "SI",
+   "name": "Sayxunobod tumani",
+   "population": 95100,
+   "center": [
+    40.665,
+    68.8151
+   ],
+   "gbName": null,
+   "polygon": "adm1-hole"
+  },
+  {
+   "id": "SI-sirdaryo",
+   "regionId": "SI",
+   "name": "Sirdaryo tumani",
+   "population": 102100,
+   "center": [
+    40.868,
+    68.6428
+   ],
+   "gbName": null,
+   "polygon": "adm1-hole"
+  },
+  {
+   "id": "SI-sirin-sh",
+   "regionId": "SI",
+   "name": "Şirin şahri",
+   "population": 20000,
+   "center": [
+    40.2168,
+    69.1164
+   ],
+   "gbName": "Shirin city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SI-xovos",
+   "regionId": "SI",
+   "name": "Xovos tumani",
+   "population": 92300,
+   "center": [
+    40.2616,
+    68.7324
+   ],
+   "gbName": "Khavas",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SI-yangiyer-sh",
+   "regionId": "SI",
+   "name": "Yangiyer şahri",
+   "population": 50000,
+   "center": [
+    40.254,
+    68.8183
+   ],
+   "gbName": "Yangiyer city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SU-angor",
+   "regionId": "SU",
+   "name": "Angor tumani",
+   "population": 168700,
+   "center": [
+    37.4433,
+    67.2524
+   ],
+   "gbName": "Angor",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SU-bandixon",
+   "regionId": "SU",
+   "name": "Bandixon tumani",
+   "population": 163700,
+   "center": [
+    37.88,
+    67.41
+   ],
+   "gbName": null,
+   "polygon": null
+  },
+  {
+   "id": "SU-boysun",
+   "regionId": "SU",
+   "name": "Boysun tumani",
+   "population": 197100,
+   "center": [
+    38.1444,
+    67.1759
+   ],
+   "gbName": "Baysun",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SU-denov",
+   "regionId": "SU",
+   "name": "Denov tumani",
+   "population": 164100,
+   "center": [
+    38.2935,
+    67.8834
+   ],
+   "gbName": "Denau",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SU-jarqorgon",
+   "regionId": "SU",
+   "name": "Jarqörğon tumani",
+   "population": 197500,
+   "center": [
+    37.5545,
+    67.4934
+   ],
+   "gbName": "Dzharkurgan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SU-muzrabot",
+   "regionId": "SU",
+   "name": "Muzrabot tumani",
+   "population": 166400,
+   "center": [
+    37.4262,
+    66.9487
+   ],
+   "gbName": "Muzrabad",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SU-oltinsoy",
+   "regionId": "SU",
+   "name": "Oltinsoy tumani",
+   "population": 163400,
+   "center": [
+    38.1736,
+    67.7787
+   ],
+   "gbName": "Altinsay",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SU-qiziriq",
+   "regionId": "SU",
+   "name": "Qiziriq tumani",
+   "population": 225500,
+   "center": [
+    37.7019,
+    67.3375
+   ],
+   "gbName": "Kizirik",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SU-qumqorgon",
+   "regionId": "SU",
+   "name": "Qumqörğon tumani",
+   "population": 155300,
+   "center": [
+    37.9264,
+    67.6242
+   ],
+   "gbName": "Kumkurgan",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SU-sariosiyo",
+   "regionId": "SU",
+   "name": "Sariosiyo tumani",
+   "population": 202200,
+   "center": [
+    38.6922,
+    67.9024
+   ],
+   "gbName": "Sariasiya",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SU-serobod",
+   "regionId": "SU",
+   "name": "Şerobod tumani",
+   "population": 216400,
+   "center": [
+    37.6528,
+    66.8871
+   ],
+   "gbName": "Sherabad",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SU-sorci",
+   "regionId": "SU",
+   "name": "Şörçi tumani",
+   "population": 222500,
+   "center": [
+    37.951,
+    67.9011
+   ],
+   "gbName": "Shurchi",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SU-termiz",
+   "regionId": "SU",
+   "name": "Termiz tumani",
+   "population": 230000,
+   "center": [
+    37.2797,
+    67.4714
+   ],
+   "gbName": "Termez",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SU-termiz-sh",
+   "regionId": "SU",
+   "name": "Termiz şahri",
+   "population": 190000,
+   "center": [
+    37.2399,
+    67.3226
+   ],
+   "gbName": "Termez city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "SU-uzun",
+   "regionId": "SU",
+   "name": "Uzun tumani",
+   "population": 167200,
+   "center": [
+    38.0907,
+    68.1583
+   ],
+   "gbName": "Uzun",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TK-bektemir",
+   "regionId": "TK",
+   "name": "Bektemir tumani",
+   "population": 37000,
+   "center": [
+    41.1854,
+    69.2782
+   ],
+   "gbName": "Bektemir",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TK-cilonzor",
+   "regionId": "TK",
+   "name": "Çilonzor tumani",
+   "population": 340000,
+   "center": [
+    41.229,
+    69.1576
+   ],
+   "gbName": "Chilanzar",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TK-mirobod",
+   "regionId": "TK",
+   "name": "Mirobod tumani",
+   "population": 160000,
+   "center": [
+    41.2389,
+    69.2615
+   ],
+   "gbName": "Mirabad",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TK-mirzoulugbek",
+   "regionId": "TK",
+   "name": "Mirzo Uluğbek tumani",
+   "population": 330000,
+   "center": [
+    41.3014,
+    69.3199
+   ],
+   "gbName": "Mirzo Ulugbek",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TK-olmazor",
+   "regionId": "TK",
+   "name": "Olmazor tumani",
+   "population": 370000,
+   "center": [
+    41.3325,
+    69.1879
+   ],
+   "gbName": "Almazar",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TK-sayxontohur",
+   "regionId": "TK",
+   "name": "Şayxontohur tumani",
+   "population": 350000,
+   "center": [
+    41.2917,
+    69.2215
+   ],
+   "gbName": "Shaykhantokhur",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TK-sergeli",
+   "regionId": "TK",
+   "name": "Sergeli tumani",
+   "population": 230000,
+   "center": [
+    41.1845,
+    69.1953
+   ],
+   "gbName": "Sergeli",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TK-uctepa",
+   "regionId": "TK",
+   "name": "Uçtepa tumani",
+   "population": 280000,
+   "center": [
+    41.2649,
+    69.1376
+   ],
+   "gbName": "Uchtepa",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TK-yakkasaroy",
+   "regionId": "TK",
+   "name": "Yakkasaroy tumani",
+   "population": 125000,
+   "center": [
+    41.2475,
+    69.2224
+   ],
+   "gbName": "Yakkasaray",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TK-yangihayot",
+   "regionId": "TK",
+   "name": "Yangihayot tumani",
+   "population": 190000,
+   "center": [
+    41.229,
+    69.205
+   ],
+   "gbName": null,
+   "polygon": null
+  },
+  {
+   "id": "TK-yasnobod",
+   "regionId": "TK",
+   "name": "Yaşnobod tumani",
+   "population": 300000,
+   "center": [
+    41.243,
+    69.3074
+   ],
+   "gbName": "Yashnobod",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TK-yunusobod",
+   "regionId": "TK",
+   "name": "Yunusobod tumani",
+   "population": 383000,
+   "center": [
+    41.3198,
+    69.2742
+   ],
+   "gbName": "Yunusabad",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-angren-sh",
+   "regionId": "TO",
+   "name": "Angren şahri",
+   "population": 190000,
+   "center": [
+    40.9957,
+    70.0482
+   ],
+   "gbName": "Angren city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-bekobod",
+   "regionId": "TO",
+   "name": "Bekobod tumani",
+   "population": 135800,
+   "center": [
+    40.4438,
+    69.1817
+   ],
+   "gbName": "Bekabad",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-bekobod-sh",
+   "regionId": "TO",
+   "name": "Bekobod şahri",
+   "population": 90000,
+   "center": [
+    40.2245,
+    69.2501
+   ],
+   "gbName": "Bekabad city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-boka",
+   "regionId": "TO",
+   "name": "Böka tumani",
+   "population": 167400,
+   "center": [
+    40.7037,
+    69.1951
+   ],
+   "gbName": "Buka",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-bostonliq",
+   "regionId": "TO",
+   "name": "Böstonliq tumani",
+   "population": 125400,
+   "center": [
+    41.7474,
+    70.2376
+   ],
+   "gbName": "Bostanlik",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-cinoz",
+   "regionId": "TO",
+   "name": "Çinoz tumani",
+   "population": 126300,
+   "center": [
+    41.0071,
+    68.8469
+   ],
+   "gbName": null,
+   "polygon": "adm1-hole"
+  },
+  {
+   "id": "TO-circiq-sh",
+   "regionId": "TO",
+   "name": "Çirçiq şahri",
+   "population": 160000,
+   "center": [
+    41.4484,
+    69.5304
+   ],
+   "gbName": "Chirchik city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-nurafson-sh",
+   "regionId": "TO",
+   "name": "Nurafşon şahri",
+   "population": 50000,
+   "center": [
+    41.0463,
+    69.3593
+   ],
+   "gbName": "Nurafshon city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-ohangaron",
+   "regionId": "TO",
+   "name": "Ohangaron tumani",
+   "population": 129800,
+   "center": [
+    40.9779,
+    69.9223
+   ],
+   "gbName": "Akhangaran",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-ohangaron-sh",
+   "regionId": "TO",
+   "name": "Ohangaron şahri",
+   "population": 60000,
+   "center": [
+    40.8803,
+    69.6116
+   ],
+   "gbName": "Akhangaran city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-olmaliq-sh",
+   "regionId": "TO",
+   "name": "Olmaliq şahri",
+   "population": 135000,
+   "center": [
+    40.8271,
+    69.5756
+   ],
+   "gbName": "Almalik city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-oqqorgon",
+   "regionId": "TO",
+   "name": "Oqqörğon tumani",
+   "population": 183200,
+   "center": [
+    40.8178,
+    68.9959
+   ],
+   "gbName": null,
+   "polygon": "adm1-hole"
+  },
+  {
+   "id": "TO-ortacirciq",
+   "regionId": "TO",
+   "name": "Örtaçirçiq tumani",
+   "population": 131800,
+   "center": [
+    41.0448,
+    69.2439
+   ],
+   "gbName": "Urtachirchik",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-parkent",
+   "regionId": "TO",
+   "name": "Parkent tumani",
+   "population": 131400,
+   "center": [
+    41.2635,
+    69.73
+   ],
+   "gbName": "Parkent",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-piskent",
+   "regionId": "TO",
+   "name": "Piskent tumani",
+   "population": 130500,
+   "center": [
+    40.7965,
+    69.4864
+   ],
+   "gbName": "Pskent",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-qibray",
+   "regionId": "TO",
+   "name": "Qibray tumani",
+   "population": 175300,
+   "center": [
+    41.4544,
+    69.4512
+   ],
+   "gbName": "Kibray",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-quyicirciq",
+   "regionId": "TO",
+   "name": "Quyiçirçiq tumani",
+   "population": 159700,
+   "center": [
+    40.952,
+    69.0261
+   ],
+   "gbName": "Kuyichirchik",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-toskent",
+   "regionId": "TO",
+   "name": "Toşkent tumani",
+   "population": 177200,
+   "center": [
+    41.3692,
+    69.1804
+   ],
+   "gbName": "Tashkent",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-yangiyol",
+   "regionId": "TO",
+   "name": "Yangiyöl tumani",
+   "population": 165900,
+   "center": [
+    41.1009,
+    68.9245
+   ],
+   "gbName": "Yangiyul",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-yangiyol-sh",
+   "regionId": "TO",
+   "name": "Yangiyöl şahri",
+   "population": 75000,
+   "center": [
+    41.0837,
+    69.0258
+   ],
+   "gbName": "Yangiyul city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-yuqoricirciq",
+   "regionId": "TO",
+   "name": "Yuqoriçirçiq tumani",
+   "population": 164300,
+   "center": [
+    41.2135,
+    69.4336
+   ],
+   "gbName": "Yukarichirchik",
+   "polygon": "adm2"
+  },
+  {
+   "id": "TO-zangiota",
+   "regionId": "TO",
+   "name": "Zangiota tumani",
+   "population": 146100,
+   "center": [
+    41.2208,
+    69.0554
+   ],
+   "gbName": "Zangiata",
+   "polygon": "adm2"
+  },
+  {
+   "id": "XO-bogot",
+   "regionId": "XO",
+   "name": "Boğot tumani",
+   "population": 174100,
+   "center": [
+    41.3041,
+    60.8205
+   ],
+   "gbName": "Bagat",
+   "polygon": "adm2"
+  },
+  {
+   "id": "XO-gurlan",
+   "regionId": "XO",
+   "name": "Gurlan tumani",
+   "population": 145100,
+   "center": [
+    41.8327,
+    60.2988
+   ],
+   "gbName": "Gurlen",
+   "polygon": "adm2"
+  },
+  {
+   "id": "XO-hazorasp",
+   "regionId": "XO",
+   "name": "Hazorasp tumani",
+   "population": 141400,
+   "center": [
+    40.9664,
+    62.0621
+   ],
+   "gbName": "Khazarasp",
+   "polygon": "adm2"
+  },
+  {
+   "id": "XO-qoskopir",
+   "regionId": "XO",
+   "name": "Qöşköpir tumani",
+   "population": 179000,
+   "center": [
+    41.4911,
+    60.2384
+   ],
+   "gbName": "Koshkupir",
+   "polygon": "adm2"
+  },
+  {
+   "id": "XO-sovot",
+   "regionId": "XO",
+   "name": "Şovot tumani",
+   "population": 171600,
+   "center": [
+    41.6879,
+    60.2137
+   ],
+   "gbName": "Shavat",
+   "polygon": "adm2"
+  },
+  {
+   "id": "XO-tuproqqala",
+   "regionId": "XO",
+   "name": "Tuproqqalʼa tumani",
+   "population": 107000,
+   "center": [
+    41.18,
+    61.3
+   ],
+   "gbName": null,
+   "polygon": null
+  },
+  {
+   "id": "XO-urganc",
+   "regionId": "XO",
+   "name": "Urganç tumani",
+   "population": 173300,
+   "center": [
+    41.5705,
+    60.5107
+   ],
+   "gbName": "Urgench",
+   "polygon": "adm2"
+  },
+  {
+   "id": "XO-urganc-sh",
+   "regionId": "XO",
+   "name": "Urganç şahri",
+   "population": 150000,
+   "center": [
+    41.5134,
+    60.5792
+   ],
+   "gbName": "Urgench city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "XO-xiva",
+   "regionId": "XO",
+   "name": "Xiva tumani",
+   "population": 124500,
+   "center": [
+    41.3591,
+    60.3337
+   ],
+   "gbName": "Khiva",
+   "polygon": "adm2"
+  },
+  {
+   "id": "XO-xiva-sh",
+   "regionId": "XO",
+   "name": "Xiva şahri",
+   "population": 95000,
+   "center": [
+    41.3825,
+    60.3608
+   ],
+   "gbName": "Khiva city",
+   "polygon": "adm2"
+  },
+  {
+   "id": "XO-xonqa",
+   "regionId": "XO",
+   "name": "Xonqa tumani",
+   "population": 177600,
+   "center": [
+    41.438,
+    60.7417
+   ],
+   "gbName": "Khanka",
+   "polygon": "adm2"
+  },
+  {
+   "id": "XO-yangiariq",
+   "regionId": "XO",
+   "name": "Yangiariq tumani",
+   "population": 174000,
+   "center": [
+    41.306,
+    60.5421
+   ],
+   "gbName": "Yangiarik",
+   "polygon": "adm2"
+  },
+  {
+   "id": "XO-yangibozor",
+   "regionId": "XO",
+   "name": "Yangibozor tumani",
+   "population": 167500,
+   "center": [
+    41.6774,
+    60.4413
+   ],
+   "gbName": "Yangibazar",
+   "polygon": "adm2"
+  }
+ ]
+}

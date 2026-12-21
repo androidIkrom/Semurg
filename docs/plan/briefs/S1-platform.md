@@ -6,7 +6,7 @@ Source of truth: `docs/product/semurg-spec.md`, `contracts/contract.ts`, `contra
 Branch `ikrom/s1-platform`, one PR for today (P1+P2), a second for P3 if needed.
 
 ## Rules that do not change
-- Never push to `main`; never push at all: the coordinator pushes after the user says go. No commit without the user's `/commit`.
+- Never push to `main`; never push at all: the coordinator pushes after the user says go. Commit on your branch at every green checkpoint and logical step (user approved 2026-12-21).
 - No AI co-author lines in commit messages.
 - `pytest` green and `ruff check` clean before you report a checkpoint.
 - Touch only `platform/**` and `backend/**`. Never edit `contracts/`, `docs/`, `web/`, root files: ask the coordinator.
@@ -35,7 +35,7 @@ Keep the install under 2 minutes in CI. No GPU, no heavy ML.
 ### P1, due 12:30 (checkpoint 1)
 1. `normalize.py` passing every case in `contracts/normalize_cases.json`, plus `search_key()`.
 2. Admin: Tashkent city, Karakalpakstan and 12 regions, all districts with real names and populations (approximate is fine, say so in `platform/README.md`), centers;
-   region and district polygons from geoBoundaries UZB ADM1 / ADM2 (CC BY 4.0), simplified, `properties.id` = our ids; synthetic mahallas in every district
+   region and district polygons from geoBoundaries UZB ADM2 (OCHA ROCCA 2020, CC BY 3.0 IGO; regions = merged districts, ADM1 is ODbL and not used), simplified, `properties.id` = our ids; synthetic mahallas in every district
    (realistic generic names, population, center inside the district).
 3. Generators for every source in the spec with their own field names and spelling noise (Cyrillic, 1995 vs 2026 alphabet, swapped order, missing PINFL).
 4. Entity resolution into ontology objects with `provenance` on every property and `mergedFrom`; `er_stats.json` with real counts and 5 good examples.

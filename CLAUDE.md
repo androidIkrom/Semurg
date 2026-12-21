@@ -6,7 +6,7 @@ Read first: `docs/product/semurg-spec.md`, `contracts/contract.ts`, `docs/plan/c
 
 ## Rules
 - Work happens in streams: S1 `platform/` and `backend/`, S2 `web/` and `.github/workflows/`. The coordinator owns `docs/`, `contracts/` and root files.
-- Never push to `main`. Commit only when the user types `/commit`. The coordinator pushes branches and opens PRs after the user's go; the user merges.
+- Never push to `main`. Streams commit on their own branch at every green checkpoint and logical step (user approved 2026-12-21); never push. The coordinator pushes branches and opens PRs after the user's go; the user merges.
 - No AI co-author lines (no "Co-Authored-By: Claude") in commit messages.
 - Uzbek text in the 2026 Latin alphabet: Ö ö, Ğ ğ, Ş ş, Ç ç, tutuq ʼ (U+02BC).
 - Synthetic data only. Every screen and export carries the synthetic marker. Never add real personal data.

@@ -1,4 +1,3 @@
-import { formatDecimal as dec } from '../lib/format'
 // Every UI string, Uzbek in the 2026 Latin alphabet (Ö ö Ğ ğ Ş ş Ç ç, tutuq ʼ U+02BC).
 import type { CrimeType, LinkType, ObjectType, RiskCategory, SourceId } from '../types/contract'
 import type { RoleId } from '../state/roles'
@@ -308,8 +307,9 @@ export const uz = {
     threeMonths: '3 oy',
     change: 'Ötgan yilning şu oyiga nisbatan',
     backtest: 'Model aniqligi (backtest)',
-    backtestLine: (metric: string, model: number, baseline: number, months: number) =>
-      `${metric}: model ${dec(model)}, oddiy mavsumiy usul ${dec(baseline)} (söngi ${months} oy)`,
+    metricName: { MAE: 'Örtaça xato', MAPE: 'Örtaça nisbiy xato' } as Record<string, string>,
+    backtestLine: (metric: string, model: string, baseline: string, months: number) =>
+      `${uz.forecast.metricName[metric] ?? metric} (${metric}): model ${model} · oddiy usul ${baseline}, söngi ${months} oy`,
     better: (pct: number) => `Model xatosi ${pct}% kam`,
     worse: (pct: number) => `Model xatosi ${pct}% köp: oddiy usul aniqroq`,
     nationalNote: 'Respublika darajasida fakt körsatilgan; prognoz hududlar kesimida.',

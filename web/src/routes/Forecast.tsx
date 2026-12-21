@@ -11,6 +11,9 @@ import { Empty, ErrorState, Loading } from '../components/States'
 type Scope = 'country' | 'region' | 'district' | 'mahalla'
 type Kind = CrimeType | 'all'
 
+/** Always one decimal, for error metrics: 3,0 */
+const fixed1 = (n: number) => n.toFixed(1).replace('.', ',')
+
 // Counts of 100 and more read better whole; small mahalla counts keep one decimal.
 const fmt1 = (n: number) => (Math.abs(n) >= 100 ? formatNumber(n) : formatDecimal(n))
 
@@ -20,7 +23,7 @@ function BacktestNote({ f }: { f: F }) {
   return (
     <div className="text-sm">
       <div className="text-dim">{uz.forecast.backtest}</div>
-      <div className="mt-0.5">{uz.forecast.backtestLine(metric, model, baseline, months)}</div>
+      <div className="mt-0.5">{uz.forecast.backtestLine(metric, fixed1(model) + (metric === 'MAPE' ? '%' : ''), fixed1(baseline) + (metric === 'MAPE' ? '%' : ''), months)}</div>
       <div className={diff >= 0 ? 'text-risk-green' : 'text-risk-yellow'}>{diff >= 0 ? uz.forecast.better(diff) : uz.forecast.worse(-diff)}</div>
     </div>
   )

@@ -51,3 +51,36 @@ describe('decodeMaybeGzip', () => {
     expect(await decodeMaybeGzip(new TextEncoder().encode(json))).toBe(json)
   })
 })
+
+describe('search ranking within equal match quality', () => {
+  // Three kinds that all match "Şerzod Karimov" exactly.
+  const hit = (id: string, label: string, sources: string[], subtitle?: string) => ({
+    id,
+    type: 'person',
+    label,
+    subtitle,
+    terms: ['serzodkarimov', 'karimovserzod', 'serzod', 'karimov'],
+    sources,
+  })
+  const kinds = [
+    hit('person:Umobil-AB0091928', 'Karimov Sherzod', ['mobil'], 'Aholi reyestrida topilmadi'),
+    hit('person:00000000000002', 'Şerzod Karimov', ['aholi']),
+    hit('person:00020260000001', 'Şerzod Karimov', ['aholi', 'mobil', 'ishlar', 'avto']),
+  ]
+  const files = buildFixtureFiles()
+  files['search/se.json'] = kinds
+  files['search/ka.json'] = kinds
+  const ranked = new FixtureClient(files)
+
+  it.each(['Şerzod Karimov', 'Karimov Sherzod', 'Шерзод Каримов'])('puts the multi-source register person first, the unresolved record last: %s', async (q) => {
+    const ids = (await ranked.search(q)).map((h) => h.id)
+    expect(ids).toEqual(['person:00020260000001', 'person:00000000000002', 'person:Umobil-AB0091928'])
+  })
+
+  it('keeps a better match above a resolved one', async () => {
+    const f = buildFixtureFiles()
+    f['search/se.json'] = [{ ...kinds[0]!, terms: ['serzod'] }, { ...kinds[2]!, terms: ['serzodbek'] }]
+    const ids = (await new FixtureClient(f).search('Şerzod')).map((h) => h.id)
+    expect(ids).toEqual(['person:Umobil-AB0091928', 'person:00020260000001'])
+  })
+})

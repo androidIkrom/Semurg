@@ -164,3 +164,18 @@ def test_deterministic(bundle, tmp_path):
     from semurg import export
     export.run(tmp_path, "small", 2026)
     assert tree_hash(tmp_path) == tree_hash(bundle)
+
+
+def test_product_name_is_semurg_with_breve(bundle):
+    """Display text writes the product name "Semurğ"; ids, paths and the package name stay ascii "semurg"."""
+    import re
+    bad = re.compile(r"Semurg(?!ğ)")
+    for f in sorted(bundle.rglob("*")):
+        if f.is_file() and f.suffix in (".json", ".gz"):
+            raw = f.read_bytes()
+            text = (gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw).decode("utf-8")
+            assert not bad.search(text), f
+    video = Path(__file__).resolve().parents[2] / "web" / "public" / "video"
+    for name in ("index.json", "faces.json", "SOURCES.md"):
+        assert not bad.search((video / name).read_text("utf-8")), name
+    assert "Semurğ" in json.dumps(load(bundle, "scenarios.json"), ensure_ascii=False)

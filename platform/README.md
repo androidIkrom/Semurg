@@ -1,4 +1,4 @@
-# Semurg platform (S1)
+# Semurğ platform (S1)
 
 Synthetic Uzbekistan, ontology, entity resolution, link analysis and the static bundle exporter.
 All data is synthetic: PINFL-like ids start with `0` (real PINFLs do not), `manifest.synthetic = true`.

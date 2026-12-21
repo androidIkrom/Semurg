@@ -161,7 +161,7 @@ def sources_md(srcs: list[dict]) -> str:
              "synthetic and conditional; the real places are listed here.", "",
              "Licence of the published files: every source is CC BY-SA, so each derived clip and its thumbnails (cut, "
              "scaled, faces blurred) are released under the same CC BY-SA version as their source, with the attribution "
-             "below (author, title, link). Semurg's code is not covered by this.", "",
+             "below (author, title, link). Semurğ's code is not covered by this.", "",
              "| clip | title | author | licence | source | cut |", "| --- | --- | --- | --- | --- | --- |"]
     for s in srcs:
         lines.append(f"| {s['id']} | {s['title']} | {s['author']} | [{s['licence']}]({s['licenceUrl']}) | {s['page']} | "

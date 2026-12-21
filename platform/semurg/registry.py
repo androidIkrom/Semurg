@@ -155,7 +155,7 @@ def scenarios(w) -> list[dict]:
     return [
         {"id": "A", "title": "Bir guruh, üç tuman",
          "summary": "Olmazor, Çilonzor va Yunusobodda üç öğirlik, üç tergovçi. Bitta telefon ikki işda, bitta avtomobil üç "
-                    "voqea joyi yaqinida kamerada. Semurg ularni 5 kişilik bitta guruhga boğlaydi.",
+                    "voqea joyi yaqinida kamerada. Semurğ ularni 5 kişilik bitta guruhga boğlaydi.",
          "entryRoute": "/ishlar/case:A1", "objectIds": o["A"]},
         {"id": "B", "title": "Kiberfiribgarlik tarmoği",
          "summary": f"Turli viloyatlardan 40 ta murojaat 5 ta telefon va 3 ta kartani tilga oladi; ötkazmalar 2 ta kartada "

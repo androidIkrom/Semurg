@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "semurg"
 version = "0.1.0"
-description = "Semurg synthetic public-safety data platform: ontology, entity resolution, graph, forecast, static export"
+description = "Semurğ synthetic public-safety data platform: ontology, entity resolution, graph, forecast, static export"
 requires-python = ">=3.11"
 dependencies = [
   "numpy>=1.26",

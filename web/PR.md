@@ -19,6 +19,7 @@ A static React app that reads the bundle exported by `python -m semurg.export` a
 | `/vaqt/:type/:id` | Timeline of one object's events (unknown ids show "Obyekt topilmadi", as on the card) |
 | `/ogohlantirishlar` | Alerts with evidence, acknowledge (audited), watchlist; camera alerts link to the map route |
 | `/prognoz` | Forecast (PF-241): `?scope=region\|district\|mahalla&id=<id>&type=<CrimeType>`; fact + forecast + band, model vs seasonal-naive backtest, child table, red mahallas with drivers and recommendations, causes register |
+| `/video-qidiruv` | Video search (Tergovçi, Tahlilçi; lazy chunk ~5 KB gz): reads `public/video/index.json` and `faces.json` (from S1) only on this route. Filters by camera, tuman, time range, upper/lower clothing colour and face only, with a live count; result cards show thumb, "Kuzatuv #N", camera, time, attributes and confidence. The player opens at the track start (`preload="metadata"`) and draws every visible box over the video, interpolated per frame (`requestVideoFrameCallback`, `timeupdate` fallback), the selected one gold; a timeline strip of track segments seeks on click. "Öxşaş yuzlarni topiş" opens the reason dialog, writes the `face_search` audit entry, and only then shows up to 10 precomputed matches with "öxşaşlik %". No embeddings ship, and tracks are anonymous: no names or case links. `?track=<id>` opens a track, `?camera=<id>` presets the camera. Missing files, fields or cameras read as empty. The camera card lists its tracks under "Video yozuvlar" |
 | `/integratsiya` | Connected sources, field mappings, entity-resolution stats |
 | `/audit` | Audit log (seed + this session), filters |
 
@@ -29,6 +30,8 @@ Media: `web/public/media/` holds the demo video (720p, 9 MB, loaded only when pl
 Shards are read by FNV-1a over the full id (`manifest.shards`, never hardcoded); `.json.gz` files are decoded with `DecompressionStream`. Graph, map and forecast load as separate chunks, and the first screen loads no chart or map library (index ≈109 KB gzip).
 
 ## Screenshots
+
+Video search at 1366×768: `v-1366-results.png`, `v-1366-player.png`, `v-1366-faces.png`, `v-1366-sources.png`; at 390×844: `v-390-top.png`, `v-390-results.png`. They were taken on S1's stub index; the clip in them is a local placeholder, not shipped.
 
 Landing at 1366×768: `l-1366-hero.png`, `l-1366-pf241.png`, `l-1366-yecim.png`, `l-1366-footer.png`; at 390×844: `l-390-hero.png`, `l-390-pf241.png`.
 

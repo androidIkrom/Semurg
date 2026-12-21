@@ -44,7 +44,7 @@ function Swatch({ colour }: { colour: string }) {
 
 function ColourChips({ label, value, onChange }: { label: string; value: string[]; onChange: (v: string[]) => void }) {
   return (
-    <fieldset className="m-0 border-0 p-0">
+    <fieldset className="border-0 p-0">
       <legend className="mb-2 text-sm font-medium">{label}</legend>
       <div className="flex flex-wrap gap-1.5">
         {COLOURS.map((c) => {
@@ -134,7 +134,7 @@ function Filters({ index, filter, onChange, districtName }: { index: VideoIndex;
       </label>
       <fieldset className="border-0 p-0">
         <legend className="mb-1 font-medium">{V.period}</legend>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid gap-2">
           <label>
             <span className="mb-1 block text-[12px] text-dim">{V.from}</span>
             <input
@@ -321,12 +321,12 @@ function FaceMatches({ index, faces, track, numbers, clips, onSelect }: { index:
       {matches.length === 0 ? (
         <p className="m-0 text-dim">{V.noMatches}</p>
       ) : (
-        <ol className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
+        <ol className="m-0 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2">
           {matches.map((m) => {
             const tr = byId.get(m.trackId)!
             const clip = clips.get(tr.clipId)
             return (
-              <li key={m.trackId}>
+              <li key={m.trackId} className="min-w-0">
                 <button type="button" onClick={() => onSelect(m.trackId)} className="flex w-full items-center gap-3 rounded-md border border-line-soft bg-deck p-2 text-left hover:border-line">
                   <Thumb track={tr} className="h-12 w-12 shrink-0 rounded" />
                   <span className="min-w-0 flex-1">
@@ -423,7 +423,16 @@ export function VideoSearch() {
   const [asking, setAsking] = useState(false)
   const [facesFor, setFacesFor] = useState<string | null>(null)
   const [showSources, setShowSources] = useState(false)
+  const [filtersOpen, setFiltersOpen] = useState(() => globalThis.matchMedia?.('(min-width: 1024px)').matches ?? true)
   const playerRef = useRef<HTMLDivElement>(null)
+  // Growing past the phone layout reopens the filters: the summary that toggles them is hidden there.
+  useEffect(() => {
+    const mq = globalThis.matchMedia?.('(min-width: 1024px)')
+    if (!mq) return
+    const on = () => mq.matches && setFiltersOpen(true)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
 
   const index = data.data
   const numbers = useMemo(() => (index ? trackNumbers(index) : new Map<string, number>()), [index])
@@ -432,6 +441,8 @@ export function VideoSearch() {
   const selected = index?.tracks.find((t) => t.id === selectedId) ?? null
   const selClip = selected ? clips.get(selected.clipId) : undefined
   const clipTracks = useMemo(() => (index && selClip ? index.tracks.filter((t) => t.clipId === selClip.id) : []), [index, selClip])
+  const active =
+    Number(Boolean(filter.cameraId)) + Number(Boolean(filter.tumanId)) + Number(filter.from !== undefined || filter.to !== undefined) + Number(filter.upper.length > 0) + Number(filter.lower.length > 0) + Number(filter.faceOnly)
   const districtName = (id: string) => districts.data?.find((d) => d.id === id)?.name ?? id
 
   const open = (id: string) => {
@@ -464,7 +475,16 @@ export function VideoSearch() {
       {index && index.tracks.length > 0 && (
         <div className="grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
           <aside className="lg:sticky lg:top-0 lg:self-start">
-            <Filters index={index} filter={filter} onChange={setFilter} districtName={districtName} />
+            {/* Folded on phones so the results come first; always open beside them on wide screens. */}
+            <details open={filtersOpen} onToggle={(e) => setFiltersOpen(e.currentTarget.open)} className="rounded-md border border-line-soft p-3 lg:border-0 lg:p-0">
+              <summary className="cursor-pointer font-medium lg:hidden">
+                {V.filters}
+                {active > 0 && <span className="num ml-2 text-gold">{active}</span>}
+              </summary>
+              <div className="mt-4 lg:mt-0">
+                <Filters index={index} filter={filter} onChange={setFilter} districtName={districtName} />
+              </div>
+            </details>
           </aside>
           <div className="min-w-0">
             {selected && selClip && (
@@ -493,11 +513,11 @@ export function VideoSearch() {
               </section>
             )}
 
-            <div className="mb-3 flex items-baseline justify-between">
-              <p className="num m-0 font-medium" aria-live="polite">
+            <div className="mb-3 flex items-baseline justify-between gap-3">
+              <p className="num m-0 font-medium whitespace-nowrap" aria-live="polite">
                 {V.count(results.length)}
               </p>
-              {!selected && <p className="m-0 text-[13px] text-faint">{V.pick}</p>}
+              {!selected && <p className="m-0 text-right text-[13px] text-faint">{V.pick}</p>}
             </div>
             {results.length === 0 ? (
               <Empty>{V.empty}</Empty>

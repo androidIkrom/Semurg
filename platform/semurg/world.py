@@ -11,6 +11,7 @@ import numpy as np
 from . import admin
 from .names import FEMALE, MALE, SURNAME_ROOTS, surname
 from .rng import stream
+from .scenario_ids import RESERVED_CARDS, RESERVED_PHONES, RESERVED_PLATES
 
 TZ = timezone(timedelta(hours=5))
 NOW = datetime(2026, 12, 21, 9, 0, tzinfo=TZ)  # fixed "generatedAt": output must not depend on the clock
@@ -163,7 +164,7 @@ def build_people(w: World) -> None:
                 age_days = int(rng.integers(16 * 365, 75 * 365))
                 birth = (NOW.date() - timedelta(days=age_days))
                 while True:
-                    pin = "0" + "".join(str(x) for x in rng.integers(0, 10, 13))
+                    pin = "0" + str(int(rng.integers(1, 10))) + "".join(str(x) for x in rng.integers(0, 10, 12))
                     if pin not in used_pinfl:
                         used_pinfl.add(pin)
                         break
@@ -191,7 +192,7 @@ def build_assets(w: World) -> None:
         op_code, op_name = OPERATORS[rng.integers(len(OPERATORS))]
         while True:
             num = "998" + op_code + f"{int(rng.integers(0, 10_000_000)):07d}"
-            if num not in w.phone_owner:
+            if num not in w.phone_owner and num not in RESERVED_PHONES:
                 break
         unregistered = rng.random() < 0.02
         w.phone_owner[num] = None if unregistered else owner
@@ -204,7 +205,7 @@ def build_assets(w: World) -> None:
                         ("Hamkorbank", "8600"), ("TBC bank", "9860"), ("Anorbank", "9860")][rng.integers(7)]
         while True:
             num = prefix + "".join(str(x) for x in rng.integers(0, 10, 12))
-            if num not in w.cards:
+            if num not in w.cards and num not in RESERVED_CARDS:
                 break
         w.cards[num] = owner
         w.card_bank[num] = bank
@@ -213,7 +214,7 @@ def build_assets(w: World) -> None:
         owner = persons[int(rng.integers(n))]
         while True:
             plate = plate_str(owner.mahalla.regionId, rng)
-            if plate not in w.vehicles:
+            if plate not in w.vehicles and plate not in RESERVED_PLATES:
                 break
         brand, model = CAR_MODELS[rng.integers(len(CAR_MODELS))]
         w.vehicles[plate] = {"owner": owner, "brand": brand, "model": model,

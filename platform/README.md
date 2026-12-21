@@ -38,7 +38,7 @@ module draws from its own named random stream (`semurg/rng.py`).
 5. `export.py`: the bundle in `contracts/contract.ts`. Links are stored under both ends (`dir: "in"`, id + `:r`).
    Timelines keep up to 80-120 latest events for objects tied to a case, complaint or watch-list and the latest 5 for
    other objects (their full history is in the aggregated links: weight, firstSeen, lastSeen); cameras keep the
-   latest 40 passes. objects/links/events/search are written as deterministic `.json.gz` (level 9, mtime 0, no name),
+   latest 40 passes. objects/links/events/search are written as deterministic `.json.gz` (level 6, mtime 0, no name),
    one shard at a time.
 
 ## Admin data
@@ -62,3 +62,48 @@ contributors, ODbL)". ADM1 assigns districts to regions and fills the places whe
     `tests/test_bundle.py::test_point_only_districts_are_known` fails if this list changes.
 - Mahallas are synthetic: about one per 3,800 residents (9,623 in total), generic names, centers sampled inside the
   district polygon, synthetic risk factors (share of youth without work, probation, previously convicted).
+
+`semurg/data/districts.geojson` and `semurg/data/regions.geojson` contain derived OpenStreetMap geometry (ODbL) for
+the four hole-filled districts and the regions built from them; they stay in this public repository as they are.
+
+## Aggregates, forecast, risk (P2)
+
+- `stats.py`: monthly counts 2021-01..2026-11 per mahalla x crime type. Yearly national totals are fixed
+  (2021 98,400; 2022 111,800; 2023 127,300; 2024 142,600; 2025 155,002, the published figure; 2026 Jan-Nov 151,900)
+  and split by a multinomial draw over mahalla x type x month with probabilities from population, a regional rate
+  (Tashkent city pinned to 942 per 100k in 2025, others relative), crime-type shares with their own seasonality and
+  trend (cyber fraud grows ~28 % a year), and the mahalla's social factors. Totals are exact, lower levels are random.
+- `forecast.py` (model `poisson-seasonal-v1`): per district x crime type a Poisson regression with log link on a linear
+  trend and 11 month-of-year effects, fitted by IRLS; over-dispersion from Pearson residuals; 90 % band
+  mean ± 1.645·sqrt(phi·mean). Mahallas get the district forecast allocated by their share of the last 6 months,
+  shrunk toward their long-run share, so a local rise shows in the mahalla while totals stay coherent; regions and the
+  country are bottom-up sums with added variances. Baseline `seasonal-naive` (same month last year). Backtest: refit on
+  data up to 2026-05, predict 2026-06..2026-11, MAE of model and baseline on every forecast (`backtest`).
+  `changePct` = next month vs the same month last year.
+- `risk.py`: score 0..100 = weighted percentile rank of the forecast rise of the worst crime type (35 %), expected
+  crimes per 1,000 residents (25 %), youth without work (15 %), previously convicted (15 %), probation (10 %).
+  Red = top 4 % or a forecast spike (worst type at least 2.5x its usual level for the month and at least 3 cases
+  expected); yellow = next 16 %. Recommendations are templates per crime type and risk factor, each with an agency.
+- `registry.py`: PF-241 causes register (two entries for every red mahalla plus entries for closed cases), alerts
+  (watch-list camera hits, linked cases across districts, forecast spikes, complaints repeating earlier numbers),
+  watch-list, scenarios and a seed audit log.
+
+## Demo scenarios: fixed ids
+
+All ids are constants in `semurg/scenario_ids.py` and asserted by `tests/test_p2.py`; random PINFLs never start with
+`000`, and scenario phones, cards and plates are reserved before random numbers are drawn.
+
+- A "Bir guruh, üç tuman": cases `case:A1` (Olmazor), `case:A2` (Çilonzor), `case:A3` (Yunusobod); persons
+  `person:00020260000001` Şerzod Karimov, `...002` Ötkir Yöldoşev, `...003` Ğayrat Ergaşev, `...004` Maʼruf Çoriyev,
+  `...005` Jasur Qodirov; shared phone `phone:998901112233` (in A1 and A2); vehicle `vehicle:01A555KA` (01 A 555 KA,
+  owner Ğayrat Ergaşev) seen by ANPR near all three scenes. Entry `/obyekt/case/case:A1`.
+- B "Kiberfiribgarlik tarmoği": phones `phone:998951230001`, `...0002`, `phone:998971230003`, `...0004`,
+  `phone:998331230005`; cards `card:9860000012340001..3`; collector cards `card:8600000056780001..2`; droppers
+  `person:00020260000011..13`, organizer `person:00020260000014`; complaints `complaint:B01..B40`.
+- C "Qidiruvdagi avtomobil": `vehicle:01B707SA` (01 B 707 SA), owner `person:00020260000021`, 7 camera passes in the
+  last 22 h, alerts `alert:C1..C3`.
+- D "Qizil mahalla": `mahalla:TK-olmazor-m004` (Bobur MFY, Olmazor), red, top crime type street theft, alert `alert:D1`,
+  causes entries. Entry `/prognoz?scope=mahalla&id=TK-olmazor-m004&type=street_theft`.
+
+Admin, forecast and risk files use bare ids (`TK`, `TK-olmazor`, `TK-olmazor-m004`); ontology objects use
+type-prefixed ids (`mahalla:TK-olmazor-m004`).

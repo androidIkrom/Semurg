@@ -15,8 +15,8 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
-from . import admin, graph, world
-from .activity import CRIME_TYPES
+from . import admin, forecast, graph, registry, risk, stats, world
+from .activity import CRIME_LABEL, CRIME_TYPES
 from .normalize import index_term, key_of_term
 from .resolve import SOURCES, Resolver, source_info
 from .shard import shard_of
@@ -32,11 +32,11 @@ def dump(path: Path, data) -> None:
 
 
 def dump_gz(path: Path, data) -> None:
-    """Deterministic gzip: no file name, mtime 0, level 9."""
+    """Deterministic gzip: no file name, mtime 0, level 6."""
     path.parent.mkdir(parents=True, exist_ok=True)
     raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     buf = io.BytesIO()
-    with gzip.GzipFile(filename="", mode="wb", fileobj=buf, compresslevel=9, mtime=0) as gz:
+    with gzip.GzipFile(filename="", mode="wb", fileobj=buf, compresslevel=6, mtime=0) as gz:
         gz.write(raw)
     path.write_bytes(buf.getvalue())
 
@@ -178,9 +178,18 @@ def run(out: Path, scale: str, seed: int) -> dict:
     linked = graph.link_cases(res)
     res.extra_interest = watchlist_ids(w)
     res.finish()
+    agg = stats.build(w)
+    fc = forecast.run(agg, FORECAST_MONTHS)
+    risks = risk.compute(w, agg, fc)
+    by_mid = {r["mahallaId"]: r for r in risks}
+    for m in w.mahallas:
+        r = by_mid[m.id]
+        m.category = r["category"]
+        onto.objects[f"mahalla:{m.id}"]["risk"] = {"score": r["score"], "reasons": risk.reasons(r)}
     shards = 64 if scale == "small" else 128
     if out.exists():
-        for sub in ("objects", "links", "events", "search", "admin", "geo", "cases"):
+        for sub in ("objects", "links", "events", "search", "admin", "geo", "cases", "incidents", "stats", "forecast",
+                    "risk"):
             shutil.rmtree(out / sub, ignore_errors=True)
     out.mkdir(parents=True, exist_ok=True)
     gen_at = world.NOW.isoformat()
@@ -242,6 +251,30 @@ def run(out: Path, scale: str, seed: int) -> dict:
         per_region[c["regionId"]].append(c)
     for rid in sorted(per_region):
         dump(out / f"cases/regions/{rid}.json", per_region[rid])
+
+    # P2: incidents, aggregates, forecast, risk, registers
+    inc: dict[str, list[dict]] = defaultdict(list)
+    for r in sorted(res.case_rows, key=lambda r: (r["openedAt"], r["id"])):
+        inc[r["regionId"]].append({"id": "incident:" + r["id"].split(":", 1)[1], "caseId": r["id"],
+                                   "crimeType": r["crimeType"], "at": r["openedAt"], "geo": [float(x) for x in r["geo"]],
+                                   "regionId": r["regionId"], "districtId": r["districtId"], "mahallaId": r["mahallaId"]})
+    for rid in sorted(inc):
+        dump(out / f"incidents/{rid}.json", inc[rid])
+    dcube, rcube = stats.by_level(agg)
+    dump(out / "stats/national.json", stats.series_set("UZ", rcube.sum(axis=0), agg.months, CRIME_LABEL))
+    for i, rid in enumerate(agg.region_ids):
+        dump(out / f"stats/regions/{rid}.json", stats.series_set(rid, rcube[i], agg.months, CRIME_LABEL))
+    dump(out / "forecast/regions.json", fc.regions)
+    for rid, rows in sorted(fc.districts.items()):
+        dump(out / f"forecast/districts/{rid}.json", rows)
+    for did, rows in sorted(fc.mahallas.items()):
+        dump_gz(out / f"forecast/mahallas/{did}.json.gz", rows)
+    dump_gz(out / "risk/mahallas.json.gz", [{k: v for k, v in r.items() if not k.startswith("_")} for r in risks])
+    dump(out / "causes.json", registry.causes(w, risks, res.case_rows, risk.AGENCY))
+    dump(out / "alerts.json", registry.alerts(w, onto, risks, cases, res.cam_name))
+    dump(out / "watchlist.json", registry.watchlist(w))
+    dump(out / "scenarios.json", registry.scenarios(w))
+    dump(out / "audit_seed.json", registry.audit_seed(w))
 
     counts: dict[str, int] = defaultdict(int)
     for o in onto.objects.values():

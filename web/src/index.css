@@ -205,43 +205,178 @@
 .vs-chips { scrollbar-width: none; }
 .vs-chips::-webkit-scrollbar { display: none; }
 
-/* The New Era phoenix in the landing hero. One image, three layers: each wing beats around its
-   shoulder and the body sits between them. The image carries a soft semi-transparent glow, so hard
-   cuts would show: the layers use feathered masks that cross-fade over about 80 px (x 437–520 and
-   582–666 of 1040), and every layer fades out at the image border so a turned wing never shows a
-   straight edge. */
-.phoenix-wing,
-.phoenix-body {
-  mask-composite: intersect;
-  -webkit-mask-composite: source-in;
-}
-.phoenix-left {
-  mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 42%, transparent 50%), linear-gradient(to bottom, transparent 0, #000 4%, #000 80%, transparent 98%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 42%, transparent 50%), linear-gradient(to bottom, transparent 0, #000 4%, #000 80%, transparent 98%);
+/* The New Era phoenix in CSS 3D (Phoenix.tsx). A perspective stage; inside it a tilt layer (mouse
+   parallax), a sway layer (slow idle turn) and the bird. The bird is one image in three layers: the
+   wings beat on their shoulders and cross-fade into the body through feathered masks (x 437–520 and
+   582–666 of 1040), and every layer fades out toward the image border, so no seam or box edge shows.
+   Rings, halo, floor glow, embers and the sweep are transform and opacity only. */
+.ph-stage { perspective: 1100px; perspective-origin: 50% 42%; }
+.ph-tilt,
+.ph-sway,
+.ph-bird { position: absolute; inset: 0; transform-style: preserve-3d; }
+.ph-tilt { transform: rotateX(var(--ph-rx, 0deg)) rotateY(var(--ph-ry, 0deg)); }
+.ph-layer,
+.ph-glow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ph-layer img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ph-layer { mask-composite: intersect; -webkit-mask-composite: source-in; }
+.ph-left {
+  mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 42%, transparent 50%), linear-gradient(to bottom, transparent 0, #000 4%, #000 74%, transparent 96%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 42%, transparent 50%), linear-gradient(to bottom, transparent 0, #000 4%, #000 74%, transparent 96%);
   transform-origin: 46% 46%;
 }
-.phoenix-right {
-  mask-image: linear-gradient(to right, transparent 56%, #000 64%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 4%, #000 80%, transparent 98%);
-  -webkit-mask-image: linear-gradient(to right, transparent 56%, #000 64%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 4%, #000 80%, transparent 98%);
+.ph-right {
+  mask-image: linear-gradient(to right, transparent 56%, #000 64%, #000 88%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 4%, #000 74%, transparent 96%);
+  -webkit-mask-image: linear-gradient(to right, transparent 56%, #000 64%, #000 88%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 4%, #000 74%, transparent 96%);
   transform-origin: 58% 46%;
 }
-.phoenix-body {
-  mask-image: linear-gradient(to right, transparent 42%, #000 50%, #000 56%, transparent 64%), linear-gradient(to bottom, transparent 0, #000 4%, #000 80%, transparent 98%);
-  -webkit-mask-image: linear-gradient(to right, transparent 42%, #000 50%, #000 56%, transparent 64%), linear-gradient(to bottom, transparent 0, #000 4%, #000 80%, transparent 98%);
+.ph-body {
+  mask-image: linear-gradient(to right, transparent 42%, #000 50%, #000 56%, transparent 64%), linear-gradient(to bottom, transparent 0, #000 4%, #000 74%, transparent 96%);
+  -webkit-mask-image: linear-gradient(to right, transparent 42%, #000 50%, #000 56%, transparent 64%), linear-gradient(to bottom, transparent 0, #000 4%, #000 74%, transparent 96%);
 }
-.phoenix-glow {
-  background: radial-gradient(closest-side at 52% 50%, rgb(47 155 255 / 0.35), transparent 75%);
-  filter: blur(18px);
-  opacity: 0.6;
+.ph-glow { filter: blur(14px); opacity: 0.45; transform: translateZ(-30px); }
+.ph-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  pointer-events: none;
 }
-.phoenix-bob { filter: drop-shadow(0 0 14px rgb(47 155 255 / 0.35)); }
+.ph-sheen > span {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -40%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent 10%, rgb(255 255 255 / 0.55) 45%, rgb(111 208 255 / 0.5) 58%, transparent 90%);
+  opacity: 0;
+}
+.ph-halo {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 120%;
+  aspect-ratio: 1.6;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(47 155 255 / 0.42), rgb(11 61 145 / 0.22) 55%, transparent 100%);
+  opacity: 0.75;
+}
+.ph-floor {
+  position: absolute;
+  left: 50%;
+  bottom: -9%;
+  width: 62%;
+  height: 16%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(111 208 255 / 0.55), rgb(47 155 255 / 0.18) 60%, transparent 100%);
+  filter: blur(6px);
+  opacity: 0.7;
+}
+.ph-ring {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 96%;
+  aspect-ratio: 1;
+  margin-left: -48%;
+  margin-top: -48%;
+  border-radius: 50%;
+  border: 2px solid rgb(47 155 255 / 0.4);
+  border-top-color: #6fd0ff;
+  box-shadow: 0 0 14px rgb(47 155 255 / 0.3), inset 0 0 14px rgb(47 155 255 / 0.2);
+  transform: rotateX(72deg);
+}
+.ph-ring-2 {
+  width: 118%;
+  margin-left: -59%;
+  margin-top: -59%;
+  border: 1px solid rgb(111 208 255 / 0.18);
+  border-left-color: rgb(111 208 255 / 0.55);
+  box-shadow: none;
+  transform: rotateX(77deg) rotateY(7deg);
+}
+.ph-embers { position: absolute; inset: -6% 0 0; pointer-events: none; }
+.ph-embers > span {
+  position: absolute;
+  border-radius: 50%;
+  background: #6fd0ff;
+  box-shadow: 0 0 6px 2px rgb(111 208 255 / 0.6);
+  filter: blur(0.4px);
+  opacity: 0;
+}
+@media (max-width: 767px) {
+  .ph-embers > span:nth-child(n + 11) { display: none; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .phoenix-left { animation: phoenix-left 2.4s ease-in-out infinite; will-change: transform; }
-  .phoenix-right { animation: phoenix-right 2.4s ease-in-out infinite; will-change: transform; }
-  .phoenix-bob { animation: phoenix-bob 2.4s ease-in-out infinite; }
-  .phoenix-glow { animation: phoenix-glow 2.4s ease-in-out infinite; }
+  .ph-tilt { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .ph-sway { animation: ph-sway 9s ease-in-out infinite; }
+  .ph-bird { animation: ph-lift 1.8s infinite; will-change: transform; }
+  .ph-left { animation: ph-left 1.8s infinite; will-change: transform; }
+  .ph-right { animation: ph-right 1.8s infinite; will-change: transform; }
+  .ph-glow { animation: ph-pulse 1.8s infinite; }
+  .ph-halo { animation: ph-halo 1.8s infinite; }
+  .ph-floor { animation: ph-floor 1.8s infinite; }
+  .ph-ring-1 { animation: ph-ring-1 14s linear infinite; }
+  .ph-ring-2 { animation: ph-ring-2 22s linear infinite; }
+  .ph-sheen > span { animation: ph-sheen 4s ease-in-out infinite; }
+  .ph-embers > span { animation-name: ph-ember; animation-timing-function: linear; animation-iteration-count: infinite; }
 }
-@keyframes phoenix-left { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(7deg); } }
-@keyframes phoenix-right { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-7deg); } }
-@keyframes phoenix-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-@keyframes phoenix-glow { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.85; } }
+@media (prefers-reduced-motion: reduce) {
+  .ph-embers, .ph-sheen { display: none; }
+}
+/* A bird's beat: a fast downstroke (0–40%) that folds the wings toward the viewer, a slower upstroke. */
+@keyframes ph-left {
+  0% { transform: rotateY(0deg) rotateZ(8deg); animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.55); }
+  40% { transform: rotateY(32deg) rotateZ(-8deg); animation-timing-function: cubic-bezier(0.3, 0, 0.35, 1); }
+  100% { transform: rotateY(0deg) rotateZ(8deg); }
+}
+@keyframes ph-right {
+  0% { transform: rotateY(0deg) rotateZ(-8deg); animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.55); }
+  40% { transform: rotateY(-32deg) rotateZ(8deg); animation-timing-function: cubic-bezier(0.3, 0, 0.35, 1); }
+  100% { transform: rotateY(0deg) rotateZ(-8deg); }
+}
+@keyframes ph-lift {
+  0% { transform: translateY(0) scale(1); animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.55); }
+  40% { transform: translateY(-10px) scale(1.02); animation-timing-function: cubic-bezier(0.3, 0, 0.35, 1); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes ph-pulse { 0%, 100% { opacity: 0.3; } 40% { opacity: 0.8; } }
+@keyframes ph-halo { 0%, 100% { opacity: 0.55; transform: scale(0.96); } 40% { opacity: 1; transform: scale(1.04); } }
+@keyframes ph-floor { 0%, 100% { opacity: 0.45; transform: scale(0.78); } 40% { opacity: 0.9; transform: scale(1); } }
+@keyframes ph-sway {
+  0%, 100% { transform: rotateY(-6deg) rotateX(1deg); }
+  25% { transform: rotateY(0deg) rotateX(-3deg); }
+  50% { transform: rotateY(6deg) rotateX(0deg); }
+  75% { transform: rotateY(0deg) rotateX(3deg); }
+}
+@keyframes ph-ring-1 { from { transform: rotateX(72deg) rotateZ(0deg); } to { transform: rotateX(72deg) rotateZ(360deg); } }
+@keyframes ph-ring-2 { from { transform: rotateX(77deg) rotateY(7deg) rotateZ(0deg); } to { transform: rotateX(77deg) rotateY(7deg) rotateZ(-360deg); } }
+@keyframes ph-sheen {
+  0%, 50% { transform: translateX(0) skewX(-14deg); opacity: 0; }
+  56% { opacity: 1; }
+  88% { transform: translateX(380%) skewX(-14deg); opacity: 1; }
+  100% { transform: translateX(380%) skewX(-14deg); opacity: 0; }
+}
+@keyframes ph-ember {
+  0% { transform: translate(0, 0) scale(1); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translate(var(--ph-drift, 0px), -240px) scale(0.3); opacity: 0; }
+}
+
+/* The phoenix on a white rounded tile in the top bar and the sidebar, so it reads on any background. */
+.brand-tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 0 12px rgb(47 155 255 / 0.25);
+}
+.brand-tile img { width: 100%; height: 100%; object-fit: contain; }

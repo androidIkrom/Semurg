@@ -45,7 +45,9 @@ export function SyntheticBanner({ text = uz.app.banner }: { text?: string }) {
 function Brand() {
   return (
     <Link to="/" className="flex items-center gap-2.5 px-4 pt-4 pb-5 text-text no-underline">
-      <img src={`${import.meta.env.BASE_URL}brand/logo-64.png`} alt="" width={36} height={36} className="size-9 shrink-0" />
+      <span className="brand-tile">
+        <img src={`${import.meta.env.BASE_URL}brand/phoenix-mark-128.png`} alt="" width={28} height={28} />
+      </span>
       <span>
         <span className="block font-cond text-[21px] leading-none font-semibold">{uz.app.name}</span>
         <span className="mt-1 block text-[11px] leading-tight text-faint">{uz.app.tagline}</span>

@@ -97,13 +97,24 @@ export function matchScore(hit: SearchHit, query: string): number {
 export const isUnresolved = (h: SearchHit) => h.type === 'person' && h.id.startsWith('person:U')
 
 /**
- * Order hits of equal match quality: register-resolved before unresolved records, then more source
- * systems, then name, then id. The index carries no link counts, so links do not take part.
+ * Link degree of a hit, from an optional field S1 adds to person hits; missing means 0. The field name
+ * lives in one place until it is in the contract.
+ */
+export const DEGREE_FIELD = 'degree'
+export function degreeOf(h: SearchHit): number {
+  const v = (h as unknown as Record<string, unknown>)[DEGREE_FIELD]
+  return typeof v === 'number' && Number.isFinite(v) ? v : 0
+}
+
+/**
+ * Order hits of equal match quality: register-resolved before unresolved records, then more links,
+ * then more source systems, then name, then id.
  */
 export function compareHits(a: { h: SearchHit; s: number }, b: { h: SearchHit; s: number }): number {
   return (
     b.s - a.s ||
     Number(isUnresolved(a.h)) - Number(isUnresolved(b.h)) ||
+    degreeOf(b.h) - degreeOf(a.h) ||
     b.h.sources.length - a.h.sources.length ||
     a.h.label.localeCompare(b.h.label) ||
     // Last, the id in code-unit order: pinned scenario ids (person:000…) come before random PINFLs.

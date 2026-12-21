@@ -330,7 +330,12 @@ function FaceMatches({ index, faces, track, numbers, clips, onSelect }: { index:
                 <button type="button" onClick={() => onSelect(m.trackId)} className="flex w-full items-center gap-3 rounded-md border border-line-soft bg-deck p-2 text-left hover:border-line">
                   <Thumb track={tr} className="h-12 w-12 shrink-0 rounded" />
                   <span className="min-w-0 flex-1">
-                    <span className="block font-medium">{V.track(numbers.get(tr.id) ?? 0)}</span>
+                    <span className="flex flex-wrap items-baseline gap-2">
+                      <span className="font-medium">{V.track(numbers.get(tr.id) ?? 0)}</span>
+                      {m.sameClip !== undefined && (
+                        <span className={`rounded border px-1.5 text-[11px] ${m.sameClip ? 'border-line text-dim' : 'border-teal/50 text-teal'}`}>{m.sameClip ? V.sameCamera : V.otherCamera}</span>
+                      )}
+                    </span>
                     <span className="block truncate text-[12px] text-dim">
                       {clip?.cameraLabel} · {clip ? formatClipTime(clipTime(clip, tr.t0)) : ''}
                     </span>

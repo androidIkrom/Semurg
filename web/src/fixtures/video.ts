@@ -29,10 +29,10 @@ export const videoFaces: FacesFile = {
     {
       trackId: 'trk-clipA-1',
       similar: [
-        { trackId: 'trk-clipB-2', score: 0.41 },
-        { trackId: 'trk-clipB-1', score: 0.78 },
+        { trackId: 'trk-clipB-2', score: 0.41, sameClip: false },
+        { trackId: 'trk-clipB-1', score: 0.78, sameClip: false },
         { trackId: 'trk-gone', score: 0.99 },
-        { trackId: 'trk-clipA-2', score: 0.52 },
+        { trackId: 'trk-clipA-2', score: 0.52, sameClip: true },
       ],
     },
     { trackId: 'trk-clipB-1', similar: [{ trackId: 'trk-clipA-1', score: 0.78 }] },

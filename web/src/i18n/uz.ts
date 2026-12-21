@@ -488,6 +488,8 @@ export const uz = {
     faceField: (n: number) => `Kuzatuv #${n}, yuz tasviri`,
     facesTitle: 'Öxşaş yuzlar',
     similarity: 'öxşaşlik',
+    sameCamera: 'şu kamera',
+    otherCamera: 'boşqa kamera',
     faceNote: 'Taxminiy natija. Şaxsni aniqlaş faqat tahlilçi tasdiqidan keyin.',
     threshold: (pct: string, model: string) => `Çegara: ${pct}% (${model}). Undan past öxşaşlik körsatilmaydi.`,
     noMatches: 'Çegaradan yuqori öxşaş yuz topilmadi.',

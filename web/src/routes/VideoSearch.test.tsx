@@ -60,6 +60,8 @@ describe('video search page', () => {
     const list = screen.getByRole('heading', { name: V.facesTitle }).closest('section')!
     const scores = within(list).getAllByText(/^\d+%$/).map((n) => n.textContent)
     expect(scores).toEqual(['78%', '52%', '41%'])
+    const chips = within(list).getAllByText(new RegExp(`^(${V.sameCamera}|${V.otherCamera})$`)).map((n) => n.textContent)
+    expect(chips).toEqual([V.otherCamera, V.sameCamera, V.otherCamera])
     expect(within(list).getByText(V.faceNote)).toBeTruthy()
   })
 

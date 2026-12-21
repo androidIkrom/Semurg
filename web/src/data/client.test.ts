@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FixtureClient } from './client'
+import { DEGREE_FIELD, FixtureClient } from './client'
 import { buildFixtureFiles } from '../fixtures'
 
 const client = new FixtureClient(buildFixtureFiles())
@@ -75,6 +75,19 @@ describe('search ranking within equal match quality', () => {
   it.each(['Şerzod Karimov', 'Karimov Sherzod', 'Шерзод Каримов'])('puts the multi-source register person first, the unresolved record last: %s', async (q) => {
     const ids = (await ranked.search(q)).map((h) => h.id)
     expect(ids).toEqual(['person:00020260000001', 'person:00000000000002', 'person:Umobil-AB0091928'])
+  })
+
+  it('ranks more links first among resolved persons, before source count; missing degree is 0', async () => {
+    const f = buildFixtureFiles()
+    const few = { ...hit('person:00000000000009', 'Şerzod Karimov', ['aholi', 'mobil', 'ishlar', 'avto']), [DEGREE_FIELD]: 2 }
+    const many = { ...hit('person:01987654321000', 'Şerzod Karimov', ['aholi']), [DEGREE_FIELD]: 40 }
+    const none = hit('person:00000000000001', 'Şerzod Karimov', ['aholi', 'mobil'])
+    const unresolved = { ...kinds[0]!, [DEGREE_FIELD]: 99 }
+    const set = [none, few, unresolved, many]
+    f['search/se.json'] = set
+    f['search/ka.json'] = set
+    const ids = (await new FixtureClient(f).search('Şerzod Karimov')).map((h) => h.id)
+    expect(ids).toEqual(['person:01987654321000', 'person:00000000000009', 'person:00000000000001', 'person:Umobil-AB0091928'])
   })
 
   it('breaks a full tie by id, so the pinned scenario person wins', async () => {

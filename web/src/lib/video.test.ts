@@ -47,9 +47,9 @@ describe('video overlay and timeline', () => {
 describe('face matches', () => {
   it('ranks from similar[] best first, drops unknown tracks and the track itself', () => {
     expect(similarFaces(videoFaces, videoIndex, 'trk-clipA-1')).toEqual([
-      { trackId: 'trk-clipB-1', score: 0.78 },
-      { trackId: 'trk-clipA-2', score: 0.52 },
-      { trackId: 'trk-clipB-2', score: 0.41 },
+      { trackId: 'trk-clipB-1', score: 0.78, sameClip: false },
+      { trackId: 'trk-clipA-2', score: 0.52, sameClip: true },
+      { trackId: 'trk-clipB-2', score: 0.41, sameClip: false },
     ])
   })
   it('caps at ten and tolerates a track without matches or no faces file', () => {

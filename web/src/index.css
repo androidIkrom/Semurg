@@ -165,3 +165,40 @@
 @media (prefers-reduced-motion: reduce) {
   .landing-threads .thread-live { animation: none; }
 }
+
+/* Landing video search showpiece: a dark glass console with gold accents. */
+.vs-show {
+  background:
+    radial-gradient(60rem 22rem at 18% 0%, rgb(232 176 75 / 0.09), transparent 70%),
+    linear-gradient(180deg, var(--color-deck), var(--color-ink));
+}
+.vs-bar {
+  background: linear-gradient(180deg, rgb(30 54 78 / 0.75), rgb(15 28 43 / 0.85));
+  box-shadow: 0 0 0 1px rgb(232 176 75 / 0.08), 0 18px 40px -24px rgb(232 176 75 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  backdrop-filter: blur(6px);
+}
+.vs-glass {
+  background: linear-gradient(180deg, rgb(30 54 78 / 0.6), rgb(20 37 54 / 0.6));
+  backdrop-filter: blur(6px);
+}
+.vs-caret { animation: vs-blink 1s steps(1) infinite; }
+@keyframes vs-blink { 50% { opacity: 0; } }
+.vs-scan {
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  box-shadow: 0 0 18px 4px rgb(232 176 75 / 0.35);
+  animation: vs-scan 1.6s ease-in-out 1 forwards;
+}
+@keyframes vs-scan {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+.vs-in { animation: vs-in 0.45s ease-out both; }
+@keyframes vs-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .vs-caret, .vs-scan, .vs-in { animation: none; }
+  .vs-scan { display: none; }
+}
+.vs-chips { scrollbar-width: none; }
+.vs-chips::-webkit-scrollbar { display: none; }

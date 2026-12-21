@@ -6,6 +6,7 @@ import { formatNumber } from '../lib/format'
 import { ATTRIBUTION, GITHUB_URL, TEAM_NAME } from '../lib/project'
 import { useSession } from '../state/store'
 import { SyntheticBanner } from '../components/Shell'
+import { VideoShowcase } from '../components/VideoShowcase'
 
 const L = uz.landing
 const MEDIA = `${import.meta.env.BASE_URL}media/`
@@ -54,6 +55,7 @@ function TopBar({ cta }: { cta: { to: string; label: string } }) {
         </Link>
         <nav aria-label={uz.app.name} className="hidden flex-1 gap-5 text-sm md:flex">
           {[
+            ['#video-qidiruv', L.showcase.nav],
             ['#muammo', L.navProblem],
             ['#yecim', L.navSolution],
             ['#video', L.navVideo],
@@ -149,7 +151,7 @@ export function Landing() {
 
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-ink">
-      <SyntheticBanner />
+      <SyntheticBanner text={uz.app.bannerVideo} />
       <div className="min-h-0 flex-1 overflow-y-auto" id="landing-scroll">
         <TopBar cta={cta} />
         <main>
@@ -178,6 +180,9 @@ export function Landing() {
               </div>
             </div>
           </section>
+
+          {/* Video search showpiece, right under the hero. */}
+          <VideoShowcase onHow={(e) => jump(e, 'xavfsizlik')} />
 
           {/* 2. Problem */}
           <Section id="muammo" title={L.problemTitle}>

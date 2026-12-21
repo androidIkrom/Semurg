@@ -34,10 +34,10 @@ const SYSTEM: NavItem[] = [
   { to: '/audit', label: uz.nav.audit },
 ]
 
-export function SyntheticBanner() {
+export function SyntheticBanner({ text = uz.app.banner }: { text?: string }) {
   return (
     <div className="synthetic-band border-b border-gold/40 px-4 py-1 text-center font-cond text-[13px] font-semibold tracking-[0.06em] text-gold" role="note">
-      {uz.app.banner}
+      {text}
     </div>
   )
 }
@@ -197,7 +197,7 @@ export function Shell() {
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-gold focus:px-3 focus:py-1 focus:text-ink">
         {uz.app.skipToContent}
       </a>
-      <SyntheticBanner />
+      <SyntheticBanner text={pathname === '/video-qidiruv' ? uz.app.bannerVideo : uz.app.banner} />
       <div className="flex min-h-0 flex-1">
         <Nav open={navOpen} onNavigate={() => setNavOpen(false)} />
         {navOpen && <div className="fixed inset-0 z-30 bg-ink/70 lg:hidden" onClick={() => setNavOpen(false)} aria-hidden="true" />}

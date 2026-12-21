@@ -1,0 +1,19 @@
+# generated data bundle
+web/public/data/
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+# node
+node_modules/
+web/dist/
+# local
+.env
+.env.*
+*.local.md
+.playwright-mcp/
+out/

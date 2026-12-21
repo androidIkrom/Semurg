@@ -1,0 +1,33 @@
+{
+  "_doc": "Shared cases for normalize(). Python (platform/semurg/normalize.py) and TypeScript (web/src/lib/normalize.ts) must both pass all of them. Owner: coordinator.",
+  "cases": [
+    { "in": "Şerzod Karimov", "out": "serzodkarimov" },
+    { "in": "Sherzod Karimov", "out": "serzodkarimov" },
+    { "in": "Шерзод Каримов", "out": "serzodkarimov" },
+    { "in": "Ötkir", "out": "otkir" },
+    { "in": "O'tkir", "out": "otkir" },
+    { "in": "Oʻtkir", "out": "otkir" },
+    { "in": "O‘tkir", "out": "otkir" },
+    { "in": "Ўткир", "out": "otkir" },
+    { "in": "Ğayrat", "out": "gayrat" },
+    { "in": "G'ayrat", "out": "gayrat" },
+    { "in": "Ғайрат", "out": "gayrat" },
+    { "in": "Çilonzor", "out": "cilonzor" },
+    { "in": "Chilonzor", "out": "cilonzor" },
+    { "in": "Чилонзор", "out": "cilonzor" },
+    { "in": "Maʼruf", "out": "maruf" },
+    { "in": "Qodirov", "out": "qodirov" },
+    { "in": "Қодиров", "out": "qodirov" },
+    { "in": "Hasan", "out": "hasan" },
+    { "in": "Ҳасан", "out": "hasan" },
+    { "in": "+998 90 123-45-67", "out": "998901234567" },
+    { "in": "01 A 123 BC", "out": "01a123bc" },
+    { "in": "8600 1234 5678 9012", "out": "8600123456789012" },
+    { "in": "  Yunusobod  tumani ", "out": "yunusobodtumani" }
+  ],
+  "searchKey": [
+    { "in": "Şerzod", "key": "se" },
+    { "in": "Ш", "key": "s_" },
+    { "in": "01 A 123 BC", "key": "01" }
+  ]
+}

@@ -338,7 +338,7 @@ export const uz = {
     tryScenario: 'Ssenariyda sinab köriş',
     videoTitle: 'Ikki daqiqada Semurg',
     videoLead: 'Tergovçi qidiruvdan boşlab guruhni topadi, rahbar qizil mahallani köradi.',
-    videoLabel: 'Semurg demo videosi, 1 daqiqa 40 soniya',
+    videoLabel: 'Semurg demo videosi, 1 daqiqa 54 soniya',
     securityTitle: 'Xavfsizlik va işonç',
     security: [
       'Maxfiy maydon faqat asos körsatilganda oçiladi.',

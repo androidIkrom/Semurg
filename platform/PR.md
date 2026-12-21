@@ -21,23 +21,27 @@
 pip install -e "platform[dev]"
 cd platform
 python -m semurg.export --out ../web/public/data --scale small    # about 20 s
-python -m semurg.export --out ../web/public/data --scale full     # see numbers below
+python -m semurg.export --out ../web/public/data --scale full     # about 2 min, see numbers below
 pytest -q && ruff check .
 ```
 
 ## Numbers
 
-| | small | full |
+| | small (laptop) | full (CI, GitHub ubuntu runner) |
 | --- | --- | --- |
 | persons | 5,000 | 100,000 |
-| objects | 32,224 | see the full run |
-| links | 48,017 | |
-| timeline events | 74,219 | |
-| files | 5,309 | |
-| bundle (gzip where the contract says) | 21.7 MB | about 210 MB (estimated from a 1/5-scale run) |
-| largest file | 0.38 MB | under 5 MB |
-| run time on the laptop | 20 s | about 2-2.5 min (estimated) |
-| peak RAM | 382 MB | about 2.4 GB (estimated) |
+| objects | 32,224 | 432,886 |
+| links | 48,017 | 1,068,992 |
+| timeline events | 74,219 | 1,280,052 |
+| files | 5,309 | 21,699 |
+| bundle (gzip where the contract says) | 21.7 MB | 204.9 MB (budget 250 MB) |
+| largest file | 0.38 MB (`risk/mahallas.json.gz`) | 3.98 MB (`cases/index.json`; limit 5 MB) |
+| run time | 20 s | 114.8 s (budget 10 min) |
+| peak RAM | 382 MB | not measured in CI (estimated about 2.4 GB from a 1/5-scale run) |
+
+The full column is the export log line of the first Pages build after the merge:
+`semurg export: scale=full seed=2026 files=21699 size=204.9 MB largest=cases/index.json 3.98 MB objects=432886
+links=1068992 events=1280052 in 114.8 s`.
 
 Entity resolution (small): about 17,000 person records resolve with 9 wrong merges (0.05 %), 75 left unresolved.
 

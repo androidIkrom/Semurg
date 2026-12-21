@@ -194,7 +194,7 @@ export function Shell() {
           e.preventDefault()
           main.current?.focus()
         }}
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-gold focus:px-3 focus:py-1 focus:text-ink">
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-solid focus:px-3 focus:py-1 focus:text-white">
         {uz.app.skipToContent}
       </a>
       <SyntheticBanner text={pathname === '/video-qidiruv' ? uz.app.bannerVideo : uz.app.banner} />

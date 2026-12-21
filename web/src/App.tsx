@@ -17,6 +17,7 @@ import { Integration } from './routes/Integration'
 import { Audit } from './routes/Audit'
 
 const Graph = lazy(() => import('./routes/Graph').then((m) => ({ default: m.Graph })))
+const Forecast = lazy(() => import('./routes/Forecast').then((m) => ({ default: m.Forecast })))
 
 const page = (el: ReactNode) => <Suspense fallback={<Loading />}>{el}</Suspense>
 
@@ -45,7 +46,7 @@ export function AppRoutes() {
         <Route path="xarita" element={<Pending title={uz.nav.map} />} />
         <Route path="vaqt/:type/:id" element={<Timeline />} />
         <Route path="ogohlantirishlar" element={<Alerts />} />
-        <Route path="prognoz" element={<Pending title={uz.nav.forecast} />} />
+        <Route path="prognoz" element={page(<Forecast />)} />
         <Route path="ishlar" element={<Cases />} />
         <Route path="ishlar/:id" element={<CaseDetail />} />
         <Route path="integratsiya" element={<Integration />} />

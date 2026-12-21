@@ -1,3 +1,4 @@
+import { formatDecimal } from '../lib/format'
 import type { ObjectType, RiskCategory, SourceId } from '../types/contract'
 import { uz } from '../i18n/uz'
 import { TypeIcon } from './TypeIcon'
@@ -54,12 +55,12 @@ export function RiskPill({ category }: { category: RiskCategory }) {
 export function ScoreBar({ score }: { score: number }) {
   const cat: RiskCategory = score >= 70 ? 'red' : score >= 40 ? 'yellow' : 'green'
   return (
-    <span className="inline-flex items-center gap-2" title={`${uz.object.risk}: ${score}`}>
+    <span className="inline-flex items-center gap-2" title={`${uz.object.risk}: ${formatDecimal(score)}`}>
       <span className="h-1.5 w-20 overflow-hidden rounded-full bg-line-soft">
         <span className="block h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, score))}%`, background: RISK_VAR[cat] }} />
       </span>
       <span className="num font-cond text-sm font-semibold" style={{ color: RISK_VAR[cat] }}>
-        {score}
+        {formatDecimal(score)}
       </span>
     </span>
   )

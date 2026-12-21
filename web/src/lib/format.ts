@@ -20,6 +20,14 @@ export function formatNumber(n: number): string {
     .replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')
 }
 
+/** One decimal at most, decimal comma, grouped thousands: 1 234,5 */
+export function formatDecimal(n: number): string {
+  const r = Math.round(n * 10) / 10
+  const [int, frac] = Math.abs(r).toFixed(1).split('.')
+  const body = `${formatNumber(Number(int))}${frac && frac !== '0' ? `,${frac}` : ''}`
+  return r < 0 ? `−${body}` : body
+}
+
 export function formatSoum(n: number): string {
   return `${formatNumber(n)} söm`
 }

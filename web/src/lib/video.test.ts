@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { boxAt, filterTracks, lanes, mediaUrl, NO_FILTER, similarFaces, sourcesOf, staticVideoSource } from './video'
+import { boxAt, clampBox, filterTracks, lanes, mediaUrl, NO_FILTER, similarFaces, sourcesOf, staticVideoSource } from './video'
 import { videoFaces, videoIndex } from '../fixtures/video'
 
 const ids = (f: Partial<typeof NO_FILTER> & object) => filterTracks(videoIndex, { ...NO_FILTER, ...f }).map((t) => t.id)
@@ -33,6 +33,11 @@ describe('video overlay and timeline', () => {
     expect(boxAt(t, 3)![0]).toBeCloseTo(0.25)
     expect(boxAt(t, 6)![0]).toBeCloseTo(0.4)
     expect(boxAt(t, 6.5)).toBeNull()
+  })
+  it('cuts boxes to the frame', () => {
+    expect(clampBox([0.9, 0.7, 0.2, 0.5])).toEqual([0.9, 0.7, expect.closeTo(0.1), expect.closeTo(0.3)])
+    expect(clampBox([-0.1, 0.2, 0.3, 0.3])).toEqual([0, 0.2, expect.closeTo(0.2), 0.3])
+    expect(clampBox([1.1, 0.2, 0.3, 0.3])).toBeNull()
   })
   it('puts overlapping tracks in separate lanes', () => {
     const l = lanes(videoIndex.tracks.filter((x) => x.clipId === 'clipA'))

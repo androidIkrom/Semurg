@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from 'vitest'
-import { render, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import { FixtureClient } from '../data/client'
 import { DataProvider } from '../data/DataProvider'
 import { buildFixtureFiles } from '../fixtures'
@@ -76,6 +76,52 @@ describe('video search page', () => {
     const list = screen.getByRole('heading', { name: V.facesTitle }).closest('section')!
     expect(within(list).getByText(V.sameCamera)).toBeTruthy()
     expect(within(list).queryByText(V.otherCamera)).toBeNull()
+  })
+
+  it('opens the player when ?track= changes while the page is already open', async () => {
+    resetSession()
+    setRole('tergovchi')
+    setVideoSource(staticVideoSource(videoIndex, videoFaces))
+    let go: (to: string) => void = () => {}
+    function Nav() {
+      go = useNavigate()
+      return null
+    }
+    render(
+      <DataProvider client={new FixtureClient(buildFixtureFiles())}>
+        <MemoryRouter initialEntries={['/video-qidiruv']}>
+          <Nav />
+          <Routes>
+            <Route path="/video-qidiruv" element={<VideoSearch />} />
+          </Routes>
+        </MemoryRouter>
+      </DataProvider>,
+    )
+    expect(await screen.findByText(V.count(5))).toBeTruthy()
+    expect(screen.queryByRole('heading', { level: 2 })).toBeNull()
+    act(() => go('/video-qidiruv?track=trk-clipB-2'))
+    expect(await screen.findByRole('heading', { level: 2, name: V.track(5) })).toBeTruthy()
+    act(() => go('/video-qidiruv?camera=camera%3AK09999'))
+    expect(await screen.findByText(V.count(2))).toBeTruthy()
+  })
+
+  it('stops just after the selected track ends and keeps its gold box', async () => {
+    page('/video-qidiruv?track=trk-clipA-1')
+    await screen.findByRole('heading', { level: 2, name: V.track(1) })
+    const v = document.querySelector('video')!
+    const pause = vi.fn()
+    Object.defineProperty(v, 'paused', { configurable: true, get: () => false })
+    Object.defineProperty(v, 'currentTime', { configurable: true, get: () => 6.35, set: () => {} })
+    v.pause = pause
+    fireEvent(v, new Event('timeupdate'))
+    expect(pause).toHaveBeenCalledTimes(1)
+    expect(screen.getByText(`${V.track(1)} · 91%`)).toBeTruthy()
+    // Played again: no second stop, and the box goes once past the hold.
+    fireEvent(v, new Event('play'))
+    Object.defineProperty(v, 'currentTime', { configurable: true, get: () => 7, set: () => {} })
+    fireEvent(v, new Event('timeupdate'))
+    expect(pause).toHaveBeenCalledTimes(1)
+    expect(screen.queryByText(`${V.track(1)} · 91%`)).toBeNull()
   })
 
   it('cancelling the reason dialog shows nothing and writes nothing', async () => {

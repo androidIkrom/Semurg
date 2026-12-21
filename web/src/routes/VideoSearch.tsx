@@ -6,10 +6,12 @@ import { useQuery } from '../data/hooks'
 import { objectRoute } from '../lib/routes'
 import {
   boxAt,
+  clampBox,
   clipTime,
   COLOURS,
   filterTracks,
   formatClipTime,
+  HOLD_S,
   lanes,
   mediaUrl,
   NO_FILTER,
@@ -187,6 +189,13 @@ function Player({ clip, tracks, selected, numbers, onSelect }: { clip: VideoClip
   const video = useRef<HTMLVideoElement>(null)
   const [t, setT] = useState(selected.t0)
   const [broken, setBroken] = useState(false)
+  // Stop just after the selected track ends, so the viewer does not lose the subject.
+  const [held, setHeld] = useState(false)
+  const armed = useRef(true)
+  const end = useRef(selected.t1)
+  useEffect(() => {
+    end.current = selected.t1
+  })
   const shownT = broken ? selected.t0 : t
   const laneOf = useMemo(() => lanes(tracks), [tracks])
   const laneCount = Math.max(1, ...[...laneOf.values()].map((l) => l + 1))
@@ -200,6 +209,8 @@ function Player({ clip, tracks, selected, numbers, onSelect }: { clip: VideoClip
     const go = () => {
       v.currentTime = to
       setT(to)
+      armed.current = true
+      setHeld(false)
       v.play()?.catch(() => {})
     }
     if (v.readyState >= 1) go()
@@ -219,21 +230,37 @@ function Player({ clip, tracks, selected, numbers, onSelect }: { clip: VideoClip
   useEffect(() => {
     const v = video.current
     if (!v) return
-    const tick = () => setT(v.currentTime)
+    const at = (time: number) => {
+      setT(time)
+      if (armed.current && !v.paused && time >= end.current + HOLD_S) {
+        armed.current = false
+        v.pause()
+        setHeld(true)
+      }
+    }
+    const tick = () => at(v.currentTime)
+    // A seek back into the track re-arms the stop; pressing play after the stop resumes normally.
+    const seeked = () => {
+      if (v.currentTime < end.current) armed.current = true
+      at(v.currentTime)
+    }
+    const played = () => setHeld(false)
     v.addEventListener('timeupdate', tick)
-    v.addEventListener('seeked', tick)
+    v.addEventListener('seeked', seeked)
+    v.addEventListener('play', played)
     let handle = 0
     const rvfc = 'requestVideoFrameCallback' in v
     if (rvfc) {
       const frame = (_: number, meta: VideoFrameCallbackMetadata) => {
-        setT(meta.mediaTime)
+        at(meta.mediaTime)
         handle = v.requestVideoFrameCallback(frame)
       }
       handle = v.requestVideoFrameCallback(frame)
     }
     return () => {
       v.removeEventListener('timeupdate', tick)
-      v.removeEventListener('seeked', tick)
+      v.removeEventListener('seeked', seeked)
+      v.removeEventListener('play', played)
       if (rvfc) v.cancelVideoFrameCallback(handle)
     }
   }, [clip.id])
@@ -253,11 +280,15 @@ function Player({ clip, tracks, selected, numbers, onSelect }: { clip: VideoClip
           className="absolute inset-0 block h-full w-full"
           aria-label={`${clip.cameraLabel}, ${V.track(numbers.get(selected.id) ?? 0)}`}
         />
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           {tracks.map((tr) => {
-            const b = boxAt(tr, shownT)
-            if (!b) return null
             const on = tr.id === selected.id
+            // While stopped just past its end, the selected track keeps its last box.
+            const time = on && (held || (shownT > tr.t1 && shownT <= tr.t1 + HOLD_S)) ? Math.min(shownT, tr.t1) : shownT
+            const raw = boxAt(tr, time)
+            const b = raw && clampBox(raw)
+            if (!b) return null
+            const labelInside = b[1] < 0.06
             return (
               <div
                 key={tr.id}
@@ -265,7 +296,9 @@ function Player({ clip, tracks, selected, numbers, onSelect }: { clip: VideoClip
                 style={{ left: `${b[0] * 100}%`, top: `${b[1] * 100}%`, width: `${b[2] * 100}%`, height: `${b[3] * 100}%` }}
               >
                 {on && (
-                  <span className="absolute -top-[22px] left-[-2px] rounded-t bg-gold px-1.5 py-0.5 text-[12px] leading-none font-semibold whitespace-nowrap text-ink">
+                  <span
+                    className={`absolute left-[-2px] bg-gold px-1.5 py-0.5 text-[12px] leading-none font-semibold whitespace-nowrap text-ink ${labelInside ? 'top-[-2px] rounded-br' : '-top-[22px] rounded-t'}`}
+                  >
                     {V.track(numbers.get(tr.id) ?? 0)} · {pct(tr.conf)}
                   </span>
                 )}
@@ -430,6 +463,15 @@ export function VideoSearch() {
   const [params] = useSearchParams()
   const [filter, setFilter] = useState<VideoFilter>(() => ({ ...NO_FILTER, cameraId: params.get('camera') ?? undefined }))
   const [selectedId, setSelectedId] = useState<string | null>(() => params.get('track'))
+  // Follow ?track= and ?camera= when they change while the page is open (camera-card links, hash edits).
+  const trackParam = params.get('track')
+  const cameraParam = params.get('camera')
+  const [seenParams, setSeenParams] = useState({ track: trackParam, camera: cameraParam })
+  if (seenParams.track !== trackParam || seenParams.camera !== cameraParam) {
+    setSeenParams({ track: trackParam, camera: cameraParam })
+    if (trackParam !== seenParams.track && trackParam) setSelectedId(trackParam)
+    if (cameraParam !== seenParams.camera) setFilter((f) => ({ ...f, cameraId: cameraParam ?? undefined }))
+  }
   const [asking, setAsking] = useState(false)
   const [facesFor, setFacesFor] = useState<string | null>(null)
   const [showSources, setShowSources] = useState(false)

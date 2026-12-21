@@ -136,6 +136,18 @@ export function boxAt(track: VideoTrack, t: number): [number, number, number, nu
   return b[b.length - 1]!.slice(1) as [number, number, number, number]
 }
 
+/** A box cut to the frame (0–1); null when nothing of it is inside. */
+export function clampBox(b: [number, number, number, number]): [number, number, number, number] | null {
+  const x0 = Math.max(0, b[0])
+  const y0 = Math.max(0, b[1])
+  const x1 = Math.min(1, b[0] + b[2])
+  const y1 = Math.min(1, b[1] + b[3])
+  return x1 > x0 && y1 > y0 ? [x0, y0, x1 - x0, y1 - y0] : null
+}
+
+/** How long the player runs past the selected track's end before it stops on it. */
+export const HOLD_S = 0.3
+
 /** Up to `limit` precomputed matches for a face track, best first, only tracks that exist. */
 export function similarFaces(faces: FacesFile | null, index: VideoIndex, trackId: string, limit = 10): FaceMatch[] {
   const known = new Set(index.tracks.map((t) => t.id))

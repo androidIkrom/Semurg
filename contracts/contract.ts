@@ -155,6 +155,8 @@ export interface SearchHit {
   terms: string[];           // normalized terms that match this object
   sources: SourceId[];
   score?: number;
+  degree: number;            // number of links of the object
+  caseLinks?: number;        // links to criminal cases, present when non-zero
 }
 
 export interface CaseSummary {

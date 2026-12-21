@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEGREE_FIELD, FixtureClient } from './client'
+import { FixtureClient } from './client'
 import { buildFixtureFiles } from '../fixtures'
 
 const client = new FixtureClient(buildFixtureFiles())
@@ -79,15 +79,36 @@ describe('search ranking within equal match quality', () => {
 
   it('ranks more links first among resolved persons, before source count; missing degree is 0', async () => {
     const f = buildFixtureFiles()
-    const few = { ...hit('person:00000000000009', 'Şerzod Karimov', ['aholi', 'mobil', 'ishlar', 'avto']), [DEGREE_FIELD]: 2 }
-    const many = { ...hit('person:01987654321000', 'Şerzod Karimov', ['aholi']), [DEGREE_FIELD]: 40 }
+    const few = { ...hit('person:00000000000009', 'Şerzod Karimov', ['aholi', 'mobil', 'ishlar', 'avto']), degree: 2 }
+    const many = { ...hit('person:01987654321000', 'Şerzod Karimov', ['aholi']), degree: 40 }
     const none = hit('person:00000000000001', 'Şerzod Karimov', ['aholi', 'mobil'])
-    const unresolved = { ...kinds[0]!, [DEGREE_FIELD]: 99 }
+    const unresolved = { ...kinds[0]!, degree: 99 }
     const set = [none, few, unresolved, many]
     f['search/se.json'] = set
     f['search/ka.json'] = set
     const ids = (await new FixtureClient(f).search('Şerzod Karimov')).map((h) => h.id)
     expect(ids).toEqual(['person:01987654321000', 'person:00000000000009', 'person:00000000000001', 'person:Umobil-AB0091928'])
+  })
+
+  it('puts a watch-listed person above a namesake with more sources and case links', async () => {
+    const f = buildFixtureFiles()
+    const watched = { ...hit('person:09999999999999', 'Şerzod Karimov', ['aholi']), degree: 1 }
+    const busy = { ...hit('person:00000000000005', 'Şerzod Karimov', ['aholi', 'mobil', 'ishlar', 'avto', 'bank']), degree: 30, caseLinks: 2 }
+    f['search/se.json'] = [busy, watched]
+    f['search/ka.json'] = [busy, watched]
+    f['watchlist.json'] = [{ objectId: watched.id, reason: 'test', addedAt: '2026-12-01T00:00:00+05:00', addedBy: 'tergovchi.demo' }]
+    const ids = (await new FixtureClient(f).search('Şerzod Karimov')).map((h) => h.id)
+    expect(ids).toEqual([watched.id, busy.id])
+  })
+
+  it('ranks case links above link degree', async () => {
+    const f = buildFixtureFiles()
+    const cases = { ...hit('person:01000000000001', 'Şerzod Karimov', ['aholi']), degree: 3, caseLinks: 1 }
+    const links = { ...hit('person:01000000000002', 'Şerzod Karimov', ['aholi']), degree: 50 }
+    f['search/se.json'] = [links, cases]
+    f['search/ka.json'] = [links, cases]
+    const ids = (await new FixtureClient(f).search('Şerzod Karimov')).map((h) => h.id)
+    expect(ids).toEqual([cases.id, links.id])
   })
 
   it('breaks a full tie by id, so the pinned scenario person wins', async () => {

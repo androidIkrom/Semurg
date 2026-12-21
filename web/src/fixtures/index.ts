@@ -446,6 +446,7 @@ export function buildFixtureFiles(): Record<string, unknown> {
         label: o.label,
         terms: terms.filter((t) => termKey(t) === k),
         sources: o.sources,
+        degree: linkMap[o.id]?.length ?? 0,
         ...(o.subtitle ? { subtitle: o.subtitle } : {}),
       }
       ;((files[`search/${k}.json`] ??= []) as SearchHit[]).push(hit)

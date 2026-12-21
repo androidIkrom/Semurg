@@ -96,30 +96,24 @@ export function matchScore(hit: SearchHit, query: string): number {
 /** A person record that entity resolution could not tie to the population register ("person:U<source>-<record>"). */
 export const isUnresolved = (h: SearchHit) => h.type === 'person' && h.id.startsWith('person:U')
 
-/**
- * Link degree of a hit, from an optional field S1 adds to person hits; missing means 0. The field name
- * lives in one place until it is in the contract.
- */
-export const DEGREE_FIELD = 'degree'
-export function degreeOf(h: SearchHit): number {
-  const v = (h as unknown as Record<string, unknown>)[DEGREE_FIELD]
-  return typeof v === 'number' && Number.isFinite(v) ? v : 0
-}
+const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0)
 
 /**
- * Order hits of equal match quality: register-resolved before unresolved records, then more links,
- * then more source systems, then name, then id.
+ * Order hits of equal match quality: register-resolved before unresolved records, then watch-listed
+ * objects, then more case links, more links, more source systems, then name, then id. A bundle
+ * exported before degree existed reads it as 0.
  */
-export function compareHits(a: { h: SearchHit; s: number }, b: { h: SearchHit; s: number }): number {
-  return (
+export function compareHits(watched: ReadonlySet<string> = new Set()) {
+  return (a: { h: SearchHit; s: number }, b: { h: SearchHit; s: number }): number =>
     b.s - a.s ||
     Number(isUnresolved(a.h)) - Number(isUnresolved(b.h)) ||
-    degreeOf(b.h) - degreeOf(a.h) ||
+    Number(watched.has(b.h.id)) - Number(watched.has(a.h.id)) ||
+    num(b.h.caseLinks) - num(a.h.caseLinks) ||
+    num(b.h.degree) - num(a.h.degree) ||
     b.h.sources.length - a.h.sources.length ||
     a.h.label.localeCompare(b.h.label) ||
     // Last, the id in code-unit order: pinned scenario ids (person:000…) come before random PINFLs.
     (a.h.id < b.h.id ? -1 : a.h.id > b.h.id ? 1 : 0)
-  )
 }
 
 /** Shared implementation over a JSON file reader with the bundle layout from the contract. */
@@ -197,7 +191,12 @@ abstract class BundleClient implements DataClient {
   async search(query: string, options: SearchOptions = {}) {
     const plan = searchPlan(query)
     if (plan.kind === 'short') return []
-    const files = await Promise.all(plan.keys.map((k) => this.getOr<SearchHit[]>(`search/${k}.json`, [])))
+    // The watchlist ranks equal matches, so it loads with the index files (cached after the first search).
+    const [watch, ...files] = await Promise.all([
+      this.getOr<WatchItem[]>('watchlist.json', []),
+      ...plan.keys.map((k) => this.getOr<SearchHit[]>(`search/${k}.json`, [])),
+    ])
+    const watched = new Set(watch.map((w) => w.objectId))
     // A hit can sit in several key files (one per word); merge its terms.
     const merged = new Map<string, SearchHit>()
     for (const hits of files) {
@@ -221,7 +220,7 @@ abstract class BundleClient implements DataClient {
       if (s > 0) scored.push({ h, s })
     }
     return scored
-      .sort(compareHits)
+      .sort(compareHits(watched))
       .slice(0, options.limit ?? 200)
       .map((x) => x.h)
   }

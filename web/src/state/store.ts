@@ -108,6 +108,10 @@ export function removeFromGraph(id: string) {
   set({ ...state, graph: state.graph.filter((g) => g !== id) })
 }
 
+export function setGraph(ids: string[]) {
+  set({ ...state, graph: ids })
+}
+
 export function clearGraph() {
   set({ ...state, graph: [] })
 }

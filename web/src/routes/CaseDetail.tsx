@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import type { CaseSummary, OntologyObject } from '../types/contract'
 import type { DataClient } from '../data/client'
 import { uz } from '../i18n/uz'
-import { useQuery } from '../data/hooks'
+import { useClient, useQuery } from '../data/hooks'
 import { formatDate, formatDateTime, formatSoum } from '../lib/format'
 import { crimeLabel } from '../lib/labels'
 import { linkLabel } from '../lib/links'
@@ -52,6 +52,7 @@ export function CaseDetail() {
   const { id: raw = '' } = useParams()
   const id = decodeURIComponent(raw)
   const navigate = useNavigate()
+  const client = useClient()
   const data = useQuery(`case:${id}`, (c) => loadCase(c, id))
   const links = useQuery(`links:${id}`, (c) => c.links(id))
   const districts = useQuery('districts', (c) => c.districts())
@@ -83,8 +84,11 @@ export function CaseDetail() {
   const selected = c.linkedCaseIds.filter((l) => !deselected.includes(l))
   const people = (links.data ?? []).filter((l) => l.toType === 'person')
 
-  const openGraph = () => {
-    addToGraph([c.id, ...selected, ...viaIds, ...people.map((p) => p.to)])
+  // The group: this case, the selected linked cases, the shared evidence and everyone in those cases.
+  const openGraph = async () => {
+    const others = await Promise.all(selected.map((id) => client.links(id)))
+    const persons = [...people, ...others.flat()].filter((l) => l.toType === 'person').map((l) => l.to)
+    addToGraph([c.id, ...selected, ...viaIds, ...new Set(persons)])
     navigate('/graf')
   }
 
@@ -105,7 +109,7 @@ export function CaseDetail() {
             <Link to={objectRoute('case', c.id)} className="btn no-underline">
               {uz.cases.objectCard}
             </Link>
-            <button type="button" className="btn btn-primary" onClick={openGraph}>
+            <button type="button" className="btn btn-primary" onClick={() => void openGraph()}>
               {uz.cases.toGraph}
             </button>
           </div>

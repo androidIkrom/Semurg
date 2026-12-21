@@ -188,7 +188,7 @@ export function VideoShowcase({ onHow }: { onHow: (e: React.MouseEvent) => void 
               </p>
             )}
           </div>
-          <span className="num hidden shrink-0 rounded-md bg-gold px-2.5 py-1 text-[14px] font-semibold text-ink sm:inline-block" aria-hidden={!ready}>
+          <span className={`num hidden shrink-0 rounded-md bg-gold px-2.5 py-1 text-[14px] font-semibold text-ink sm:inline-block ${ready ? '' : 'invisible'}`} aria-hidden={!ready}>
             {ready ? `${data!.result.tracks.length} ta` : '\u00a0'}
           </span>
         </div>

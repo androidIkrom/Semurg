@@ -13,7 +13,7 @@ import { ErrorState, Loading, PageHeader } from '../components/States'
 
 const BOUNDARIES = 'Boundaries: geoBoundaries (OCHA ROCCA, CC BY 3.0 IGO; © OpenStreetMap contributors, ODbL)'
 const TILES = 'Map tiles © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-const GOLD = '#e8b04b'
+const GOLD = '#2f9bff'
 const RED = '#ef5a5f'
 const TEAL = '#3fc1c9'
 const UZ_CENTER: [number, number] = [41.4, 64.6]
@@ -186,7 +186,7 @@ export function MapView() {
     }
     const colour = (id: string) => {
       const r = rates.get(id)
-      return r === undefined ? '#1e364e' : SCALE[classOf(r, breaks)]!
+      return r === undefined ? '#102552' : SCALE[classOf(r, breaks)]!
     }
     const layer = L.geoJSON(fc, {
       filter: (f: Feature) => {
@@ -196,7 +196,7 @@ export function MapView() {
       style: (f?: Feature) => {
         const id = String(f?.properties?.id ?? '')
         const sel = id === selDistrict
-        return { color: sel ? GOLD : '#0f1c2b', weight: sel ? 3 : 1.2, fillColor: colour(id), fillOpacity: objectId ? 0.1 : 0.42 }
+        return { color: sel ? GOLD : '#030b24', weight: sel ? 3 : 1.2, fillColor: colour(id), fillOpacity: objectId ? 0.1 : 0.42 }
       },
       onEachFeature: (f, l) => {
         const id = String(f.properties?.id ?? '')
@@ -209,7 +209,7 @@ export function MapView() {
     if (regionId) {
       for (const d of districts.data ?? []) {
         if (d.regionId !== regionId || ids.has(d.id)) continue
-        L.circleMarker(d.center, { radius: 11, color: d.id === selDistrict ? GOLD : '#e8eef4', weight: 2, dashArray: '3 3', fillColor: colour(d.id), fillOpacity: 0.8 })
+        L.circleMarker(d.center, { radius: 11, color: d.id === selDistrict ? GOLD : '#eaf4ff', weight: 2, dashArray: '3 3', fillColor: colour(d.id), fillOpacity: 0.8 })
           .bindTooltip(tip(d.id, `<br><em>${uz.map.noPolygon}</em>`), { className: 'map-tip' })
           .on('click', () => setSelDistrict(d.id))
           .addTo(points)
@@ -232,7 +232,7 @@ export function MapView() {
     if (layers.incidents) {
       for (const i of shownIncidents) {
         const link = i.caseId ? `<br><a href="#${caseRoute(i.caseId)}">${uz.map.case}: ${esc(i.caseId.replace(/^case:/, ''))}</a>` : ''
-        L.circleMarker(i.geo, { radius: regionId ? 5.5 : 3.5, color: '#0f1c2b', weight: 1.5, fillColor: '#ffffff', fillOpacity: 1 })
+        L.circleMarker(i.geo, { radius: regionId ? 5.5 : 3.5, color: '#030b24', weight: 1.5, fillColor: '#ffffff', fillOpacity: 1 })
           .bindPopup(`<strong>${esc(uz.crime[i.crimeType] ?? i.crimeType)}</strong><br>${esc(formatDateTime(i.at))}${link}`)
           .addTo(g)
       }
@@ -267,7 +267,7 @@ export function MapView() {
       for (const [id, n] of perDistrict) {
         const d: District | undefined = districtById.get(id)
         if (!d) continue
-        L.circleMarker(d.center, { radius: 3 + 2.2 * Math.sqrt(n), color: '#0f1c2b', weight: 2, fillColor: RED, fillOpacity: 1 })
+        L.circleMarker(d.center, { radius: 3 + 2.2 * Math.sqrt(n), color: '#030b24', weight: 2, fillColor: RED, fillOpacity: 1 })
           .bindTooltip(`<strong>${esc(d.name)}</strong><br>${uz.map.redCount}: ${n}`, { className: 'map-tip' })
           .addTo(g)
       }
@@ -277,7 +277,7 @@ export function MapView() {
     for (const m of mahallas.data ?? []) {
       const r = riskById.get(m.id)
       if ((r?.category ?? m.category) !== 'red') continue
-      L.circleMarker(m.center, { radius: 7, color: '#0f1c2b', weight: 2.5, fillColor: RED, fillOpacity: 1 })
+      L.circleMarker(m.center, { radius: 7, color: '#030b24', weight: 2.5, fillColor: RED, fillOpacity: 1 })
         .bindPopup(
           `<strong>${esc(m.name)}</strong><br>${esc(districtById.get(m.districtId)?.name ?? '')}${r ? `<br>${uz.forecast.colScore}: ${formatDecimal(r.score)}` : ''}<br><a href="#/prognoz?scope=mahalla&id=${encodeURIComponent(m.id)}">${uz.map.openForecast}</a>`,
         )
@@ -300,7 +300,7 @@ export function MapView() {
       const links = target
         ? `<br><a href="#/xarita?object=${encodeURIComponent(target)}">${uz.map.route}</a> · <a href="#${objectRoute(typeOfId(target), target)}">${uz.map.openCard}</a>`
         : ''
-      L.circleMarker(cam.geo, { radius: 8, color: '#0f1c2b', weight: 2, fillColor: TEAL, fillOpacity: 0.95 })
+      L.circleMarker(cam.geo, { radius: 8, color: '#030b24', weight: 2, fillColor: TEAL, fillOpacity: 0.95 })
         .bindPopup(`<strong>${esc(a.title)}</strong><br>${esc(a.detail)}<br>${esc(formatDateTime(a.at))}${links}`)
         .addTo(g)
     }
@@ -315,7 +315,7 @@ export function MapView() {
     const ev = route.data?.events ?? []
     if (!objectId || ev.length === 0) return
     const pts = ev.map((e) => e.geo!) as L.LatLngExpression[]
-    L.polyline(pts, { color: '#0f1c2b', weight: 8, opacity: 0.7 }).addTo(g)
+    L.polyline(pts, { color: '#030b24', weight: 8, opacity: 0.7 }).addTo(g)
     L.polyline(pts, { color: GOLD, weight: 4, dashArray: '8 6' }).addTo(g)
     ev.forEach((e, i) => {
       L.marker(e.geo!, { icon: L.divIcon({ className: 'map-step', html: `<span>${i + 1}</span>`, iconSize: [26, 26] }) })
@@ -427,7 +427,7 @@ export function MapView() {
             <legend className="mb-1.5 font-medium">{uz.map.layers}</legend>
             {(
               [
-                ['incidents', uz.map.layerIncidents, '#e8eef4'],
+                ['incidents', uz.map.layerIncidents, '#eaf4ff'],
                 ['density', uz.map.layerDensity, GOLD],
                 ['red', uz.map.layerRed, RED],
                 ['cameras', uz.map.layerCameras, TEAL],

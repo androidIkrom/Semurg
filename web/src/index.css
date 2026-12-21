@@ -6,8 +6,8 @@
 @import '@fontsource/ibm-plex-sans-condensed/600.css';
 
 /*
-  Semurg theme: night-shift operations room. Deep blue ink, not black; one accent,
-  "Semurg gold", used only for the brand, focus and the primary action.
+  Semurğ theme, from the New Era phoenix: deep navy ink, one electric-blue accent (token "gold",
+  kept for the code) for the brand, focus and the primary action, and ice cyan for highlights.
   Colour elsewhere carries data: per-source hues, per-type glyphs, risk categories.
 */
 /* Plex draws the tutuq (U+02BC) with wide side bearings, so "maʼlumot" reads as two words.
@@ -22,23 +22,25 @@
   --font-sans: 'Tutuq', 'IBM Plex Sans', system-ui, sans-serif;
   --font-cond: 'Tutuq', 'IBM Plex Sans Condensed', 'IBM Plex Sans', system-ui, sans-serif;
 
-  --color-ink: #0f1c2b;
-  --color-deck: #142536;
-  --color-panel: #182c40;
-  --color-raised: #1e364e;
-  --color-line: #284660;
-  --color-line-soft: #203a52;
-  --color-text: #e8eef4;
-  --color-dim: #9fb2c6;
-  --color-faint: #7189a1;
-  --color-gold: #e8b04b;
-  --color-gold-deep: #b8862e;
+  --color-ink: #030b24;
+  --color-deck: #06132f;
+  --color-panel: #0a1a3f;
+  --color-raised: #102552;
+  --color-line: #1b3a75;
+  --color-line-soft: #12295a;
+  --color-text: #eaf4ff;
+  --color-dim: #8fb3e0;
+  --color-faint: #6d8fc0;
+  /* The accent token keeps its old name "gold"; its value is the logo's electric blue. */
+  --color-gold: #2f9bff;
+  --color-gold-deep: #0b3d91;
+  --color-ice: #6fd0ff;
 
   --color-risk-green: #3fb68b;
   --color-risk-yellow: #e3c341;
   --color-risk-red: #ef5a5f;
 
-  --color-src-aholi: #5aa9e6;
+  --color-src-aholi: #b9c8e6;
   --color-src-avto: #f28c38;
   --color-src-mobil: #a08bf0;
   --color-src-ishlar: #ef5a5f;
@@ -89,7 +91,7 @@
   .synthetic-band {
     background-image: repeating-linear-gradient(
       -45deg,
-      color-mix(in srgb, var(--color-gold) 16%, var(--color-ink)) 0 10px,
+      color-mix(in srgb, var(--color-gold-deep) 55%, var(--color-ink)) 0 10px,
       var(--color-ink) 10px 20px
     );
   }
@@ -118,8 +120,8 @@
     color: var(--color-ink);
   }
   .btn-primary:hover {
-    background: #f0bf63;
-    border-color: #f0bf63;
+    background: #5cb2ff;
+    border-color: #5cb2ff;
   }
   .field {
     width: 100%;
@@ -146,7 +148,7 @@
 /* Map: dark tiles under the brand palette; OSM data, only the rendering is filtered. */
 .leaflet-container { background: var(--color-ink); font-family: inherit; }
 .map-tiles { filter: invert(1) hue-rotate(185deg) brightness(0.78) contrast(0.92) saturate(0.35); }
-.leaflet-container .leaflet-control-attribution.leaflet-control { background: rgb(15 28 43 / 0.88); color: var(--color-dim); font-size: 11px; padding: 1px 6px; }
+.leaflet-container .leaflet-control-attribution.leaflet-control { background: rgb(3 11 36 / 0.88); color: var(--color-dim); font-size: 11px; padding: 1px 6px; }
 .leaflet-container .leaflet-control-attribution a { color: var(--color-gold); }
 .leaflet-bar a, .leaflet-bar a:hover { background: var(--color-panel); color: var(--color-text); border-color: var(--color-line); }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--color-deck); color: var(--color-text); border: 1px solid var(--color-line); }
@@ -169,23 +171,23 @@
 /* Landing video search showpiece: a dark glass console with gold accents. */
 .vs-show {
   background:
-    radial-gradient(60rem 22rem at 18% 0%, rgb(232 176 75 / 0.09), transparent 70%),
+    radial-gradient(60rem 22rem at 18% 0%, rgb(47 155 255 / 0.09), transparent 70%),
     linear-gradient(180deg, var(--color-deck), var(--color-ink));
 }
 .vs-bar {
-  background: linear-gradient(180deg, rgb(30 54 78 / 0.75), rgb(15 28 43 / 0.85));
-  box-shadow: 0 0 0 1px rgb(232 176 75 / 0.08), 0 18px 40px -24px rgb(232 176 75 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  background: linear-gradient(180deg, rgb(16 37 82 / 0.75), rgb(3 11 36 / 0.85));
+  box-shadow: 0 0 0 1px rgb(47 155 255 / 0.08), 0 18px 40px -24px rgb(47 155 255 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.04);
   backdrop-filter: blur(6px);
 }
 .vs-glass {
-  background: linear-gradient(180deg, rgb(30 54 78 / 0.6), rgb(20 37 54 / 0.6));
+  background: linear-gradient(180deg, rgb(16 37 82 / 0.6), rgb(10 26 63 / 0.6));
   backdrop-filter: blur(6px);
 }
 .vs-caret { animation: vs-blink 1s steps(1) infinite; }
 @keyframes vs-blink { 50% { opacity: 0; } }
 .vs-scan {
   background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
-  box-shadow: 0 0 18px 4px rgb(232 176 75 / 0.35);
+  box-shadow: 0 0 18px 4px rgb(47 155 255 / 0.35);
   animation: vs-scan 1.6s ease-in-out 1 forwards;
 }
 @keyframes vs-scan {
@@ -202,3 +204,44 @@
 }
 .vs-chips { scrollbar-width: none; }
 .vs-chips::-webkit-scrollbar { display: none; }
+
+/* The New Era phoenix in the landing hero. One image, three layers: each wing beats around its
+   shoulder and the body sits between them. The image carries a soft semi-transparent glow, so hard
+   cuts would show: the layers use feathered masks that cross-fade over about 80 px (x 437–520 and
+   582–666 of 1040), and every layer fades out at the image border so a turned wing never shows a
+   straight edge. */
+.phoenix-wing,
+.phoenix-body {
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+.phoenix-left {
+  mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 42%, transparent 50%), linear-gradient(to bottom, transparent 0, #000 4%, #000 80%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 42%, transparent 50%), linear-gradient(to bottom, transparent 0, #000 4%, #000 80%, transparent 98%);
+  transform-origin: 46% 46%;
+}
+.phoenix-right {
+  mask-image: linear-gradient(to right, transparent 56%, #000 64%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 4%, #000 80%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to right, transparent 56%, #000 64%, #000 94%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 4%, #000 80%, transparent 98%);
+  transform-origin: 58% 46%;
+}
+.phoenix-body {
+  mask-image: linear-gradient(to right, transparent 42%, #000 50%, #000 56%, transparent 64%), linear-gradient(to bottom, transparent 0, #000 4%, #000 80%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to right, transparent 42%, #000 50%, #000 56%, transparent 64%), linear-gradient(to bottom, transparent 0, #000 4%, #000 80%, transparent 98%);
+}
+.phoenix-glow {
+  background: radial-gradient(closest-side at 52% 50%, rgb(47 155 255 / 0.35), transparent 75%);
+  filter: blur(18px);
+  opacity: 0.6;
+}
+.phoenix-bob { filter: drop-shadow(0 0 14px rgb(47 155 255 / 0.35)); }
+@media (prefers-reduced-motion: no-preference) {
+  .phoenix-left { animation: phoenix-left 2.4s ease-in-out infinite; will-change: transform; }
+  .phoenix-right { animation: phoenix-right 2.4s ease-in-out infinite; will-change: transform; }
+  .phoenix-bob { animation: phoenix-bob 2.4s ease-in-out infinite; }
+  .phoenix-glow { animation: phoenix-glow 2.4s ease-in-out infinite; }
+}
+@keyframes phoenix-left { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(7deg); } }
+@keyframes phoenix-right { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-7deg); } }
+@keyframes phoenix-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes phoenix-glow { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.85; } }

@@ -8,6 +8,8 @@ import { Dashboard } from './routes/Dashboard'
 import { Search } from './routes/Search'
 import { ObjectCard } from './routes/ObjectCard'
 import { Pending } from './routes/Pending'
+import { Cases } from './routes/Cases'
+import { CaseDetail } from './routes/CaseDetail'
 
 function RequireRole({ children }: { children: ReactNode }) {
   const role = useSession((s) => s.role)
@@ -35,8 +37,8 @@ export function AppRoutes() {
         <Route path="vaqt/:type/:id" element={<Pending title="Vaqt çiziği" />} />
         <Route path="ogohlantirishlar" element={<Pending title={uz.nav.alerts} />} />
         <Route path="prognoz" element={<Pending title={uz.nav.forecast} />} />
-        <Route path="ishlar" element={<Pending title={uz.nav.cases} />} />
-        <Route path="ishlar/:id" element={<Pending title={uz.nav.cases} />} />
+        <Route path="ishlar" element={<Cases />} />
+        <Route path="ishlar/:id" element={<CaseDetail />} />
         <Route path="integratsiya" element={<Pending title={uz.nav.integration} />} />
         <Route path="audit" element={<Pending title={uz.nav.audit} />} />
         <Route path="*" element={<Navigate to="/" replace />} />

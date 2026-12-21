@@ -9,3 +9,4 @@ export function typeOfId(id: string): string {
   const i = id.indexOf(':')
   return i > 0 ? id.slice(0, i) : ''
 }
+export const caseRoute = (id: string) => `/ishlar/${encodeURIComponent(id)}`

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import cytoscape, { type Core, type ElementDefinition } from 'cytoscape'
 import type { LinkType, ObjectType, SearchHit } from '../types/contract'
 import { uz } from '../i18n/uz'
@@ -144,6 +144,10 @@ export function Graph() {
   const [query, setQuery] = useState('')
   const [hits, setHits] = useState<SearchHit[] | null>(null)
   const anchor = useRef<string | null>(null)
+  // /graf?ids=a,b,c (a scenario link) replaces the working set once, then the URL is cleaned.
+  const [params, setParams] = useSearchParams()
+  const seed = useRef(params.get('ids'))
+  const cleanUrl = useRef(() => setParams({}, { replace: true }))
 
   /** Add nodes and connect them to what is already on the canvas. */
   const addNodes = useCallback(
@@ -167,6 +171,11 @@ export function Graph() {
   // Load the working set saved in the session (search, object cards and cases add to it).
   useEffect(() => {
     let alive = true
+    if (seed.current) {
+      setGraph(seed.current.split(',').filter(Boolean))
+      seed.current = null
+      cleanUrl.current()
+    }
     const ids = getSession().graph
     ;(async () => {
       const objs = await client.objects(ids)

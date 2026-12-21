@@ -13,6 +13,7 @@ import { Timeline } from './routes/Timeline'
 import { Alerts } from './routes/Alerts'
 import { Integration } from './routes/Integration'
 import { Audit } from './routes/Audit'
+import { Landing } from './routes/Landing'
 
 const Graph = lazy(() => import('./routes/Graph').then((m) => ({ default: m.Graph })))
 const MapView = lazy(() => import('./routes/MapView').then((m) => ({ default: m.MapView })))
@@ -23,6 +24,8 @@ const page = (el: ReactNode) => <Suspense fallback={<Loading />}>{el}</Suspense>
 function RequireRole({ children }: { children: ReactNode }) {
   const role = useSession((s) => s.role)
   const location = useLocation()
+  // The public front page: "/" without a session is the landing, not the sign-in.
+  if (!role && location.pathname === '/') return <Landing />
   if (!role) return <Navigate to="/kirish" replace state={{ from: location.pathname + location.search }} />
   return children
 }
@@ -31,6 +34,7 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route path="/kirish" element={<Login />} />
+      <Route path="/haqida" element={<Landing />} />
       <Route
         element={
           <RequireRole>

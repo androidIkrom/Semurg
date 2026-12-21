@@ -92,6 +92,9 @@ function Nav({ open, onNavigate }: { open: boolean; onNavigate: () => void }) {
         {SYSTEM.map((it) => (
           <NavEntry key={it.to} item={it} onNavigate={onNavigate} />
         ))}
+        <Link to="/haqida" onClick={onNavigate} className="mt-4 block px-3 text-[13px] text-faint no-underline hover:text-text">
+          {uz.nav.about}
+        </Link>
       </div>
     </nav>
   )

@@ -29,6 +29,22 @@ def cosine(a, b) -> float:
     return float(normalise(a) @ normalise(b))
 
 
+def derived_licence(lic: str) -> str:
+    """Licence text for a published clip: share-alike sources pass their licence on to the derived clip and thumbs."""
+    if "SA" in lic.upper():
+        return f"{lic}; kesilgan, kiçraytirilgan, yuzlari xiralaştirilgan klip va rasmlar ham {lic} ostida"
+    return lic
+
+
+def add_same_clip(faces: dict, index: dict) -> dict:
+    """Mark each similar item with sameClip, so a match across clips can be shown as weaker evidence."""
+    clip_of = {t["id"]: t["clipId"] for t in index["tracks"]}
+    for it in faces["items"]:
+        it["similar"] = [{"trackId": s["trackId"], "score": s["score"], "sameClip": clip_of[s["trackId"]] == clip_of[it["trackId"]]}
+                         for s in it["similar"]]
+    return faces
+
+
 def similar_items(embs: dict[str, np.ndarray], threshold: float, top_k: int = TOP_K) -> list[dict]:
     """[{trackId, similar: [{trackId, score}]}] for every face track: its top_k most similar other face tracks with a
     score at or above the threshold, score rounded to 2 decimals. Only these scores are published."""

@@ -16,6 +16,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5"]
 geo = ["shapely>=2.0"]
+video = ["opencv-python-headless>=4.9"]
 
 [tool.setuptools.packages.find]
 include = ["semurg*"]

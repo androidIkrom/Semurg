@@ -33,7 +33,7 @@ Daromad modeli: hudud litsenziyasi (yillik) + joriy etiş (bir martalik) + qöll
 ## 3. Davlat uçun samara (dalil sifatida, ehtiyotkor)
 
 - Maʼlumot yiğiş vaqti haftalardan daqiqalarga qisqaradi (demoda körsatiladi; real ölçov pilotda).
-- Xorijiy platforma (Palantir) özbek tilini, mahalla tuzilmasini bilmaydi va maʼlumotni mamlakatdan çiqaradi; Semurg lokal va on-premise.
+- Xorijiy platforma (Palantir) özbek tili va mahalla tuzilmasiga moslanmagan, xorijiy yetkazib beruvçiga boğliqlik va sanksiya xavfi bor; Semurg mahalliy jamoa, on-premise, maʼlumot Özbekistonda qoladi.
 - Palantir 2025-yilda davlat sektoridan 2,40 mlrd $ daromad olgan: bozor real (10-K).
 
 ## Oçiq savollar (foydalanuvçi bilan)

@@ -40,7 +40,9 @@
 //   lowercase; map 1995 and 2026 alphabets together (o' oʻ o‘ ö -> o, g' gʻ g‘ ğ -> g, sh ş -> s,
 //   ch ç -> c, ʼ ' ` removed); transliterate Cyrillic to Latin first (ш->sh, ч->ch, ў->o', ғ->g', қ->q, ҳ->h, ...);
 //   strip spaces and punctuation from phones, plates and cards.
-//   searchKey(s) = first 2 chars of normalize(s), padded with "_" when shorter.
+//   searchKey(s): see `_searchKey` in contracts/normalize_cases.json (text: first 2 chars; digits: 998 stripped from
+//   12-digit phones, cards key on the first 8 digits, other numbers on the first 4).
+//   manifest.shards is 64 for --scale small and may be 128 for --scale full: readers must use manifest.shards, never a constant.
 //   S1 ships the reference implementation in platform/semurg/normalize.py; S2 ports it to
 //   web/src/lib/normalize.ts and both run the shared cases in contracts/normalize_cases.json.
 
@@ -70,7 +72,7 @@ export interface Manifest {
   generatedAt: Iso;
   seed: number;
   synthetic: true;
-  shards: number;           // 64
+  shards: number;           // 64 (small) or 128 (full); always read it
   counts: Partial<Record<ObjectType, number>> & { links: number; events: number };
   months: { first: Month; last: Month };     // aggregate history range
   forecastMonths: Month[];                    // e.g. ["2026-12","2027-01","2027-02"]

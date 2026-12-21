@@ -159,8 +159,8 @@ export function Landing() {
           {/* 1. Hero */}
           <section className="relative overflow-hidden border-b border-line-soft">
             <Threads />
-            <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 pt-10 pb-16 md:grid-cols-[minmax(0,1fr)_minmax(0,520px)] md:pt-20 md:pb-24">
-              <Phoenix className="mx-auto w-[260px] md:order-2 md:w-[520px]" />
+            <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 pt-10 pb-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] md:pt-20 md:pb-24">
+              <Phoenix className="mx-auto w-full max-w-[400px] md:order-2 md:max-w-none" />
               <div className="min-w-0">
               <p className="m-0">
                 <span className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-gold/10 px-3 py-1 text-[14px] font-medium text-gold">

@@ -206,11 +206,15 @@
 .vs-chips::-webkit-scrollbar { display: none; }
 
 /* The New Era phoenix in CSS 3D (Phoenix.tsx). A perspective stage; inside it a tilt layer (mouse
-   parallax), a sway layer (slow idle turn) and the bird. The bird is one image in three layers: the
-   wings beat on their shoulders and cross-fade into the body through feathered masks (x 437–520 and
-   582–666 of 1040), and every layer fades out toward the image border, so no seam or box edge shows.
-   Rings, halo, floor glow, embers and the sweep are transform and opacity only. */
-.ph-stage { perspective: 1100px; perspective-origin: 50% 42%; }
+   parallax), a sway layer (slow idle turn) and the bird. The stage is taller than the 1536×656 image
+   and the frame sits 3% in from the sides and 18% down from the top, so the wing tips stay inside it
+   at the top of the upstroke. The bird is one image (the haze-free phoenix-hero.webp, content within
+   x 18–1513, y 24–612) in three layers: the wings beat on their shoulders (x 728 and 853, y 302) and
+   cross-fade into the body through feathered masks (x 687–770 and 832–916); nothing fades at the
+   outer edges, so no feather is cut. Rings, halo, floor glow, embers and the sweep are transform and
+   opacity only. */
+.ph-stage { aspect-ratio: 1536 / 860; perspective: 1100px; perspective-origin: 50% 45%; }
+.ph-frame { position: absolute; left: 3%; right: 3%; top: 18%; aspect-ratio: 1536 / 656; }
 .ph-tilt,
 .ph-sway,
 .ph-bird { position: absolute; inset: 0; transform-style: preserve-3d; }
@@ -220,18 +224,18 @@
 .ph-layer img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ph-layer { mask-composite: intersect; -webkit-mask-composite: source-in; }
 .ph-left {
-  mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 42%, transparent 50%), linear-gradient(to bottom, transparent 0, #000 4%, #000 74%, transparent 96%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 42%, transparent 50%), linear-gradient(to bottom, transparent 0, #000 4%, #000 74%, transparent 96%);
-  transform-origin: 46% 46%;
+  mask-image: linear-gradient(to right, #000 0, #000 44.7%, transparent 50.1%), linear-gradient(to bottom, transparent 0, #000 2%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 44.7%, transparent 50.1%), linear-gradient(to bottom, transparent 0, #000 2%, #000 94%, transparent 100%);
+  transform-origin: 47.4% 46%;
 }
 .ph-right {
-  mask-image: linear-gradient(to right, transparent 56%, #000 64%, #000 88%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 4%, #000 74%, transparent 96%);
-  -webkit-mask-image: linear-gradient(to right, transparent 56%, #000 64%, #000 88%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 4%, #000 74%, transparent 96%);
-  transform-origin: 58% 46%;
+  mask-image: linear-gradient(to right, transparent 54.2%, #000 59.6%, #000 100%), linear-gradient(to bottom, transparent 0, #000 2%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 54.2%, #000 59.6%, #000 100%), linear-gradient(to bottom, transparent 0, #000 2%, #000 94%, transparent 100%);
+  transform-origin: 55.5% 46%;
 }
 .ph-body {
-  mask-image: linear-gradient(to right, transparent 42%, #000 50%, #000 56%, transparent 64%), linear-gradient(to bottom, transparent 0, #000 4%, #000 74%, transparent 96%);
-  -webkit-mask-image: linear-gradient(to right, transparent 42%, #000 50%, #000 56%, transparent 64%), linear-gradient(to bottom, transparent 0, #000 4%, #000 74%, transparent 96%);
+  mask-image: linear-gradient(to right, transparent 44.7%, #000 50.1%, #000 54.2%, transparent 59.6%), linear-gradient(to bottom, transparent 0, #000 2%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 44.7%, #000 50.1%, #000 54.2%, transparent 59.6%), linear-gradient(to bottom, transparent 0, #000 2%, #000 94%, transparent 100%);
 }
 .ph-glow { filter: blur(14px); opacity: 0.45; transform: translateZ(-30px); }
 .ph-sheen {
@@ -257,8 +261,8 @@
   position: absolute;
   left: 50%;
   top: 48%;
-  width: 120%;
-  aspect-ratio: 1.6;
+  width: 100%;
+  aspect-ratio: 2.1;
   translate: -50% -50%;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgb(47 155 255 / 0.42), rgb(11 61 145 / 0.22) 55%, transparent 100%);
@@ -267,9 +271,9 @@
 .ph-floor {
   position: absolute;
   left: 50%;
-  bottom: -9%;
-  width: 62%;
-  height: 16%;
+  bottom: -16%;
+  width: 46%;
+  height: 22%;
   translate: -50% 0;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgb(111 208 255 / 0.55), rgb(47 155 255 / 0.18) 60%, transparent 100%);
@@ -279,11 +283,11 @@
 .ph-ring {
   position: absolute;
   left: 50%;
-  top: 54%;
-  width: 96%;
+  top: 56%;
+  width: 72%;
   aspect-ratio: 1;
-  margin-left: -48%;
-  margin-top: -48%;
+  margin-left: -36%;
+  margin-top: -36%;
   border-radius: 50%;
   border: 2px solid rgb(47 155 255 / 0.4);
   border-top-color: #6fd0ff;
@@ -291,9 +295,9 @@
   transform: rotateX(72deg);
 }
 .ph-ring-2 {
-  width: 118%;
-  margin-left: -59%;
-  margin-top: -59%;
+  width: 90%;
+  margin-left: -45%;
+  margin-top: -45%;
   border: 1px solid rgb(111 208 255 / 0.18);
   border-left-color: rgb(111 208 255 / 0.55);
   box-shadow: none;

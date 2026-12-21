@@ -201,12 +201,12 @@ export function Landing() {
           </Section>
 
           {/* 3. Decree band */}
-          <section aria-label="PF-241" className="bg-gold text-ink">
+          <section aria-label="PF-241" className="bg-solid text-white">
             <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 md:flex-row md:items-center md:gap-10 md:py-12">
               <p className="m-0 flex-1 font-cond text-[24px] leading-snug font-semibold md:text-[28px]">{L.decree}</p>
               <ol className="m-0 flex list-none flex-wrap gap-2 p-0 md:flex-col">
                 {L.decreeSteps.map((s) => (
-                  <li key={s} className="num rounded-md border border-ink/30 px-3 py-1.5 text-[15px] font-semibold whitespace-nowrap">
+                  <li key={s} className="num rounded-md border border-white/40 px-3 py-1.5 text-[15px] font-semibold whitespace-nowrap">
                     {s}
                   </li>
                 ))}

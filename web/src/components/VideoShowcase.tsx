@@ -188,7 +188,7 @@ export function VideoShowcase({ onHow }: { onHow: (e: React.MouseEvent) => void 
               </p>
             )}
           </div>
-          <span className={`num hidden shrink-0 rounded-md bg-gold px-2.5 py-1 text-[14px] font-semibold text-ink sm:inline-block ${ready ? '' : 'invisible'}`} aria-hidden={!ready}>
+          <span className={`num hidden shrink-0 rounded-md bg-solid px-2.5 py-1 text-[14px] font-semibold text-white sm:inline-block ${ready ? '' : 'invisible'}`} aria-hidden={!ready}>
             {ready ? `${data!.result.tracks.length} ta` : '\u00a0'}
           </span>
         </div>
@@ -212,7 +212,7 @@ export function VideoShowcase({ onHow }: { onHow: (e: React.MouseEvent) => void 
                       style={{ left: `${b[0] * 100}%`, top: `${b[1] * 100}%`, width: `${b[2] * 100}%`, height: `${b[3] * 100}%` }}
                     >
                       {sel && (
-                        <span className={`absolute left-[-2px] bg-gold px-1.5 py-0.5 text-[12px] leading-none font-semibold whitespace-nowrap text-ink ${b[1] < 0.06 ? 'top-[-2px] rounded-br' : '-top-[22px] rounded-t'}`}>
+                        <span className={`absolute left-[-2px] bg-solid px-1.5 py-0.5 text-[12px] leading-none font-semibold whitespace-nowrap text-white ${b[1] < 0.06 ? 'top-[-2px] rounded-br' : '-top-[22px] rounded-t'}`}>
                           {uz.video.track(numbers.get(t.id) ?? 0)} · {pct(t.conf)}
                         </span>
                       )}

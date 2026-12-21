@@ -297,7 +297,7 @@ function Player({ clip, tracks, selected, numbers, onSelect }: { clip: VideoClip
               >
                 {on && (
                   <span
-                    className={`absolute left-[-2px] bg-gold px-1.5 py-0.5 text-[12px] leading-none font-semibold whitespace-nowrap text-ink ${labelInside ? 'top-[-2px] rounded-br' : '-top-[22px] rounded-t'}`}
+                    className={`absolute left-[-2px] bg-solid px-1.5 py-0.5 text-[12px] leading-none font-semibold whitespace-nowrap text-white ${labelInside ? 'top-[-2px] rounded-br' : '-top-[22px] rounded-t'}`}
                   >
                     {V.track(numbers.get(tr.id) ?? 0)} · {pct(tr.conf)}
                   </span>

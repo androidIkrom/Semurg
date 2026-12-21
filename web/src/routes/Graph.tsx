@@ -116,9 +116,9 @@ async function withBanner(dataUrl: string): Promise<string> {
   const ctx = canvas.getContext('2d')!
   ctx.fillStyle = '#030b24'
   ctx.fillRect(0, 0, canvas.width, canvas.height)
-  ctx.fillStyle = '#2f9bff'
+  ctx.fillStyle = '#1767d8'
   ctx.fillRect(0, 0, canvas.width, band)
-  ctx.fillStyle = '#030b24'
+  ctx.fillStyle = '#ffffff'
   ctx.font = '600 22px "IBM Plex Sans Condensed", sans-serif'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'

@@ -52,11 +52,11 @@ export function Phoenix({ className = '' }: { className?: string }) {
         <div className="ph-sway">
           <span className="ph-ring ph-ring-2" />
           <span className="ph-ring ph-ring-1" />
+          <img src={SRC} alt="" width={1536} height={668} decoding="async" className="ph-glow" />
           <div className="ph-bird">
-            <img src={SRC} alt="" width={1536} height={656} decoding="async" className="ph-glow" />
             {(['ph-left', 'ph-right', 'ph-body'] as const).map((part) => (
               <div key={part} className={`ph-layer ${part}`}>
-                <img src={SRC} alt="" width={1536} height={656} decoding="async" />
+                <img src={SRC} alt="" width={1536} height={668} decoding="async" />
                 {/* The light sweep lives in each layer, so it follows the wing it crosses. */}
                 <span className="ph-sheen" style={{ maskImage: `url(${SRC})`, WebkitMaskImage: `url(${SRC})` }}>
                   <span />

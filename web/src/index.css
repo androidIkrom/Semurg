@@ -35,6 +35,8 @@
   --color-gold: #2f9bff;
   --color-gold-deep: #0b3d91;
   --color-ice: #6fd0ff;
+  /* Solid fill under white text (buttons, badges, labels): white on it is 5.3:1. */
+  --color-solid: #1767d8;
 
   --color-risk-green: #3fb68b;
   --color-risk-yellow: #e3c341;
@@ -115,13 +117,13 @@
     cursor: not-allowed;
   }
   .btn-primary {
-    background: var(--color-gold);
-    border-color: var(--color-gold);
-    color: var(--color-ink);
+    background: var(--color-solid);
+    border-color: var(--color-solid);
+    color: #fff;
   }
   .btn-primary:hover {
-    background: #5cb2ff;
-    border-color: #5cb2ff;
+    background: #2575e0;
+    border-color: var(--color-gold);
   }
   .field {
     width: 100%;
@@ -157,7 +159,7 @@
 .leaflet-container a.leaflet-popup-close-button { color: var(--color-dim); }
 .leaflet-tooltip.map-tip { background: var(--color-deck); color: var(--color-text); border: 1px solid var(--color-line); font-size: 13px; box-shadow: none; }
 .leaflet-tooltip.map-tip::before { display: none; }
-.map-step span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--color-gold); color: var(--color-ink); font-weight: 700; font-size: 13px; border: 2px solid var(--color-ink); }
+.map-step span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--color-solid); color: #fff; font-weight: 700; font-size: 13px; border: 2px solid var(--color-ink); }
 
 /* Landing hero: gold threads of the link graph, drifting slowly. */
 .landing-threads .thread { stroke: var(--color-gold); stroke-opacity: 0.16; stroke-width: 1; }
@@ -206,36 +208,39 @@
 .vs-chips::-webkit-scrollbar { display: none; }
 
 /* The New Era phoenix in CSS 3D (Phoenix.tsx). A perspective stage; inside it a tilt layer (mouse
-   parallax), a sway layer (slow idle turn) and the bird. The stage is taller than the 1536×656 image
-   and the frame sits 3% in from the sides and 18% down from the top, so the wing tips stay inside it
-   at the top of the upstroke. The bird is one image (the haze-free phoenix-hero.webp, content within
-   x 18–1513, y 24–612) in three layers: the wings beat on their shoulders (x 728 and 853, y 302) and
-   cross-fade into the body through feathered masks (x 687–770 and 832–916); nothing fades at the
-   outer edges, so no feather is cut. Rings, halo, floor glow, embers and the sweep are transform and
-   opacity only. */
-.ph-stage { aspect-ratio: 1536 / 860; perspective: 1100px; perspective-origin: 50% 45%; }
-.ph-frame { position: absolute; left: 3%; right: 3%; top: 18%; aspect-ratio: 1536 / 656; }
+   parallax), a sway layer (slow idle turn) and the bird. The stage is taller than the 1536x668 image:
+   the frame sits 3% in from the sides and 18% down from the top, so the wing tips stay inside the
+   hero at every phase of the beat. The bird is one image (phoenix-hero.webp: only alpha <= 0.14 haze
+   removed, every feather kept) in three layers: the wings beat on their shoulders (x 728 and 853,
+   y 315) and cross-fade into the body over x 687-770 and 832-916. The layers add up with
+   plus-lighter inside an isolated group, so where the masks sum to 1 the source pixel comes back
+   exactly: no dark band and no doubled feathers at the seams. No other mask, fade or clip touches
+   the bird. Rings, halo, floor glow, embers and the sweep are transform and opacity only. */
+.ph-stage { aspect-ratio: 1536 / 872; perspective: 1100px; perspective-origin: 50% 45%; }
+.ph-frame { position: absolute; left: 3%; right: 3%; top: 18%; aspect-ratio: 1536 / 668; }
 .ph-tilt,
-.ph-sway,
-.ph-bird { position: absolute; inset: 0; transform-style: preserve-3d; }
+.ph-sway { position: absolute; inset: 0; transform-style: preserve-3d; }
 .ph-tilt { transform: rotateX(var(--ph-rx, 0deg)) rotateY(var(--ph-ry, 0deg)); }
+/* Isolated, so plus-lighter adds the layers to each other and not to the page; its own perspective
+   keeps the wings' rotateY in depth. */
+.ph-bird { position: absolute; inset: 0; isolation: isolate; perspective: 1100px; perspective-origin: 51.4% 47%; }
 .ph-layer,
 .ph-glow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ph-layer { mix-blend-mode: plus-lighter; }
 .ph-layer img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ph-layer { mask-composite: intersect; -webkit-mask-composite: source-in; }
 .ph-left {
-  mask-image: linear-gradient(to right, #000 0, #000 44.7%, transparent 50.1%), linear-gradient(to bottom, transparent 0, #000 2%, #000 94%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, #000 0, #000 44.7%, transparent 50.1%), linear-gradient(to bottom, transparent 0, #000 2%, #000 94%, transparent 100%);
-  transform-origin: 47.4% 46%;
+  mask-image: linear-gradient(to right, #000 0, #000 44.7%, transparent 50.1%);
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 44.7%, transparent 50.1%);
+  transform-origin: 47.4% 47.2%;
 }
 .ph-right {
-  mask-image: linear-gradient(to right, transparent 54.2%, #000 59.6%, #000 100%), linear-gradient(to bottom, transparent 0, #000 2%, #000 94%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 54.2%, #000 59.6%, #000 100%), linear-gradient(to bottom, transparent 0, #000 2%, #000 94%, transparent 100%);
-  transform-origin: 55.5% 46%;
+  mask-image: linear-gradient(to right, transparent 54.2%, #000 59.6%, #000 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 54.2%, #000 59.6%, #000 100%);
+  transform-origin: 55.5% 47.2%;
 }
 .ph-body {
-  mask-image: linear-gradient(to right, transparent 44.7%, #000 50.1%, #000 54.2%, transparent 59.6%), linear-gradient(to bottom, transparent 0, #000 2%, #000 94%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 44.7%, #000 50.1%, #000 54.2%, transparent 59.6%), linear-gradient(to bottom, transparent 0, #000 2%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 44.7%, #000 50.1%, #000 54.2%, transparent 59.6%);
+  -webkit-mask-image: linear-gradient(to right, transparent 44.7%, #000 50.1%, #000 54.2%, transparent 59.6%);
 }
 .ph-glow { filter: blur(14px); opacity: 0.45; transform: translateZ(-30px); }
 .ph-sheen {

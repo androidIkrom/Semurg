@@ -22,7 +22,9 @@
 //   links/<shard>.json                    Record<id, Link[]>        (both directions stored)
 //   events/<shard>.json                   Record<id, TimelineEvent[]> (sorted by time asc)
 //   search/<key>.json                     SearchHit[]  key = searchKey(first 2 normalized chars)
-//   cases/index.json                      CaseSummary[]
+//   cases/index.json                      CaseSummary[]  recent cases only: opened in the last 90 days, plus every case
+//                                         with linkedCaseIds, plus scenario cases (under 2 MB)
+//   cases/regions/<regionId>.json         CaseSummary[]  every case of that region (loaded when the list filters by region)
 //   incidents/<regionId>.json             Incident[]   (map points)
 //   stats/national.json                   SeriesSet
 //   stats/regions/<regionId>.json         SeriesSet

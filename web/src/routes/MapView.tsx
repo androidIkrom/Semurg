@@ -84,7 +84,8 @@ export function MapView() {
     return { object, events: located.filter((e) => Date.parse(e.at) >= from) }
   })
 
-  const [layers, setLayers] = useState({ incidents: true, red: true, density: false, cameras: true })
+  // With a route on screen, the route is the only strong colour: incidents and red mahallas start hidden.
+  const [layers, setLayers] = useState({ incidents: !objectId, red: !objectId, density: false, cameras: true })
   const [win, setWin] = useState(3)
   const [untilIdx, setUntilIdx] = useState(-1)
   const [selDistrict, setSelDistrict] = useState('')
@@ -189,7 +190,7 @@ export function MapView() {
       style: (f?: Feature) => {
         const id = String(f?.properties?.id ?? '')
         const sel = id === selDistrict
-        return { color: sel ? GOLD : '#0f1c2b', weight: sel ? 3 : 1.2, fillColor: colour(id), fillOpacity: objectId ? 0.12 : 0.42 }
+        return { color: sel ? GOLD : '#0f1c2b', weight: sel ? 3 : 1.2, fillColor: colour(id), fillOpacity: objectId ? 0.1 : 0.42 }
       },
       onEachFeature: (f, l) => {
         const id = String(f.properties?.id ?? '')
@@ -328,7 +329,7 @@ export function MapView() {
       <PageHeader title={region ? `${uz.map.title}: ${region.name}` : uz.map.title} lead={uz.map.lead} />
       {failed && failed.status === 'error' ? <ErrorState error={failed.error} onRetry={failed.reload} /> : null}
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
-        <div className="relative h-[560px] overflow-hidden rounded-lg border border-line-soft xl:h-[calc(100vh-14rem)]">
+        <div className="relative h-[560px] overflow-hidden rounded-lg border border-line-soft xl:h-[calc(100vh-16rem)]">
           <div ref={box} className="h-full w-full bg-ink" aria-label={uz.map.title} role="region" />
           {core.some((q) => q.status === 'loading') && (
             <div className="absolute inset-0 grid place-items-center bg-ink/60">

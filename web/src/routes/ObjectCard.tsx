@@ -196,6 +196,11 @@ export function ObjectCard() {
                 {uz.object.timelineAll}
               </Link>
             )}
+            {events.status === 'ready' && events.data.some((e) => e.geo) && (
+              <Link to={`/xarita?object=${encodeURIComponent(o.id)}`} className="btn no-underline">
+                {uz.map.showOnMap}
+              </Link>
+            )}
             {inGraph ? (
               <Link to="/graf" className="btn no-underline">
                 {uz.object.inGraph}

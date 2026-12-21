@@ -4,12 +4,13 @@ import { uz } from '../i18n/uz'
 
 interface Props {
   fieldLabel: string
+  title?: string
   onConfirm: (purpose: string) => void
   onCancel: () => void
 }
 
 /** Asks for the legal purpose (asos) before a sensitive value is shown. */
-export function UnmaskDialog({ fieldLabel, onConfirm, onCancel }: Props) {
+export function UnmaskDialog({ fieldLabel, title = uz.unmask.title, onConfirm, onCancel }: Props) {
   const [choice, setChoice] = useState(0)
   const [note, setNote] = useState('')
   const [tried, setTried] = useState(false)
@@ -44,7 +45,7 @@ export function UnmaskDialog({ fieldLabel, onConfirm, onCancel }: Props) {
         className="w-full max-w-md rounded-lg border border-line bg-panel p-5 shadow-2xl"
       >
         <h2 id={titleId} className="text-xl">
-          {uz.unmask.title}
+          {title}
         </h2>
         <p className="mt-1 text-sm text-dim">{uz.unmask.lead}</p>
         <p className="mt-3 mb-1 text-sm">

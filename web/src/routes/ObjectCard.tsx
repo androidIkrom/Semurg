@@ -12,6 +12,7 @@ import { linkLabel } from '../lib/links'
 import { MaskedValue } from '../components/MaskedValue'
 import { TypeIcon } from '../components/TypeIcon'
 import { Empty, ErrorState, Loading, NotFound } from '../components/States'
+import { VideoRecords } from '../components/VideoRecords'
 
 /** One property, with the provenance rail: one colour segment per source that supplied it. */
 function PropertyRow({ objectId, prop }: { objectId: string; prop: Property }) {
@@ -154,6 +155,7 @@ export function ObjectCard() {
   const links = useQuery(`links:${id}`, (c) => c.links(id))
   const events = useQuery(`events:${id}`, (c) => c.events(id))
   const inGraph = useSession((s) => s.graph.includes(id))
+  const canVideo = useSession((s) => s.role === 'tergovchi' || s.role === 'tahlilchi')
   const viewed = useRef('')
 
   useEffect(() => {
@@ -241,6 +243,7 @@ export function ObjectCard() {
             {links.status === 'loading' ? <Loading /> : links.status === 'error' ? <ErrorState error={links.error} onRetry={links.reload} /> : <LinkGroups links={links.data} />}
           </section>
           {events.status === 'ready' && <MiniTimeline events={events.data} obj={o} />}
+          {o.type === 'camera' && canVideo && <VideoRecords cameraId={o.id} />}
         </div>
       </div>
     </article>

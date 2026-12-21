@@ -6,16 +6,25 @@ import { useSession } from '../state/store'
 import { formatDateTime } from '../lib/format'
 import { searchRoute } from '../lib/routes'
 import { AiDrawer } from './AiDrawer'
+import type { RoleId } from '../state/roles'
 
 interface NavItem {
   to: string
   label: string
   end?: boolean
+  roles?: RoleId[]
 }
 
 // Nav follows the four verbs, in the order the product uses everywhere.
 const GROUPS: { verb: string; items: NavItem[] }[] = [
-  { verb: uz.nav.verbs[0], items: [{ to: '/qidiruv', label: uz.nav.search }, { to: '/xarita', label: uz.nav.map }] },
+  {
+    verb: uz.nav.verbs[0],
+    items: [
+      { to: '/qidiruv', label: uz.nav.search },
+      { to: '/xarita', label: uz.nav.map },
+      { to: '/video-qidiruv', label: uz.nav.video, roles: ['tergovchi', 'tahlilchi'] },
+    ],
+  },
   { verb: uz.nav.verbs[1], items: [{ to: '/graf', label: uz.nav.graph }, { to: '/ishlar', label: uz.nav.cases }] },
   { verb: uz.nav.verbs[2], items: [{ to: '/ogohlantirishlar', label: uz.nav.alerts }] },
   { verb: uz.nav.verbs[3], items: [{ to: '/prognoz', label: uz.nav.forecast }] },
@@ -65,6 +74,7 @@ function NavEntry({ item, onNavigate }: { item: NavItem; onNavigate: () => void 
 }
 
 function Nav({ open, onNavigate }: { open: boolean; onNavigate: () => void }) {
+  const role = useSession((s) => s.role)
   return (
     <nav
       aria-label={uz.nav.label}
@@ -81,7 +91,7 @@ function Nav({ open, onNavigate }: { open: boolean; onNavigate: () => void }) {
               <span className="num text-gold/80">{i + 1}</span>
               {g.verb}
             </div>
-            {g.items.map((it) => (
+            {g.items.filter((it) => !it.roles || (role && it.roles.includes(role))).map((it) => (
               <NavEntry key={it.to} item={it} onNavigate={onNavigate} />
             ))}
           </li>

@@ -250,15 +250,8 @@ export class StaticClient extends BundleClient {
   }
 
   protected async read(path: string): Promise<unknown> {
-    // Big sharded files ship gzipped (.json.gz). Until every exporter writes .gz, fall back to .json.
-    if (GZ_PREFIXES.some((p) => path.startsWith(p))) {
-      try {
-        return await this.fetchJson(`${path}.gz`)
-      } catch (e) {
-        if (!(e instanceof NotFoundError)) throw e
-      }
-    }
-    return this.fetchJson(path)
+    // Big sharded files ship gzipped as <name>.json.gz.
+    return this.fetchJson(GZ_PREFIXES.some((p) => path.startsWith(p)) ? `${path}.gz` : path)
   }
 
   private async fetchJson(path: string): Promise<unknown> {
@@ -273,7 +266,7 @@ export class StaticClient extends BundleClient {
   }
 }
 
-const GZ_PREFIXES = ['objects/', 'links/', 'events/', 'search/']
+const GZ_PREFIXES = ['objects/', 'links/', 'events/', 'search/', 'forecast/mahallas/']
 
 /** Gunzip when the bytes start with the gzip magic 1f 8b; a server may already have decoded them. */
 export async function decodeMaybeGzip(bytes: Uint8Array): Promise<string> {

@@ -77,6 +77,15 @@ describe('search ranking within equal match quality', () => {
     expect(ids).toEqual(['person:00020260000001', 'person:00000000000002', 'person:Umobil-AB0091928'])
   })
 
+  it('breaks a full tie by id, so the pinned scenario person wins', async () => {
+    const f = buildFixtureFiles()
+    const twins = [hit('person:01987654321000', 'Şerzod Karimov', ['aholi', 'mobil', 'ishlar', 'avto']), kinds[2]!]
+    f['search/se.json'] = twins
+    f['search/ka.json'] = twins
+    const ids = (await new FixtureClient(f).search('Şerzod Karimov')).map((h) => h.id)
+    expect(ids).toEqual(['person:00020260000001', 'person:01987654321000'])
+  })
+
   it('keeps a better match above a resolved one', async () => {
     const f = buildFixtureFiles()
     f['search/se.json'] = [{ ...kinds[0]!, terms: ['serzod'] }, { ...kinds[2]!, terms: ['serzodbek'] }]

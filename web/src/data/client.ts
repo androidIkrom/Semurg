@@ -98,14 +98,16 @@ export const isUnresolved = (h: SearchHit) => h.type === 'person' && h.id.starts
 
 /**
  * Order hits of equal match quality: register-resolved before unresolved records, then more source
- * systems, then name. The index carries no link counts, so links do not take part.
+ * systems, then name, then id. The index carries no link counts, so links do not take part.
  */
 export function compareHits(a: { h: SearchHit; s: number }, b: { h: SearchHit; s: number }): number {
   return (
     b.s - a.s ||
     Number(isUnresolved(a.h)) - Number(isUnresolved(b.h)) ||
     b.h.sources.length - a.h.sources.length ||
-    a.h.label.localeCompare(b.h.label)
+    a.h.label.localeCompare(b.h.label) ||
+    // Last, the id in code-unit order: pinned scenario ids (person:000…) come before random PINFLs.
+    (a.h.id < b.h.id ? -1 : a.h.id > b.h.id ? 1 : 0)
   )
 }
 

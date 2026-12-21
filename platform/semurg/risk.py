@@ -48,6 +48,12 @@ FACTOR_RECS = {"youthNoWork": ("Işsiz yoşlarni bandlik va kasb-hunar dasturlar
 SPIKE_RATIO, SPIKE_MIN = 2.5, 3.0
 
 
+def num_uz(x: float, nd: int = 1) -> str:
+    """Number for Uzbek text: decimal comma, trailing zeros dropped (4,99; 5; 23,3)."""
+    t = f"{x:.{nd}f}".rstrip("0").rstrip(".")
+    return t.replace(".", ",")
+
+
 def _rank(x: np.ndarray) -> np.ndarray:
     order = np.argsort(np.argsort(x, kind="stable"), kind="stable")
     return order / max(len(x) - 1, 1)
@@ -100,8 +106,8 @@ def compute(w, agg, fc) -> list[dict]:
 
 def reasons(r: dict) -> list[str]:
     d = {x["key"]: x for x in r["drivers"]}
-    out = [f"Prognoz ösişi ({CRIME_LABEL[r['topCrimeType']].lower()}): {d['forecastRise']['value']} baravar"]
+    out = [f"Prognoz ösişi ({CRIME_LABEL[r['topCrimeType']].lower()}): {num_uz(d['forecastRise']['value'])} baravar"]
     if d["youthNoWork"]["value"] > 22:
-        out.append(f"Işsiz yoşlar ulushi yuqori: {d['youthNoWork']['value']} %")
-    out.append(f"Kutilayotgan jinoyatlar: {d['ratePer1k']['value']} / 1000 kişi yiliga")
+        out.append(f"Işsiz yoşlar ulushi yuqori: {num_uz(d['youthNoWork']['value'])} %")
+    out.append(f"Kutilayotgan jinoyatlar: {num_uz(d['ratePer1k']['value'])} / 1000 kişi yiliga")
     return out

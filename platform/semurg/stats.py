@@ -21,7 +21,7 @@ TASHKENT_RATE_2025 = 942.0
 TYPES = [c[0] for c in CRIME_TYPES]
 SHARE = np.array([c[3] for c in CRIME_TYPES])
 # peak month (1..12) and amplitude of seasonality; yearly growth factor of the type's share
-SEASON = {"theft": (7, 0.18), "street_theft": (10, 0.30), "fraud": (11, 0.10), "cyber_fraud": (12, 0.12),
+SEASON = {"theft": (7, 0.18), "street_theft": (12, 0.25), "fraud": (11, 0.10), "cyber_fraud": (12, 0.12),
           "robbery": (11, 0.20), "assault": (7, 0.20), "drugs": (5, 0.10), "vehicle_theft": (9, 0.15),
           "hooliganism": (6, 0.25), "domestic": (1, 0.15), "other": (6, 0.05)}
 GROWTH = {"cyber_fraud": 1.28, "fraud": 1.06, "street_theft": 1.0, "drugs": 1.02, "domestic": 1.05}
@@ -76,15 +76,36 @@ def build(w) -> Aggregates:
     d_mid = w.scenario["D"]["mahalla"]
     di = next(i for i, m in enumerate(mh) if m.id == d_mid)
     st = TYPES.index("street_theft")
-    lam[di, st, :] *= 2.5
-    lam[di, st, -5:] *= np.array([2.0, 3.0, 4.5, 6.0, 8.0])
+    lam[di, st, :] *= 1.5
     counts = np.zeros(lam.shape, dtype=np.int32)
     for y, total in YEAR_TOTAL.items():
         cols = np.nonzero(year == y)[0]
         p = lam[:, :, cols].ravel()
         draw = rng.multinomial(total, p / p.sum())
         counts[:, :, cols] = draw.reshape(len(mh), nT, len(cols))
+    _plant_d(counts, dis, di, st, D_RECENT)
     return Aggregates(MONTHS, TYPES, [m.id for m in mh], dis, reg, districts, regions, counts)
+
+
+D_RECENT = [2, 3, 5, 7, 9]  # scenario D: street theft in the last 5 months (2026-07..11), a steady climb
+
+
+def _plant_d(counts: np.ndarray, dis: np.ndarray, di: int, st: int, target: list[int]) -> None:
+    """Set the scenario mahalla's last months exactly and move the difference to its district neighbours,
+    so national, regional and district totals stay what the multinomial gave."""
+    peers = [int(i) for i in np.nonzero(dis == dis[di])[0] if i != di]
+    for k, want in enumerate(target):
+        col = counts.shape[2] - len(target) + k
+        delta = want - int(counts[di, st, col])
+        counts[di, st, col] = want
+        for i in sorted(peers, key=lambda i: (-int(counts[i, st, col]), i)):
+            if delta <= 0:
+                break
+            take = min(delta, int(counts[i, st, col]))
+            counts[i, st, col] -= take
+            delta -= take
+        if delta < 0:
+            counts[peers[0], st, col] += -delta
 
 
 def series_set(scope: str, cube: np.ndarray, months: list[str], labels: dict[str, str]) -> dict:

@@ -116,7 +116,29 @@ def test_scenario_d(bundle):
     assert any(c.get("mahallaId") == ids.D_MAHALLA for c in load(bundle, "causes.json"))
     fm = gz(bundle, "forecast/mahallas/TK-olmazor.json.gz")
     st = next(f for f in fm if f["scopeId"] == ids.D_MAHALLA and f["crimeType"] == "street_theft")
-    assert st["changePct"] > 100
+    recent = [h["value"] for h in st["history"][-4:]]
+    assert recent == sorted(recent) and recent[-1] >= 3 * max(1, st["history"][-12]["value"])
+    fc = [f["value"] for f in st["forecast"]]
+    assert min(fc) > sum(recent[-3:]) / 3 and fc == sorted(fc)
+    assert st["changePct"] >= 100
+
+
+def test_forecast_beats_baseline_at_region_and_district(bundle):
+    for rel in ["forecast/regions.json", "forecast/districts/TK.json"]:
+        rows = load(bundle, rel)
+        wins = sum(f["backtest"]["model"] < f["backtest"]["baseline"] for f in rows)
+        assert wins / len(rows) > 0.6, rel
+    tk = next(f for f in load(bundle, "forecast/regions.json") if f["scopeId"] == "TK" and f["crimeType"] == "all")
+    assert tk["backtest"]["model"] < tk["backtest"]["baseline"]
+
+
+def test_uzbek_text_uses_decimal_comma(bundle):
+    import re
+    for a in load(bundle, "alerts.json"):
+        assert not re.search(r"\d\.\d", a["title"] + a["detail"]), a
+    for r in gz(bundle, "risk/mahallas.json.gz")[:200]:
+        for x in r["recommendations"]:
+            assert not re.search(r"\d\.\d", x["text"])
 
 
 def test_registers_shapes(bundle):

@@ -75,7 +75,8 @@ def build_cases(w: World) -> None:
         mp = np.array([m.population for m in ms], dtype=float)
         m = ms[rng.choice(len(ms), p=mp / mp.sum())]
         crime = CRIME_TYPES[cpick[i]][0]
-        opened = rand_time(rng, start, end)
+        # the case base is weighted to recent months (old cases are archived): 40 % in the last 90 days
+        opened = rand_time(rng, end - timedelta(days=90), end) if rng.random() < 0.4 else rand_time(rng, start, end)
         key = (opened.year, r["id"])
         seqs[key] = seqs.get(key, 0) + 1
         number = f"{r['id']}-{opened.year}-{seqs[key]:05d}"

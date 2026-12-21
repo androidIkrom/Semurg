@@ -18,10 +18,10 @@ from pathlib import Path
 from . import admin, forecast, graph, registry, risk, stats, world
 from .activity import CRIME_LABEL, CRIME_TYPES
 from .normalize import index_term, key_of_term
-from .resolve import SOURCES, Resolver, source_info
+from .ontology import prov_dict, source_list
+from .resolve import Resolver, source_info
 from .shard import shard_of
 
-SOURCE_ORDER = {s.ID: i for i, s in enumerate(SOURCES)}
 MONTHS = {"first": "2021-01", "last": "2026-11"}
 FORECAST_MONTHS = ["2026-12", "2027-01", "2027-02"]
 
@@ -52,14 +52,14 @@ def object_out(o: dict) -> dict:
     out = {"id": o["id"], "type": o["type"], "label": o["label"]}
     if o.get("subtitle"):
         out["subtitle"] = o["subtitle"]
-    out["properties"] = list(o["props"].values())
-    out["sources"] = sorted(o["sources"], key=SOURCE_ORDER.get)
+    out["properties"] = [{**{k: v for k, v in p.items() if k != "provenance"},
+                          "provenance": [prov_dict(t) for t in p["provenance"]]} for p in o["props"].values()]
+    out["sources"] = source_list(o["sources"])
     seen, merged = set(), []
-    for p in o["mergedFrom"]:
-        k = (p["source"], p["recordId"])
+    for k in o["mergedFrom"]:
         if k not in seen:
             seen.add(k)
-            merged.append(p)
+            merged.append({"source": k[0], "recordId": k[1]})
     if len(merged) > 1:
         out["mergedFrom"] = merged[:25]
     if o.get("geo") is not None:
@@ -70,25 +70,36 @@ def object_out(o: dict) -> dict:
     return out
 
 
-def link_lists(onto) -> tuple[dict[str, list[dict]], int]:
+def link_index(onto) -> tuple[dict[str, list[tuple]], int]:
+    """Adjacency: object id -> [(link key, dir)], with link ids numbered in insertion order (only both ends present)."""
     objs = onto.objects
-    per: dict[str, list[dict]] = defaultdict(list)
+    adj: dict[str, list[tuple]] = defaultdict(list)
     n = 0
-    for (a, b, t), lk in onto.links.items():
+    for k in onto.links:
+        a, b, _ = k
         if a not in objs or b not in objs:
             continue
         n += 1
-        lid = f"L{n}"
-        base = {"weight": lk["weight"]}
-        for k in ("firstSeen", "lastSeen"):
-            if k in lk:
-                base[k] = lk[k]
-        base["provenance"] = lk["provenance"]
-        per[a].append({"id": lid, "from": a, "to": b, "type": t, "dir": "out", "toType": objs[b]["type"],
-                       "toLabel": objs[b]["label"], **base})
-        per[b].append({"id": lid + ":r", "from": b, "to": a, "type": t, "dir": "in", "toType": objs[a]["type"],
-                       "toLabel": objs[a]["label"], **base})
-    return per, n
+        adj[a].append((k, "out", n))
+        adj[b].append((k, "in", n))
+    return adj, n
+
+
+def link_entries(onto, refs: list[tuple]) -> list[dict]:
+    objs = onto.objects
+    out = []
+    for k, d, n in refs:
+        weight, first, last, pv = onto.links[k]
+        a, b, t = k
+        src, dst = (a, b) if d == "out" else (b, a)
+        e = {"id": f"L{n}" + (":r" if d == "in" else ""), "from": src, "to": dst, "type": t, "dir": d,
+             "toType": objs[dst]["type"], "toLabel": objs[dst]["label"], "weight": weight}
+        if first:
+            e["firstSeen"] = first
+            e["lastSeen"] = last
+        e["provenance"] = [prov_dict(pv)]
+        out.append(e)
+    return out
 
 
 def search_terms(o: dict) -> list[str]:
@@ -160,11 +171,6 @@ def case_summaries(res: Resolver, linked: dict[str, list[dict]]) -> list[dict]:
     return rows
 
 
-def watchlist_ids(w) -> set[str]:
-    """Objects on the police watch-list (an input list, like any agency feed)."""
-    return {"vehicle:" + w.scenario["C"]["plate"].replace(" ", "")}
-
-
 def recent_cut(gen_at: str) -> str:
     from datetime import datetime, timedelta
     return (datetime.fromisoformat(gen_at) - timedelta(days=90)).isoformat()
@@ -174,9 +180,9 @@ def run(out: Path, scale: str, seed: int) -> dict:
     t0 = time.time()
     w = world.build(seed, scale)
     res = Resolver(w)
+    res.extra_interest = {x["objectId"] for x in registry.watchlist(w)}
     onto = res.run()
     linked = graph.link_cases(res)
-    res.extra_interest = watchlist_ids(w)
     res.finish()
     agg = stats.build(w)
     fc = forecast.run(agg, FORECAST_MONTHS)
@@ -209,18 +215,18 @@ def run(out: Path, scale: str, seed: int) -> dict:
     # objects, links, events: written shard by shard so only one serialized shard is in memory
     for i, ids in enumerate(by_shard(onto.objects, shards)):
         dump_gz(out / f"objects/{i}.json.gz", {oid: object_out(onto.objects[oid]) for oid in ids})
-    per_links, n_links = link_lists(onto)
-    for i, ids in enumerate(by_shard(sorted(per_links), shards)):
-        dump_gz(out / f"links/{i}.json.gz", {oid: per_links[oid] for oid in ids})
-    del per_links
+    adj, n_links = link_index(onto)
+    for i, ids in enumerate(by_shard(sorted(adj), shards)):
+        dump_gz(out / f"links/{i}.json.gz", {oid: link_entries(onto, adj[oid]) for oid in ids})
+    del adj
     n_events = 0
     ev_ids = [oid for oid in sorted(onto.events) if oid in onto.objects]
     for i, ids in enumerate(by_shard(ev_ids, shards)):
-        dump_gz(out / f"events/{i}.json.gz", {oid: onto.events[oid] for oid in ids})
+        dump_gz(out / f"events/{i}.json.gz", {oid: onto.materialize(oid, onto.events[oid]) for oid in ids})
         n_events += sum(len(onto.events[oid]) for oid in ids)
 
     # search
-    buckets: dict[str, list[dict]] = defaultdict(list)
+    buckets: dict[str, list[tuple]] = defaultdict(list)
     for oid, o in onto.objects.items():
         if o["type"] == "address":
             continue
@@ -229,15 +235,19 @@ def run(out: Path, scale: str, seed: int) -> dict:
         for t in terms:
             by_key[key_of_term(t)].append(t)
         for k, ts in by_key.items():
+            buckets[k].append((ts[0], oid, ts))
+    for k in sorted(buckets):
+        hits = []
+        for _, oid, ts in sorted(buckets[k]):
+            o = onto.objects[oid]
             hit = {"id": oid, "type": o["type"], "label": o["label"]}
             if o.get("subtitle"):
                 hit["subtitle"] = o["subtitle"]
             hit["terms"] = ts
-            hit["sources"] = sorted(o["sources"], key=SOURCE_ORDER.get)
-            buckets[k].append(hit)
-    for k, hits in sorted(buckets.items()):
-        hits.sort(key=lambda h: (h["terms"][0], h["id"]))
+            hit["sources"] = source_list(o["sources"])
+            hits.append(hit)
         dump_gz(out / f"search/{k}.json.gz", hits)
+    del buckets
 
     # sources, entity resolution, cases
     dump(out / "sources.json", source_info(res, gen_at))
@@ -267,8 +277,8 @@ def run(out: Path, scale: str, seed: int) -> dict:
     dump(out / "forecast/regions.json", fc.regions)
     for rid, rows in sorted(fc.districts.items()):
         dump(out / f"forecast/districts/{rid}.json", rows)
-    for did, rows in sorted(fc.mahallas.items()):
-        dump_gz(out / f"forecast/mahallas/{did}.json.gz", rows)
+    for did in fc.mahalla_districts:
+        dump_gz(out / f"forecast/mahallas/{did}.json.gz", fc.mahalla_rows(did))
     dump_gz(out / "risk/mahallas.json.gz", [{k: v for k, v in r.items() if not k.startswith("_")} for r in risks])
     dump(out / "causes.json", registry.causes(w, risks, res.case_rows, risk.AGENCY))
     dump(out / "alerts.json", registry.alerts(w, onto, risks, cases, res.cam_name))

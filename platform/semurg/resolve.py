@@ -17,7 +17,7 @@ from .ontology import Ontology, mask_card, mask_phone, mask_pinfl, prov
 from .world import World
 
 SOURCES = [aholi, avto, mobil, ishlar, murojaat, kamera, bank, chegara, mahalla]
-STATUS_UZ = {"open": "Oçiq", "suspended": "Töxtatilgan", "closed": "Yopilgan", "court": "Sudda"}
+STATUS_UZ = {"open": "Tergovda", "suspended": "Töxtatilgan", "closed": "Yopilgan", "court": "Sudda"}
 CAP_EVENTS = {"vehicle": 120, "camera": 40, "phone": 80, "card": 80}
 CAP_ORDINARY = 5  # objects not tied to a case, complaint or scenario keep only their latest events
 
@@ -127,7 +127,25 @@ class Resolver:
         self._ishlar()
         self._murojaat()
         self._chegara()
+        # high-volume feeds last: by now we know which objects are tied to a case, complaint or watch-list, so
+        # timelines of all other objects are capped while they are filled (memory at full scale)
+        self.o.set_caps(self._interest(), CAP_EVENTS, CAP_ORDINARY)
+        self._cdr()
+        self._transfers()
+        self._passes()
         return self.o
+
+    def _interest(self) -> set[str]:
+        o = self.o
+        interest: set[str] = set(self.extra_interest)
+        for (a, b, t) in o.links:
+            if t in ("suspect_in", "victim_in", "witness_in", "mentioned_in", "co_located") and \
+                    (b.startswith("case:") or b.startswith("complaint:")):
+                interest.add(a)
+        for (a, b, t) in list(o.links):
+            if t in ("owns", "uses_phone", "holds_card") and a in interest:
+                interest.add(b)
+        return interest
 
     def _geo_attrs(self, mahalla_id: str) -> dict:
         m = self.mah[mahalla_id]
@@ -147,7 +165,7 @@ class Resolver:
             o.prop(oid, "name", r["nomi"], base("nomi", r["nomi"]))
             o.prop(oid, "district", d["name"], base("tuman", r["tuman"]))
             o.prop(oid, "population", r["aholi_soni"], base("aholi_soni", r["aholi_soni"]))
-            o.prop(oid, "youthNoWork", f"{r['yoshlar_ishsiz_ulushi'] * 100:.1f} %",
+            o.prop(oid, "youthNoWork", f"{r['yoshlar_ishsiz_ulushi'] * 100:.1f} %".replace(".", ","),
                    base("yoshlar_ishsiz_ulushi", r["yoshlar_ishsiz_ulushi"]))
             o.prop(oid, "probation", r["probatsiya"], base("probatsiya", r["probatsiya"]))
             o.prop(oid, "convicted", r["sudlanganlar"], base("sudlanganlar", r["sudlanganlar"]))
@@ -215,7 +233,7 @@ class Resolver:
 
     def _mobil(self) -> None:
         o = self.o
-        subs, cdr = mobil.records(self.w)
+        subs, self._cdr_rows = mobil.records(self.w)
         for r in subs:
             self.source_counts["mobil"] += 1
             num = r["msisdn"]
@@ -231,18 +249,22 @@ class Resolver:
                 o.link(per, pid_, "uses_phone", P("abonent", r["abonent"]))
             else:
                 o.objects[pid_]["subtitle"] = f"{r['operator']}, egasi röyxatdan ötmagan"
+
+    def _cdr(self) -> None:
+        o = self.o
+        cdr, self._cdr_rows = self._cdr_rows, None
+        self.w.calls = []
         for r in cdr:
             self.source_counts["mobil"] += 1
             a, b = "phone:" + r["A_nomer"], "phone:" + r["B_nomer"]
             p = prov("mobil", r["_id"], "A_nomer→B_nomer")
             o.link(a, b, "called", p, at=r["vaqt"])
-            mins = f"{r['davomiylik'] // 60}:{r['davomiylik'] % 60:02d}"
-            o.event(a, r["vaqt"], "call", f"Çiquvçi qönğiroq: {mask_phone(r['B_nomer'])}", "mobil", [b], detail=mins)
-            o.event(b, r["vaqt"], "call", f"Kiruvçi qönğiroq: {mask_phone(r['A_nomer'])}", "mobil", [a], detail=mins)
+            o.fast_event(a, r["vaqt"], "co", b, r["davomiylik"])
+            o.fast_event(b, r["vaqt"], "ci", a, r["davomiylik"])
 
     def _bank(self) -> None:
         o = self.o
-        cards, tr = bank.records(self.w)
+        cards, self._tr_rows = bank.records(self.w)
         for r in cards:
             self.source_counts["bank"] += 1
             num = r["pan"]
@@ -255,17 +277,21 @@ class Resolver:
             o.prop(cid, "bank", r["bank"], P("bank", r["bank"]))
             per = self.person("bank", r["_id"], "holder", r["holder"], r["_truth"], pinfl=r["client_pinfl"])
             o.link(per, cid, "holds_card", P("client_pinfl", r["holder"]))
+
+    def _transfers(self) -> None:
+        o = self.o
+        tr, self._tr_rows = self._tr_rows, None
+        self.w.transfers = []
         for r in tr:
             self.source_counts["bank"] += 1
             a, b = "card:" + r["sender_pan"], "card:" + r["receiver_pan"]
             o.link(a, b, "transferred", prov("bank", r["_id"], "sender_pan→receiver_pan"), at=r["ts"])
-            s = f"{r['amount']:,}".replace(",", " ") + " söm"
-            o.event(a, r["ts"], "transfer", f"Çiqim: {s} → {mask_card(r['receiver_pan'])}", "bank", [b])
-            o.event(b, r["ts"], "transfer", f"Kirim: {s} ← {mask_card(r['sender_pan'])}", "bank", [a])
+            o.fast_event(a, r["ts"], "to", b, r["amount"])
+            o.fast_event(b, r["ts"], "ti", a, r["amount"])
 
     def _kamera(self) -> None:
         o = self.o
-        cams, passes = kamera.records(self.w)
+        cams, self._pass_rows = kamera.records(self.w)
         for r in cams:
             self.source_counts["kamera"] += 1
             cid = "camera:" + r["kamera_id"]
@@ -279,6 +305,11 @@ class Resolver:
             o.prop(cid, "location", f"{r['lat']:.5f}, {r['lon']:.5f}", P("lat/lon", f"{r['lat']},{r['lon']}"))
             self.cam_geo[cid] = (r["lat"], r["lon"])
             self.cam_name[cid] = r["joylashuv"]
+
+    def _passes(self) -> None:
+        o = self.o
+        passes, self._pass_rows = self._pass_rows, None
+        self.w.passes = []
         plates = {k.split(":", 1)[1] for k, v in o.objects.items() if v["type"] == "vehicle"}
         self.cam_passes: dict[str, list[tuple[str, str, str]]] = defaultdict(list)
         for r in passes:
@@ -290,10 +321,8 @@ class Resolver:
             vid = "vehicle:" + raw
             self.cam_passes[cid].append((r["vaqt"], vid, r["_id"]))
             o.link(vid, cid, "seen_by", prov("kamera", r["_id"], "raqam", raw), at=r["vaqt"])
-            o.event(vid, r["vaqt"], "camera_pass", f"Kamera: {self.cam_name[cid]}", "kamera", [cid],
-                    geo=self.cam_geo[cid])
-            o.event(cid, r["vaqt"], "camera_pass", f"Avtomobil: {o.objects[vid]['label']}", "kamera", [vid],
-                    geo=self.cam_geo[cid])
+            o.fast_event(vid, r["vaqt"], "pv", cid)
+            o.fast_event(cid, r["vaqt"], "pc", vid)
 
     def _ishlar(self) -> None:
         o = self.o
@@ -413,29 +442,18 @@ class Resolver:
     def finish(self) -> None:
         """Cap timelines and settle link weights; call after link analysis added its links."""
         o = self.o
-        interest: set[str] = set()
-        for (a, b, t) in o.links:
-            if t in ("suspect_in", "victim_in", "witness_in", "mentioned_in", "co_located") and \
-                    (b.startswith("case:") or b.startswith("complaint:")):
-                interest.add(a)
-        for (a, b, t) in list(o.links):
-            if t in ("owns", "uses_phone", "holds_card") and a in interest:
-                interest.add(b)
-        interest |= self.extra_interest
         for oid in list(o.events):
             evs = o.events[oid]
-            evs.sort(key=lambda e: (e[0], e[1], e[2]))
-            otype = o.objects[oid]["type"] if oid in o.objects else None
-            cap = CAP_EVENTS.get(otype) if oid in interest or otype == "camera" else CAP_ORDINARY
-            if otype in ("case", "complaint", "person"):
-                cap = None
+            evs = sorted(evs, key=lambda e: (e[0], e[1], e[2]))
+            cap = o.cap_of(oid)
             if cap and len(evs) > cap:
                 del evs[: len(evs) - cap]
-            o.events[oid] = o.materialize(oid, evs)
+            o.events[oid] = evs
+
         # aggregate link labels
         for lk in o.links.values():
-            tw = lk["weight"]
-            lk["weight"] = int(tw) if float(tw).is_integer() else round(tw, 3)
+            tw = lk[0]
+            lk[0] = int(tw) if float(tw).is_integer() else round(tw, 3)
 
 
 def resolve(w: World) -> Resolver:

@@ -7,6 +7,7 @@ from datetime import datetime, timedelta
 from . import scenario_ids as ids
 from .activity import CRIME_LABEL, investigator_name
 from .ontology import mask_phone
+from .risk import num_uz
 from .rng import stream
 from .world import NOW
 
@@ -62,8 +63,8 @@ def alerts(w, onto, risks, cases, cam_name) -> list[dict]:
     out = []
     # C: watch-listed vehicle passing cameras in the last 24 h
     vid = ids.plate_id(ids.C_PLATE)
-    passes = [e for e in onto.events.get(vid, []) if e["kind"] == "camera_pass"
-              and e["at"] >= (NOW - timedelta(hours=24)).isoformat()]
+    passes = [{"at": e[0], "related": [e[2]]} for e in onto.events.get(vid, []) if e[1] == "pv"
+              and e[0] >= (NOW - timedelta(hours=24)).isoformat()]
     for k, e in enumerate(passes[-3:]):
         cam = e["related"][0]
         o = onto.objects[cam]
@@ -103,7 +104,7 @@ def alerts(w, onto, risks, cases, cam_name) -> list[dict]:
         out.append({"id": "alert:D1" if special else f"alert:F{n:03d}", "at": (NOW - timedelta(hours=3)).isoformat(),
                     "kind": "forecast_spike", "severity": "high" if special or rise >= 4 else "medium",
                     "title": f"Prognoz: {r['name']}da {CRIME_LABEL[r['topCrimeType']].lower()} keskin ösadi",
-                    "detail": f"Keyingi oy odatdagidan {rise} baravar köp kutilmoqda; mahalla qizil toifaga ötdi.",
+                    "detail": f"Keyingi oy odatdagidan {num_uz(rise)} baravar köp kutilmoqda; mahalla qizil toifaga ötdi.",
                     "objectIds": [f"mahalla:{r['mahallaId']}"], "regionId": r["regionId"], "districtId": r["districtId"],
                     "mahallaId": r["mahallaId"]})
     # B: complaints mentioning numbers already seen in earlier complaints
@@ -124,7 +125,7 @@ def alerts(w, onto, risks, cases, cam_name) -> list[dict]:
     b_hits = [h for h in hits if h[0]["id"] in ids.B_COMPLAINTS]
     other_hits = [h for h in hits if h[0]["id"] not in ids.B_COMPLAINTS][-10:]
     for k, (o, rep) in enumerate(b_hits[-1:] + other_hits):
-        at = o["props"]["at"]["provenance"][0].get("rawValue") or o["props"]["at"]["value"]
+        at = o["props"]["at"]["provenance"][0][3] or o["props"]["at"]["value"]
         label = ", ".join(mask_phone(x.split(":", 1)[1]) if x.startswith("phone:") else onto.objects[x]["label"] for x in rep)
         out.append({"id": "alert:B1" if k == 0 and b_hits else f"alert:M{k:03d}", "at": at,
                     "kind": "new_complaint_match", "severity": "high" if k == 0 and b_hits else "low",
@@ -139,6 +140,7 @@ def watchlist(w) -> list[dict]:
     rng = stream(w.seed, "watchlist")
     rows = [(ids.plate_id(ids.C_PLATE), "Öğirlangan transport vositasi sifatida qidiruvda", 6),
             (f"phone:{ids.A_PHONE_SHARED}", "Ikki tumandagi öğirlik işlarida qayd etilgan raqam", 2),
+            (ids.plate_id(ids.A_PLATE), "Üç öğirlik joyi yaqinida kamerada qayd etilgan avtomobil", 1),
             (f"person:{ids.A_PINFL[0]}", "Öğirlik işlari böyiça gumonlanuvçi", 2)]
     rows += [(f"phone:{p}", "Kiberfiribgarlik murojaatlarida takrorlangan raqam", 9) for p in ids.B_PHONES]
     rows += [(f"card:{c}", "Firibgarlik pullari tuşgan karta", 9) for c in ids.B_CARDS + ids.B_COLLECTORS]
@@ -154,7 +156,7 @@ def scenarios(w) -> list[dict]:
         {"id": "A", "title": "Bir guruh, üç tuman",
          "summary": "Olmazor, Çilonzor va Yunusobodda üç öğirlik, üç tergovçi. Bitta telefon ikki işda, bitta avtomobil üç "
                     "voqea joyi yaqinida kamerada. Semurg ularni 5 kişilik bitta guruhga boğlaydi.",
-         "entryRoute": "/obyekt/case/case:A1", "objectIds": o["A"]},
+         "entryRoute": "/ishlar/case:A1", "objectIds": o["A"]},
         {"id": "B", "title": "Kiberfiribgarlik tarmoği",
          "summary": f"Turli viloyatlardan 40 ta murojaat 5 ta telefon va 3 ta kartani tilga oladi; ötkazmalar 2 ta kartada "
                     f"yiğiladi. Jami zarar {dmg} söm.",

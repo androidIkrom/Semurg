@@ -73,13 +73,27 @@ the four hole-filled districts and the regions built from them; they stay in thi
   and split by a multinomial draw over mahalla x type x month with probabilities from population, a regional rate
   (Tashkent city pinned to 942 per 100k in 2025, others relative), crime-type shares with their own seasonality and
   trend (cyber fraud grows ~28 % a year), and the mahalla's social factors. Totals are exact, lower levels are random.
-- `forecast.py` (model `poisson-seasonal-v1`): per district x crime type a Poisson regression with log link on a linear
-  trend and 11 month-of-year effects, fitted by IRLS; over-dispersion from Pearson residuals; 90 % band
-  mean ± 1.645·sqrt(phi·mean). Mahallas get the district forecast allocated by their share of the last 6 months,
-  shrunk toward their long-run share, so a local rise shows in the mahalla while totals stay coherent; regions and the
-  country are bottom-up sums with added variances. Baseline `seasonal-naive` (same month last year). Backtest: refit on
-  data up to 2026-05, predict 2026-06..2026-11, MAE of model and baseline on every forecast (`backtest`).
-  `changePct` = next month vs the same month last year.
+- `forecast.py` (model `poisson-seasonal-v2/<candidate>`): every region series and every district series (11 crime
+  types and "all") is fitted on its own counts with three Poisson regression candidates (log link, IRLS,
+  over-dispersion from Pearson residuals): `trend` (linear trend + 11 month effects, whole history), `recent` (the same
+  on the last 36 months), `lag` (month effects + trend + log of the count 12 months and 1 month before, forecast
+  recursively). The candidate with the lowest MAE on a validation window (2025-12..2026-05, trained on the months
+  before) is chosen per series; the reported backtest refits it on data up to 2026-05 and predicts 2026-06..2026-11,
+  next to the `seasonal-naive` baseline (same month last year); the forecast refits it on all data. 90 % band
+  mean ± 1.645·sqrt(phi·mean). Mahalla counts (about 1 crime of a type per month) are too sparse to fit alone: a mahalla
+  gets its district's forecast times its recent share (last 3 months weighted 1:2:3, shrunk toward its long-run
+  share, times a local momentum factor of at most 1.4), so a local rise carries into the forecast and mahallas add up
+  to their district. `changePct` = next month vs the same month last year.
+  Backtest on the small run (same aggregates at every scale; the seed fixes them):
+
+  | level | series | model beats baseline | MAE model / baseline | MAPE model / baseline |
+  | --- | --- | --- | --- | --- |
+  | region | 168 | 69 % | 11.6 / 17.0 | 13.2 % / 15.5 % |
+  | district | 2,496 | 66 % | 2.74 / 3.13 | 52.5 % / 56.4 % |
+  | mahalla | 105,853 | 31 % | 0.22 / 0.21 | 84.2 % / 87.3 % |
+
+  At mahalla level most months are 0 or 1, where same-month-last-year is often exactly right, so the model does not
+  beat the baseline there on MAE; the mahalla forecast is used for ranking risk, not as a point estimate.
 - `risk.py`: score 0..100 = weighted percentile rank of the forecast rise of the worst crime type (35 %), expected
   crimes per 1,000 residents (25 %), youth without work (15 %), previously convicted (15 %), probation (10 %).
   Red = top 4 % or a forecast spike (worst type at least 2.5x its usual level for the month and at least 3 cases
@@ -96,7 +110,7 @@ All ids are constants in `semurg/scenario_ids.py` and asserted by `tests/test_p2
 - A "Bir guruh, üç tuman": cases `case:A1` (Olmazor), `case:A2` (Çilonzor), `case:A3` (Yunusobod); persons
   `person:00020260000001` Şerzod Karimov, `...002` Ötkir Yöldoşev, `...003` Ğayrat Ergaşev, `...004` Maʼruf Çoriyev,
   `...005` Jasur Qodirov; shared phone `phone:998901112233` (in A1 and A2); vehicle `vehicle:01A555KA` (01 A 555 KA,
-  owner Ğayrat Ergaşev) seen by ANPR near all three scenes. Entry `/obyekt/case/case:A1`.
+  owner Ğayrat Ergaşev) seen by ANPR near all three scenes. Entry `/ishlar/case:A1`.
 - B "Kiberfiribgarlik tarmoği": phones `phone:998951230001`, `...0002`, `phone:998971230003`, `...0004`,
   `phone:998331230005`; cards `card:9860000012340001..3`; collector cards `card:8600000056780001..2`; droppers
   `person:00020260000011..13`, organizer `person:00020260000014`; complaints `complaint:B01..B40`.

@@ -1,3 +1,6 @@
+/** Five sequential classes, dark blue to gold, shared by the map and the dashboard. */
+export const MAP_SCALE = ['#22405c', '#3a5670', '#6f6d55', '#ad8941', '#e8b04b']
+
 /** Quantile breaks: 4 thresholds that split the values into 5 near-equal classes. */
 export function quantileBreaks(values: number[]): number[] {
   const v = values.filter((x) => Number.isFinite(x)).sort((a, b) => a - b)

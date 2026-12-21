@@ -82,7 +82,7 @@ function AttrChips({ track }: { track: VideoTrack }) {
           {V.lowerShort}: {track.attrs.lower}
         </span>
       )}
-      {track.hasFace && <span className="rounded border border-teal/40 px-1.5 py-0.5 text-teal">{V.face}</span>}
+      {track.hasFace && <span className="rounded border border-src-kamera/40 px-1.5 py-0.5 text-src-kamera">{V.face}</span>}
     </div>
   )
 }
@@ -99,7 +99,7 @@ function Thumb({ track, className = '' }: { track: VideoTrack; className?: strin
       </div>
     )
   }
-  return <img src={mediaUrl(track.thumb)} alt="" loading="lazy" decoding="async" onError={() => setBroken(true)} className={`object-cover ${className}`} />
+  return <img src={mediaUrl(track.thumb)} alt="" loading="lazy" decoding="async" onError={() => setBroken(true)} className={`bg-black object-contain ${className}`} />
 }
 
 function Filters({ index, filter, onChange, districtName }: { index: VideoIndex; filter: VideoFilter; onChange: (f: VideoFilter) => void; districtName: (id: string) => string }) {
@@ -190,6 +190,8 @@ function Player({ clip, tracks, selected, numbers, onSelect }: { clip: VideoClip
   const shownT = broken ? selected.t0 : t
   const laneOf = useMemo(() => lanes(tracks), [tracks])
   const laneCount = Math.max(1, ...[...laneOf.values()].map((l) => l + 1))
+  // A busy clip has many lanes: thinner rows keep the strip short.
+  const laneH = laneCount > 8 ? 8 : 14
   const dur = clip.durationS || Math.max(...tracks.map((x) => x.t1), 1)
 
   const seek = (to: number) => {
@@ -281,7 +283,7 @@ function Player({ clip, tracks, selected, numbers, onSelect }: { clip: VideoClip
             {mmss(shownT)} / {mmss(dur)}
           </span>
         </div>
-        <div className="relative rounded border border-line-soft bg-deck" style={{ height: laneCount * 14 + 8 }}>
+        <div className="relative rounded border border-line-soft bg-deck" style={{ height: laneCount * laneH + 8 }}>
           {tracks.map((tr) => {
             const on = tr.id === selected.id
             const n = numbers.get(tr.id) ?? 0
@@ -296,8 +298,8 @@ function Player({ clip, tracks, selected, numbers, onSelect }: { clip: VideoClip
                   onSelect(tr.id)
                   seek(tr.t0)
                 }}
-                className={`absolute h-2.5 rounded-sm p-0 ${on ? 'bg-gold' : 'bg-dim/45 hover:bg-dim'}`}
-                style={{ left: `${(tr.t0 / dur) * 100}%`, width: `max(4px, ${((tr.t1 - tr.t0) / dur) * 100}%)`, top: 4 + (laneOf.get(tr.id) ?? 0) * 14 }}
+                className={`absolute rounded-sm p-0 ${on ? 'bg-gold' : 'bg-dim/45 hover:bg-dim'}`}
+                style={{ left: `${(tr.t0 / dur) * 100}%`, width: `max(4px, ${((tr.t1 - tr.t0) / dur) * 100}%)`, top: 4 + (laneOf.get(tr.id) ?? 0) * laneH, height: laneH - 4 }}
               />
             )
           })}
@@ -336,7 +338,7 @@ function FaceMatches({ index, faces, track, numbers, clips, onSelect }: { index:
                     <span className="flex flex-wrap items-baseline gap-2">
                       <span className="font-medium">{V.track(numbers.get(tr.id) ?? 0)}</span>
                       {sameCamera !== undefined && (
-                        <span className={`rounded border px-1.5 text-[11px] ${sameCamera ? 'border-line text-dim' : 'border-teal/50 text-teal'}`}>{sameCamera ? V.sameCamera : V.otherCamera}</span>
+                        <span className={`rounded border px-1.5 text-[11px] ${sameCamera ? 'border-line text-dim' : 'border-src-kamera/50 text-src-kamera'}`}>{sameCamera ? V.sameCamera : V.otherCamera}</span>
                       )}
                     </span>
                     <span className="block truncate text-[12px] text-dim">
@@ -540,10 +542,11 @@ export function VideoSearch() {
                         type="button"
                         onClick={() => open(tr.id)}
                         aria-pressed={on}
-                        className={`flex h-full w-full flex-col overflow-hidden rounded-md border bg-panel/60 p-0 text-left ${on ? 'border-gold' : 'border-line-soft hover:border-line'}`}
+                        className={`flex h-full w-full overflow-hidden rounded-md border bg-panel/60 p-0 text-left sm:flex-col ${on ? 'border-gold' : 'border-line-soft hover:border-line'}`}
                       >
-                        <Thumb track={tr} className="aspect-[4/3] w-full border-b border-line-soft" />
-                        <span className="flex flex-1 flex-col gap-1.5 p-3">
+                        {/* Phones: thumb beside the text, so a screen holds several results. */}
+                        <Thumb track={tr} className="h-auto w-24 shrink-0 border-r border-line-soft sm:aspect-[4/3] sm:w-full sm:border-r-0 sm:border-b" />
+                        <span className="flex min-w-0 flex-1 flex-col gap-1.5 p-3">
                           <span className="flex items-baseline justify-between gap-2">
                             <span className="font-medium">{V.track(numbers.get(tr.id) ?? 0)}</span>
                             <span className="num text-[12px] text-dim">

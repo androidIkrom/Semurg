@@ -44,7 +44,8 @@ export function Phoenix({ className = '' }: { className?: string }) {
   }
 
   return (
-    <div className={`ph-stage relative aspect-[1040/656] ${className}`} role="img" aria-label="Semurğ: New Era qaqnusi" onPointerMove={onMove} onPointerLeave={onLeave}>
+    <div className={`ph-stage relative ${className}`} role="img" aria-label="Semurğ: New Era qaqnusi" onPointerMove={onMove} onPointerLeave={onLeave}>
+      <div className="ph-frame">
       <span className="ph-halo" aria-hidden="true" />
       <span className="ph-floor" aria-hidden="true" />
       <div ref={tilt} className="ph-tilt" aria-hidden="true">
@@ -52,10 +53,10 @@ export function Phoenix({ className = '' }: { className?: string }) {
           <span className="ph-ring ph-ring-2" />
           <span className="ph-ring ph-ring-1" />
           <div className="ph-bird">
-            <img src={SRC} alt="" width={1040} height={656} decoding="async" className="ph-glow" />
+            <img src={SRC} alt="" width={1536} height={656} decoding="async" className="ph-glow" />
             {(['ph-left', 'ph-right', 'ph-body'] as const).map((part) => (
               <div key={part} className={`ph-layer ${part}`}>
-                <img src={SRC} alt="" width={1040} height={656} decoding="async" />
+                <img src={SRC} alt="" width={1536} height={656} decoding="async" />
                 {/* The light sweep lives in each layer, so it follows the wing it crosses. */}
                 <span className="ph-sheen" style={{ maskImage: `url(${SRC})`, WebkitMaskImage: `url(${SRC})` }}>
                   <span />
@@ -64,6 +65,7 @@ export function Phoenix({ className = '' }: { className?: string }) {
             ))}
           </div>
         </div>
+      </div>
       </div>
       <div className="ph-embers" aria-hidden="true">
         {EMBERS.map((m, i) => (

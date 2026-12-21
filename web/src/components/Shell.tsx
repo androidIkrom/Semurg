@@ -174,7 +174,14 @@ export function Shell() {
 
   return (
     <div className="flex h-screen flex-col overflow-hidden">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-gold focus:px-3 focus:py-1 focus:text-ink">
+      {/* The hash is the router's, so "#main" would navigate away: focus the pane instead. */}
+      <a
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault()
+          main.current?.focus()
+        }}
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-gold focus:px-3 focus:py-1 focus:text-ink">
         {uz.app.skipToContent}
       </a>
       <SyntheticBanner />

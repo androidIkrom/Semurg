@@ -236,6 +236,7 @@ export const uz = {
     clear: 'Grafni tozalaş',
     png: 'PNG yuklab oliş',
     selected: 'Tanlangan obyekt',
+    pickNode: 'Grafdagi obyektni tanlang',
     selectHint: 'Obyektni tanlaş uçun ustiga bosing; qöşnilarini oçiş uçun ikki marta bosing.',
     openCard: 'Kartani oçiş',
     loading: 'Graf yuklanmoqda',

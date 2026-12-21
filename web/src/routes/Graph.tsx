@@ -487,6 +487,19 @@ export function Graph() {
         <aside className="text-sm">
           <GraphLegend types={[...new Set([...nodes.values()].map((n) => n.type))]} communities={colour ? new Set(community?.values() ?? []).size : 0} path={path !== null} />
           <h2 className="mt-4 font-sans text-sm font-medium">{uz.graph.selected}</h2>
+          {nodes.size > 0 && (
+            // The canvas cannot take keyboard focus; this list selects the same nodes.
+            <select className="field mt-2 w-full" value={selected ?? ''} onChange={(e) => setSelected(e.target.value || null)} aria-label={uz.graph.pickNode}>
+              <option value="">{uz.graph.pickNode}</option>
+              {[...nodes.values()]
+                .sort((a, b) => a.type.localeCompare(b.type) || a.label.localeCompare(b.label))
+                .map((n) => (
+                  <option key={n.id} value={n.id}>
+                    {`${uz.types[n.type]?.one ?? n.type}: ${n.label}`}
+                  </option>
+                ))}
+            </select>
+          )}
           {sel ? (
             <div className="mt-2 space-y-3">
               <div className="flex items-start gap-2">

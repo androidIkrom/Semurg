@@ -17,6 +17,7 @@ import { Landing } from './routes/Landing'
 
 const Graph = lazy(() => import('./routes/Graph').then((m) => ({ default: m.Graph })))
 const MapView = lazy(() => import('./routes/MapView').then((m) => ({ default: m.MapView })))
+const VideoSearch = lazy(() => import('./routes/VideoSearch').then((m) => ({ default: m.VideoSearch })))
 const Forecast = lazy(() => import('./routes/Forecast').then((m) => ({ default: m.Forecast })))
 
 const page = (el: ReactNode) => <Suspense fallback={<Loading />}>{el}</Suspense>
@@ -50,6 +51,7 @@ export function AppRoutes() {
         <Route path="vaqt/:type/:id" element={<Timeline />} />
         <Route path="ogohlantirishlar" element={<Alerts />} />
         <Route path="prognoz" element={page(<Forecast />)} />
+        <Route path="video-qidiruv" element={page(<VideoSearch />)} />
         <Route path="ishlar" element={<Cases />} />
         <Route path="ishlar/:id" element={<CaseDetail />} />
         <Route path="integratsiya" element={<Integration />} />

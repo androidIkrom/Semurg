@@ -155,6 +155,8 @@ export interface SearchHit {
   terms: string[];           // normalized terms that match this object
   sources: SourceId[];
   score?: number;
+  degree: number;            // number of links of the object
+  caseLinks?: number;        // links to criminal cases, present when non-zero
 }
 
 export interface CaseSummary {
@@ -240,7 +242,7 @@ export interface EntityResolutionStats {
 
 export interface AuditEntry {
   id: string; at: Iso; user: string; role: string;
-  action: "search" | "view" | "unmask" | "export" | "merge_cases" | "ack_alert";
+  action: "search" | "view" | "unmask" | "export" | "merge_cases" | "ack_alert" | "face_search";
   target: string; purpose?: string;
 }
 

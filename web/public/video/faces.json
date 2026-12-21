@@ -1,0 +1,380 @@
+{
+ "model": "SFace 2021dec",
+ "metric": "cosine",
+ "threshold": 0.363,
+ "items": [
+  {
+   "trackId": "trk-clip01-32",
+   "similar": []
+  },
+  {
+   "trackId": "trk-clip02-03",
+   "similar": []
+  },
+  {
+   "trackId": "trk-clip02-04",
+   "similar": []
+  },
+  {
+   "trackId": "trk-clip02-13",
+   "similar": []
+  },
+  {
+   "trackId": "trk-clip02-15",
+   "similar": []
+  },
+  {
+   "trackId": "trk-clip02-33",
+   "similar": [
+    {
+     "trackId": "trk-clip02-53",
+     "score": 0.73,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip06-25",
+     "score": 0.43,
+     "sameClip": false
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip02-36",
+   "similar": [
+    {
+     "trackId": "trk-clip02-48",
+     "score": 1.0,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip02-57",
+     "score": 0.66,
+     "sameClip": true
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip02-48",
+   "similar": [
+    {
+     "trackId": "trk-clip02-36",
+     "score": 1.0,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip02-57",
+     "score": 0.66,
+     "sameClip": true
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip02-53",
+   "similar": [
+    {
+     "trackId": "trk-clip02-33",
+     "score": 0.73,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip06-11",
+     "score": 0.43,
+     "sameClip": false
+    },
+    {
+     "trackId": "trk-clip06-21",
+     "score": 0.4,
+     "sameClip": false
+    },
+    {
+     "trackId": "trk-clip06-25",
+     "score": 0.4,
+     "sameClip": false
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip02-57",
+   "similar": [
+    {
+     "trackId": "trk-clip02-36",
+     "score": 0.66,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip02-48",
+     "score": 0.66,
+     "sameClip": true
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip02-61",
+   "similar": []
+  },
+  {
+   "trackId": "trk-clip03-30",
+   "similar": []
+  },
+  {
+   "trackId": "trk-clip03-33",
+   "similar": []
+  },
+  {
+   "trackId": "trk-clip05-03",
+   "similar": []
+  },
+  {
+   "trackId": "trk-clip05-04",
+   "similar": [
+    {
+     "trackId": "trk-clip05-14",
+     "score": 0.87,
+     "sameClip": true
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip05-10",
+   "similar": []
+  },
+  {
+   "trackId": "trk-clip05-12",
+   "similar": []
+  },
+  {
+   "trackId": "trk-clip05-14",
+   "similar": [
+    {
+     "trackId": "trk-clip05-04",
+     "score": 0.87,
+     "sameClip": true
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip06-03",
+   "similar": [
+    {
+     "trackId": "trk-clip06-11",
+     "score": 0.4,
+     "sameClip": true
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip06-05",
+   "similar": [
+    {
+     "trackId": "trk-clip06-17",
+     "score": 0.72,
+     "sameClip": true
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip06-06",
+   "similar": []
+  },
+  {
+   "trackId": "trk-clip06-07",
+   "similar": [
+    {
+     "trackId": "trk-clip06-13",
+     "score": 0.78,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip06-19",
+     "score": 0.5,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip06-18",
+     "score": 0.46,
+     "sameClip": true
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip06-11",
+   "similar": [
+    {
+     "trackId": "trk-clip06-21",
+     "score": 0.46,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip06-23",
+     "score": 0.44,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip02-53",
+     "score": 0.43,
+     "sameClip": false
+    },
+    {
+     "trackId": "trk-clip06-03",
+     "score": 0.4,
+     "sameClip": true
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip06-13",
+   "similar": [
+    {
+     "trackId": "trk-clip06-07",
+     "score": 0.78,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip06-27",
+     "score": 0.42,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip06-19",
+     "score": 0.37,
+     "sameClip": true
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip06-17",
+   "similar": [
+    {
+     "trackId": "trk-clip06-05",
+     "score": 0.72,
+     "sameClip": true
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip06-18",
+   "similar": [
+    {
+     "trackId": "trk-clip06-19",
+     "score": 0.91,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip06-07",
+     "score": 0.46,
+     "sameClip": true
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip06-19",
+   "similar": [
+    {
+     "trackId": "trk-clip06-18",
+     "score": 0.91,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip06-07",
+     "score": 0.5,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip06-13",
+     "score": 0.37,
+     "sameClip": true
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip06-21",
+   "similar": [
+    {
+     "trackId": "trk-clip06-23",
+     "score": 0.75,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip06-11",
+     "score": 0.46,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip02-53",
+     "score": 0.4,
+     "sameClip": false
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip06-23",
+   "similar": [
+    {
+     "trackId": "trk-clip06-21",
+     "score": 0.75,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip06-11",
+     "score": 0.44,
+     "sameClip": true
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip06-25",
+   "similar": [
+    {
+     "trackId": "trk-clip02-33",
+     "score": 0.43,
+     "sameClip": false
+    },
+    {
+     "trackId": "trk-clip02-53",
+     "score": 0.4,
+     "sameClip": false
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip06-27",
+   "similar": [
+    {
+     "trackId": "trk-clip06-31",
+     "score": 0.6,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip06-33",
+     "score": 0.51,
+     "sameClip": true
+    },
+    {
+     "trackId": "trk-clip06-13",
+     "score": 0.42,
+     "sameClip": true
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip06-31",
+   "similar": [
+    {
+     "trackId": "trk-clip06-27",
+     "score": 0.6,
+     "sameClip": true
+    }
+   ]
+  },
+  {
+   "trackId": "trk-clip06-33",
+   "similar": [
+    {
+     "trackId": "trk-clip06-27",
+     "score": 0.51,
+     "sameClip": true
+    }
+   ]
+  }
+ ]
+}

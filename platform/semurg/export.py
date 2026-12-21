@@ -218,6 +218,9 @@ def run(out: Path, scale: str, seed: int) -> dict:
     adj, n_links = link_index(onto)
     for i, ids in enumerate(by_shard(sorted(adj), shards)):
         dump_gz(out / f"links/{i}.json.gz", {oid: link_entries(onto, adj[oid]) for oid in ids})
+    degree = {oid: len(refs) for oid, refs in adj.items()}  # = length of the object's list in links/<shard>
+    case_links = {oid: n for oid, refs in adj.items()
+                  if (n := sum((k[1] if d == "out" else k[0]).startswith(("case:", "complaint:")) for k, d, _ in refs))}
     del adj
     n_events = 0
     ev_ids = [oid for oid in sorted(onto.events) if oid in onto.objects]
@@ -245,9 +248,12 @@ def run(out: Path, scale: str, seed: int) -> dict:
                 hit["subtitle"] = o["subtitle"]
             hit["terms"] = ts
             hit["sources"] = source_list(o["sources"])
+            hit["degree"] = degree.get(oid, 0)
+            if oid in case_links:
+                hit["caseLinks"] = case_links[oid]
             hits.append(hit)
         dump_gz(out / f"search/{k}.json.gz", hits)
-    del buckets
+    del buckets, degree, case_links
 
     # sources, entity resolution, cases
     dump(out / "sources.json", source_info(res, gen_at))

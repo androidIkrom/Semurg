@@ -125,6 +125,19 @@ def test_search_across_spellings(bundle):
         assert all(search_key(t) == "se" or t.startswith("se") for t in h["terms"])
 
 
+def test_search_hits_carry_link_degree(bundle):
+    from semurg import scenario_ids as ids
+    hits = load(bundle, f"search/{search_key('serzod')}.json")
+    assert all(isinstance(h["degree"], int) and h["degree"] >= 0 for h in hits)
+    serzod = f"person:{ids.A_PINFL[0]}"
+    names = [h for h in hits if h["type"] == "person" and "Karimov" in h["label"] and h["label"].startswith("Şerzod")]
+    me = next(h for h in names if h["id"] == serzod)
+    assert me["degree"] == len(load(bundle, f"links/{shard_of(serzod)}.json")[serzod])
+    assert me["caseLinks"] >= 1
+    rank = sorted(names, key=lambda h: (-h.get("caseLinks", 0), -h["degree"], h["id"]))
+    assert rank[0]["id"] == serzod
+
+
 def test_scenario_a_cases(bundle):
     idx = {c["id"]: c for c in load(bundle, "cases/index.json")}
     a = [idx[f"case:A{i}"] for i in (1, 2, 3)]

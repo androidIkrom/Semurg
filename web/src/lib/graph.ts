@@ -148,3 +148,13 @@ export function communities(nodeIds: string[], edges: Iterable<GEdge>, allowed?:
   const index = new Map(order.map((l, i) => [l, i]))
   return new Map(ids.map((id) => [id, index.get(label.get(id)!)!]))
 }
+
+/** Short canvas label: a case shows its number only; the side panel keeps the full label. */
+export function shortLabel(n: GNode): string {
+  if (n.type === 'case') {
+    const m = /№\s*(\S+)/.exec(n.label) ?? /([A-Z]{2}-\d{4}-\d+)/.exec(n.label)
+    if (m) return m[1]!
+  }
+  return n.label
+}
+

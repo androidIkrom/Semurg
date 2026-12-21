@@ -266,7 +266,7 @@ export class StaticClient extends BundleClient {
   }
 }
 
-const GZ_PREFIXES = ['objects/', 'links/', 'events/', 'search/', 'forecast/mahallas/']
+const GZ_PREFIXES = ['objects/', 'links/', 'events/', 'search/', 'forecast/mahallas/', 'risk/mahallas']
 
 /** Gunzip when the bytes start with the gzip magic 1f 8b; a server may already have decoded them. */
 export async function decodeMaybeGzip(bytes: Uint8Array): Promise<string> {

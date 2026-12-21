@@ -4,7 +4,8 @@ import cytoscape, { type Core, type ElementDefinition } from 'cytoscape'
 import type { LinkType, ObjectType, SearchHit } from '../types/contract'
 import { uz } from '../i18n/uz'
 import { useClient } from '../data/hooks'
-import { communities, edgeOf, searchPath, shortestPath, type GEdge, type GNode, type Path } from '../lib/graph'
+import { communities, edgeOf, searchPath, shortestPath, shortLabel, type GEdge, type GNode, type Path } from '../lib/graph'
+import { GraphLegend } from '../components/GraphLegend'
 import { linkLabel } from '../lib/links'
 import { objectRoute, typeOfId } from '../lib/routes'
 import { getSession, setGraph, writeAudit } from '../state/store'
@@ -28,6 +29,15 @@ const SHAPE: Record<ObjectType, cytoscape.Css.NodeShape> = {
   organization: 'round-octagon',
 }
 
+/** Fit on node positions only: labels scale with zoom, so including them would feed back. */
+function fitNodes(c: Core) {
+  const bb = c.nodes().boundingBox({ includeLabels: false, includeOverlays: false })
+  const pad = 70
+  const z = Math.min((c.width() - 2 * pad) / Math.max(bb.w, 1), (c.height() - 2 * pad) / Math.max(bb.h, 1), 1.3)
+  c.zoom(Math.max(0.15, z))
+  c.pan({ x: c.width() / 2 - c.zoom() * (bb.x1 + bb.w / 2), y: c.height() / 2 - c.zoom() * (bb.y1 + bb.h / 2) })
+}
+
 function iconUri(type: ObjectType): string {
   const d = TYPE_PATHS[type] ?? TYPE_PATHS.event
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64"><path d="${d}" fill="none" stroke="#e8eef4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
@@ -38,8 +48,8 @@ const STYLE: cytoscape.StylesheetJson = [
   {
     selector: 'node',
     style: {
-      width: 30,
-      height: 30,
+      width: 46,
+      height: 46,
       shape: (n: cytoscape.NodeSingular) => SHAPE[n.data('type') as ObjectType] ?? 'ellipse',
       'background-color': (n: cytoscape.NodeSingular) => n.data('color') ?? '#1e364e',
       'background-image': (n: cytoscape.NodeSingular) => iconUri(n.data('type') as ObjectType),
@@ -49,14 +59,15 @@ const STYLE: cytoscape.StylesheetJson = [
       'border-color': '#4a6a88',
       label: 'data(label)',
       color: '#e8eef4',
-      'font-family': 'IBM Plex Sans, sans-serif',
-      'font-size': 10,
+      'font-family': 'Tutuq, IBM Plex Sans, sans-serif',
+      'font-size': 17,
+      'font-weight': 500,
       'text-valign': 'bottom',
-      'text-margin-y': 4,
+      'text-margin-y': 6,
       'text-wrap': 'ellipsis',
-      'text-max-width': '120px',
+      'text-max-width': '190px',
       'text-outline-color': '#0f1c2b',
-      'text-outline-width': 2,
+      'text-outline-width': 3,
     },
   },
   { selector: 'node:selected', style: { 'border-color': '#e8b04b', 'border-width': 3 } },
@@ -71,20 +82,24 @@ const STYLE: cytoscape.StylesheetJson = [
       'arrow-scale': 0.6,
     },
   },
-  { selector: '.faded', style: { opacity: 0.25 } },
-  { selector: 'node.onpath', style: { 'border-color': '#e8b04b', 'border-width': 3 } },
+  { selector: '.faded', style: { opacity: 0.18 } },
+  { selector: 'node.onpath', style: { 'border-color': '#e8b04b', 'border-width': 4, color: '#e8b04b' } },
   {
     selector: 'edge.onpath',
     style: {
       'line-color': '#e8b04b',
       'target-arrow-color': '#e8b04b',
-      width: 3.5,
+      width: 5,
       label: 'data(typeLabel)',
-      'font-size': 9,
+      'font-family': 'Tutuq, IBM Plex Sans, sans-serif',
+      'font-size': 14,
       color: '#e8b04b',
       'text-outline-color': '#0f1c2b',
       'text-outline-width': 2,
       'text-rotation': 'autorotate',
+      'text-background-color': '#0f1c2b',
+      'text-background-opacity': 0.9,
+      'text-background-padding': '2px',
     },
   },
 ]
@@ -156,9 +171,10 @@ export function Graph() {
     ;(async () => {
       const objs = await client.objects(ids)
       const known = new Map(objs.map((o) => [o.id, { id: o.id, type: o.type, label: o.label } as GNode]))
-      const list = ids.map((id) => known.get(id) ?? { id, type: typeOfId(id) as ObjectType, label: id.slice(id.indexOf(':') + 1) })
-      const idSet = new Set(ids)
-      const linkLists = await Promise.all(ids.map((id) => client.links(id)))
+      // Ids from an older export may no longer exist: drop them.
+      const list = ids.flatMap((id) => (known.has(id) ? [known.get(id)!] : []))
+      const idSet = new Set(list.map((n) => n.id))
+      const linkLists = await Promise.all(list.map((n) => client.links(n.id)))
       const es = new Map<string, GEdge>()
       linkLists.flat().forEach((l) => {
         if (idSet.has(l.to)) {
@@ -213,6 +229,14 @@ export function Graph() {
   useEffect(() => {
     if (!box.current) return
     const c = cytoscape({ container: box.current, style: STYLE, minZoom: 0.15, maxZoom: 3 })
+    // Keep labels readable on a projector: at least ~14 px on screen at any zoom.
+    const scaleLabels = () => {
+      const z = c.zoom()
+      const fs = Math.max(16, 14 / z)
+      const size = Math.max(46, 30 / z)
+      c.style().selector('node').style({ width: size, height: size, 'font-size': fs, 'text-max-width': `${Math.round(fs * 11)}px`, 'text-margin-y': fs * 0.35 }).selector('edge.onpath').style({ 'font-size': Math.max(12, 11 / z) }).update()
+    }
+    c.on('zoom', scaleLabels)
     c.on('tap', 'node', (e) => setSelected(e.target.id()))
     c.on('dbltap', 'node', (e) => void expandRef.current(e.target.id()))
     c.on('tap', (e) => {
@@ -242,7 +266,7 @@ export function Graph() {
     const want: ElementDefinition[] = [
       ...[...nodes.values()].map((n) => {
         const idx = community?.get(n.id)
-        return { group: 'nodes' as const, data: { id: n.id, type: n.type, label: n.label, color: idx !== undefined && idx < COMMUNITY.length ? COMMUNITY[idx] : undefined } }
+        return { group: 'nodes' as const, data: { id: n.id, type: n.type, label: shortLabel(n), color: idx !== undefined && idx < COMMUNITY.length ? COMMUNITY[idx] : undefined } }
       }),
       ...visibleEdges
         .filter((e) => nodes.has(e.source) && nodes.has(e.target))
@@ -273,15 +297,15 @@ export function Graph() {
         randomize: c.nodes().length === added.length,
         fit: true,
         padding: 50,
-        nodeRepulsion: () => 400000,
+        nodeRepulsion: () => 250000,
         nodeOverlap: 20,
-        idealEdgeLength: () => 110,
+        idealEdgeLength: () => 95,
         edgeElasticity: () => 100,
         componentSpacing: 90,
         gravity: 60,
         numIter: 1500,
       } as cytoscape.LayoutOptions)
-      layout.one('layoutstop', () => c.fit(undefined, 50))
+      layout.one('layoutstop', () => fitNodes(c))
       layout.run()
     }
   }, [nodes, visibleEdges, community])
@@ -365,7 +389,7 @@ export function Graph() {
           </button>
         </div>
       </PageHeader>
-      <div className="grid gap-4 xl:grid-cols-[17rem_minmax(0,1fr)_17rem]">
+      <div className="grid gap-4 xl:grid-cols-[15rem_minmax(0,1fr)_15rem]">
         <aside className="space-y-5 text-sm">
           <form onSubmit={runSearch}>
             <label htmlFor="g-add" className="mb-1 block font-medium">
@@ -461,11 +485,12 @@ export function Graph() {
         </div>
 
         <aside className="text-sm">
-          <h2 className="font-sans text-sm font-medium">{uz.graph.selected}</h2>
+          <GraphLegend types={[...new Set([...nodes.values()].map((n) => n.type))]} communities={colour ? new Set(community?.values() ?? []).size : 0} path={path !== null} />
+          <h2 className="mt-4 font-sans text-sm font-medium">{uz.graph.selected}</h2>
           {sel ? (
             <div className="mt-2 space-y-3">
-              <div className="flex items-center gap-2">
-                <TypeIcon type={sel.type} className="text-dim" />
+              <div className="flex items-start gap-2">
+                <TypeIcon type={sel.type} className="mt-1 shrink-0 text-dim" />
                 <span className="text-[16px] font-medium">{sel.label}</span>
               </div>
               <div className="text-dim">{uz.types[sel.type]?.one}</div>

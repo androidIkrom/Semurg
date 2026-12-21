@@ -228,6 +228,9 @@ export const uz = {
     selectHint: 'Obyektni tanlaş uçun ustiga bosing; qöşnilarini oçiş uçun ikki marta bosing.',
     openCard: 'Kartani oçiş',
     loading: 'Graf yuklanmoqda',
+    legendCommunity: 'Rang: zic boğlangan guruh',
+    legendArrow: 'Strelka: kim → nima (egasi → avtomobil)',
+    legendPath: 'Oltin: topilgan yöl',
   },
   timeline: {
     title: (label: string) => `${label}: vaqt çiziği`,

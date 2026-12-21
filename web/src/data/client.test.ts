@@ -41,3 +41,13 @@ describe('FixtureClient objects and links', () => {
     expect(await client.object('person:missing')).toBeNull()
   })
 })
+
+describe('decodeMaybeGzip', () => {
+  it('reads gzip and plain bytes alike', async () => {
+    const { gzipSync } = await import('node:zlib')
+    const { decodeMaybeGzip } = await import('./client')
+    const json = '{"a":"Şerzod"}'
+    expect(await decodeMaybeGzip(new Uint8Array(gzipSync(json)))).toBe(json)
+    expect(await decodeMaybeGzip(new TextEncoder().encode(json))).toBe(json)
+  })
+})

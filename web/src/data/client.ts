@@ -212,7 +212,7 @@ abstract class BundleClient implements DataClient {
     return this.get<SeriesSet>(`stats/regions/${regionId}.json`)
   }
   forecastRegions() {
-    return this.get<Forecast[]>('forecast/regions.json')
+    return this.getOr<Forecast[]>('forecast/regions.json', [])
   }
   forecastDistricts(regionId: string) {
     return this.getOr<Forecast[]>(`forecast/districts/${regionId}.json`, [])
@@ -221,19 +221,19 @@ abstract class BundleClient implements DataClient {
     return this.getOr<Forecast[]>(`forecast/mahallas/${districtId}.json`, [])
   }
   risk() {
-    return this.get<MahallaRisk[]>('risk/mahallas.json')
+    return this.getOr<MahallaRisk[]>('risk/mahallas.json', [])
   }
   causes() {
-    return this.get<CauseEntry[]>('causes.json')
+    return this.getOr<CauseEntry[]>('causes.json', [])
   }
   alerts() {
-    return this.get<Alert[]>('alerts.json')
+    return this.getOr<Alert[]>('alerts.json', [])
   }
   watchlist() {
-    return this.get<WatchItem[]>('watchlist.json')
+    return this.getOr<WatchItem[]>('watchlist.json', [])
   }
   scenarios() {
-    return this.get<Scenario[]>('scenarios.json')
+    return this.getOr<Scenario[]>('scenarios.json', [])
   }
   auditSeed() {
     return this.getOr<AuditEntry[]>('audit_seed.json', [])
@@ -250,14 +250,38 @@ export class StaticClient extends BundleClient {
   }
 
   protected async read(path: string): Promise<unknown> {
+    // Big sharded files ship gzipped (.json.gz). Until every exporter writes .gz, fall back to .json.
+    if (GZ_PREFIXES.some((p) => path.startsWith(p))) {
+      try {
+        return await this.fetchJson(`${path}.gz`)
+      } catch (e) {
+        if (!(e instanceof NotFoundError)) throw e
+      }
+    }
+    return this.fetchJson(path)
+  }
+
+  private async fetchJson(path: string): Promise<unknown> {
     const res = await fetch(this.root + path)
     if (res.status === 404) throw new NotFoundError(path)
     if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`)
     // Vite's dev server answers unknown paths with index.html; treat that as missing.
     const type = res.headers.get('content-type') ?? ''
     if (type.includes('text/html')) throw new NotFoundError(path)
-    return res.json()
+    const bytes = new Uint8Array(await res.arrayBuffer())
+    return JSON.parse(await decodeMaybeGzip(bytes))
   }
+}
+
+const GZ_PREFIXES = ['objects/', 'links/', 'events/', 'search/']
+
+/** Gunzip when the bytes start with the gzip magic 1f 8b; a server may already have decoded them. */
+export async function decodeMaybeGzip(bytes: Uint8Array): Promise<string> {
+  if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) {
+    const stream = new Blob([bytes as BlobPart]).stream().pipeThrough(new DecompressionStream('gzip'))
+    return new Response(stream).text()
+  }
+  return new TextDecoder().decode(bytes)
 }
 
 export class FixtureClient extends BundleClient {

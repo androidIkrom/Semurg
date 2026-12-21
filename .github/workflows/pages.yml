@@ -1,0 +1,86 @@
+# Build the synthetic data bundle and the web app, then publish to GitHub Pages.
+# The github-pages environment deploys from main only; use "Run workflow" with
+# scale=small if the full export ever fails.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      scale:
+        description: Dataset scale for the export
+        type: choice
+        options: [full, small]
+        default: full
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SCALE: ${{ inputs.scale || 'full' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: platform/pyproject.toml
+
+      - name: Install platform
+        run: pip install -e platform
+
+      - name: Export synthetic data bundle (${{ env.SCALE }})
+        working-directory: platform
+        run: python -m semurg.export --out "$GITHUB_WORKSPACE/web/public/data" --scale "$SCALE" --seed 2026
+
+      - name: Bundle size
+        run: du -sh web/public/data && find web/public/data -type f | wc -l
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Lint, typecheck, test
+        working-directory: web
+        run: |
+          npm run lint
+          npm run typecheck
+          npm test
+
+      - name: Build
+        working-directory: web
+        run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

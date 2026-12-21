@@ -40,7 +40,7 @@ export interface VideoIndex {
 export interface FaceMatch {
   trackId: string
   score: number // cosine, 0–1
-  sameClip?: boolean // from the same clip as the searched track; absent in older files
+  sameClip?: boolean // from S1; the UI labels by camera from index.json instead
 }
 
 /** Precomputed similarity only: embeddings stay offline and never ship. */

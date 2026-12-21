@@ -65,6 +65,19 @@ describe('video search page', () => {
     expect(within(list).getByText(V.faceNote)).toBeTruthy()
   })
 
+  it('labels a match from another clip of the same camera as the same camera, whatever sameClip says', async () => {
+    const user = userEvent.setup()
+    const clipC = { ...videoIndex.clips[0]!, id: 'clipC', startTs: '2026-12-20T21:00:00+05:00' }
+    const index = { clips: [...videoIndex.clips, clipC], tracks: [...videoIndex.tracks, { ...videoIndex.tracks[1]!, id: 'trk-clipC-1', clipId: 'clipC' }] }
+    const faces = { ...videoFaces, items: [{ trackId: 'trk-clipA-1', similar: [{ trackId: 'trk-clipC-1', score: 0.6, sameClip: false }] }] }
+    page('/video-qidiruv?track=trk-clipA-1', 'tergovchi', index, faces)
+    await user.click(await screen.findByRole('button', { name: V.findFaces }))
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: uz.unmask.submit }))
+    const list = screen.getByRole('heading', { name: V.facesTitle }).closest('section')!
+    expect(within(list).getByText(V.sameCamera)).toBeTruthy()
+    expect(within(list).queryByText(V.otherCamera)).toBeNull()
+  })
+
   it('cancelling the reason dialog shows nothing and writes nothing', async () => {
     const user = userEvent.setup()
     page('/video-qidiruv?track=trk-clipA-1')

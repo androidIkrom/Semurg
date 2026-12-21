@@ -325,6 +325,9 @@ function FaceMatches({ index, faces, track, numbers, clips, onSelect }: { index:
           {matches.map((m) => {
             const tr = byId.get(m.trackId)!
             const clip = clips.get(tr.clipId)
+            // Same camera from the clips themselves: two clips can come from one camera.
+            const own = clips.get(track.clipId)
+            const sameCamera = clip && own ? clip.cameraId === own.cameraId : undefined
             return (
               <li key={m.trackId} className="min-w-0">
                 <button type="button" onClick={() => onSelect(m.trackId)} className="flex w-full items-center gap-3 rounded-md border border-line-soft bg-deck p-2 text-left hover:border-line">
@@ -332,8 +335,8 @@ function FaceMatches({ index, faces, track, numbers, clips, onSelect }: { index:
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-baseline gap-2">
                       <span className="font-medium">{V.track(numbers.get(tr.id) ?? 0)}</span>
-                      {m.sameClip !== undefined && (
-                        <span className={`rounded border px-1.5 text-[11px] ${m.sameClip ? 'border-line text-dim' : 'border-teal/50 text-teal'}`}>{m.sameClip ? V.sameCamera : V.otherCamera}</span>
+                      {sameCamera !== undefined && (
+                        <span className={`rounded border px-1.5 text-[11px] ${sameCamera ? 'border-line text-dim' : 'border-teal/50 text-teal'}`}>{sameCamera ? V.sameCamera : V.otherCamera}</span>
                       )}
                     </span>
                     <span className="block truncate text-[12px] text-dim">

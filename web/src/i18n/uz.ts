@@ -348,7 +348,9 @@ export const uz = {
     ],
     numbersTitle: 'Demo raqamlarda',
     numbersLead: 'Sintetik demo töplamidan, sahifa oçilganda hisoblanadi.',
-    numPersons: 'şaxs',
+    numPersons: 'şaxs obyekti',
+    numPersonsNote:
+      'Şaxs obyektlari: aholi reyestridagi şaxslar va aniqlanmagan abonent yozuvlari. Adaşlar va bir xil tuğilgan yil uçraganda Semurg majburan birlaştirmaydi, tahlilçiga belgilaydi.',
     numObjects: 'obyekt',
     numLinks: 'boğlaniş',
     numEvents: 'hodisa',

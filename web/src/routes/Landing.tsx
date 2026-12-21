@@ -133,6 +133,7 @@ function Numbers() {
           </div>
         ))}
       </dl>
+      <p className="mt-3 max-w-3xl text-[13px] text-faint">{L.numPersonsNote}</p>
       {regions.status === 'ready' && districts.status === 'ready' && (
         <p className="num mt-4 text-[17px] text-dim">{L.admin(formatNumber(regions.data.length), formatNumber(districts.data.length), formatNumber(c.mahalla ?? 0))}</p>
       )}

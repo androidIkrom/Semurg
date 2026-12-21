@@ -1,3 +1,4 @@
+import gzip
 import json
 from pathlib import Path
 
@@ -8,6 +9,10 @@ from .conftest import tree_hash
 
 
 def load(root: Path, rel: str):
+    if rel.startswith(("objects/", "links/", "events/", "search/")):
+        raw = (root / (rel + ".gz")).read_bytes()
+        assert raw[:2] == b"\x1f\x8b"
+        return json.loads(gzip.decompress(raw).decode("utf-8"))
     return json.loads((root / rel).read_text("utf-8"))
 
 
@@ -43,6 +48,20 @@ def test_admin_and_geo(bundle):
     gd = load(bundle, "geo/districts.geojson")
     assert {f["properties"]["id"] for f in gd["features"]} <= {d["id"] for d in districts}
     assert all("/" not in d["id"] for d in districts)
+
+
+POINT_ONLY = {"Yangihayot tumani", "Davlatobod tumani", "Yangi Namangan tumani", "Ğozğon şahri", "Şahrisabz tumani",
+              "Şahrisabz şahri", "Kökdala tumani", "Bozatov tumani", "Taxiatoş şahri", "Bandixon tumani",
+              "Tuproqqalʼa tumani"}
+
+
+def test_point_only_districts_are_known(bundle):
+    from semurg import admin
+    assert {d["name"] for d in admin.point_only_districts()} == POINT_ONLY
+    gd = load(bundle, "geo/districts.geojson")
+    with_poly = {f["properties"]["id"] for f in gd["features"]}
+    names = {d["id"]: d["name"] for d in load(bundle, "admin/districts.json")}
+    assert {names[i] for i in names if i not in with_poly} == POINT_ONLY
 
 
 def test_objects_links_events_shapes(bundle):
@@ -89,7 +108,7 @@ def test_sources_and_er(bundle):
 
 def find_hits(root: Path, query: str):
     q = index_term(query)
-    p = root / "search" / f"{search_key(query)}.json"
+    p = root / "search" / f"{search_key(query)}.json.gz"
     hits = load(root, f"search/{search_key(query)}.json") if p.exists() else []
     return [h for h in hits if any(t.startswith(q) for t in h["terms"])]
 
@@ -119,6 +138,12 @@ def test_scenario_a_cases(bundle):
             "persons", "linkedCaseIds", "linkEvidence")
     regional = load(bundle, "cases/regions/TK.json")
     assert {"case:A1", "case:A2", "case:A3"} <= {c["id"] for c in regional}
+
+
+def test_file_budget(bundle):
+    files = [p for p in bundle.rglob("*") if p.is_file()]
+    assert max(p.stat().st_size for p in files) < 5_000_000
+    assert not [p for p in bundle.rglob("*.json") if p.parts[-2] in ("objects", "links", "events", "search")]
 
 
 def test_deterministic(bundle, tmp_path):

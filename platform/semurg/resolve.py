@@ -422,14 +422,16 @@ class Resolver:
             if t in ("owns", "uses_phone", "holds_card") and a in interest:
                 interest.add(b)
         interest |= self.extra_interest
-        for oid, evs in o.events.items():
-            evs.sort(key=lambda e: (e["at"], e["id"]))
+        for oid in list(o.events):
+            evs = o.events[oid]
+            evs.sort(key=lambda e: (e[0], e[1], e[2]))
             otype = o.objects[oid]["type"] if oid in o.objects else None
             cap = CAP_EVENTS.get(otype) if oid in interest or otype == "camera" else CAP_ORDINARY
             if otype in ("case", "complaint", "person"):
                 cap = None
             if cap and len(evs) > cap:
                 del evs[: len(evs) - cap]
+            o.events[oid] = o.materialize(oid, evs)
         # aggregate link labels
         for lk in o.links.values():
             tw = lk["weight"]

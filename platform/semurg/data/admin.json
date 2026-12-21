@@ -93,10 +93,10 @@
   {
    "id": "SI",
    "name": "Sirdaryo viloyati",
-   "population": 910100,
+   "population": 910000,
    "center": [
-    40.4168,
-    68.638
+    40.5822,
+    68.6268
    ]
   },
   {
@@ -137,7 +137,8 @@
     40.7985,
     72.444
    ],
-   "gbName": "Andijan"
+   "gbName": "Andijan",
+   "polygon": "adm2"
   },
   {
    "id": "AN-andijon-sh",
@@ -148,7 +149,8 @@
     40.8089,
     72.3277
    ],
-   "gbName": "Andijan city"
+   "gbName": "Andijan city",
+   "polygon": "adm2"
   },
   {
    "id": "AN-asaka",
@@ -159,7 +161,8 @@
     40.6788,
     72.2152
    ],
-   "gbName": "Asaka"
+   "gbName": "Asaka",
+   "polygon": "adm2"
   },
   {
    "id": "AN-baliqci",
@@ -170,7 +173,8 @@
     40.8594,
     71.878
    ],
-   "gbName": "Balikchi"
+   "gbName": "Balikchi",
+   "polygon": "adm2"
   },
   {
    "id": "AN-boz",
@@ -181,7 +185,8 @@
     40.715,
     71.903
    ],
-   "gbName": "Boz"
+   "gbName": "Boz",
+   "polygon": "adm2"
   },
   {
    "id": "AN-buloqbosi",
@@ -192,7 +197,8 @@
     40.6384,
     72.4864
    ],
-   "gbName": "Bulakbashi"
+   "gbName": "Bulakbashi",
+   "polygon": "adm2"
   },
   {
    "id": "AN-izboskan",
@@ -203,7 +209,8 @@
     40.9278,
     72.2472
    ],
-   "gbName": "Izboskan"
+   "gbName": "Izboskan",
+   "polygon": "adm2"
   },
   {
    "id": "AN-jalaquduq",
@@ -214,7 +221,8 @@
     40.7483,
     72.6175
    ],
-   "gbName": "Djalalkuduk"
+   "gbName": "Djalalkuduk",
+   "polygon": "adm2"
   },
   {
    "id": "AN-marhamat",
@@ -225,7 +233,8 @@
     40.5239,
     72.2818
    ],
-   "gbName": "Markhamat"
+   "gbName": "Markhamat",
+   "polygon": "adm2"
   },
   {
    "id": "AN-oltinkol",
@@ -236,7 +245,8 @@
     40.8125,
     72.1644
    ],
-   "gbName": "Altinkul"
+   "gbName": "Altinkul",
+   "polygon": "adm2"
   },
   {
    "id": "AN-paxtaobod",
@@ -247,7 +257,8 @@
     40.9812,
     72.3415
    ],
-   "gbName": "Paxtaabad"
+   "gbName": "Paxtaabad",
+   "polygon": "adm2"
   },
   {
    "id": "AN-qorgontepa",
@@ -258,7 +269,8 @@
     40.7935,
     72.9216
    ],
-   "gbName": "Kurgantepa"
+   "gbName": "Kurgantepa",
+   "polygon": "adm2"
   },
   {
    "id": "AN-sahrixon",
@@ -269,7 +281,8 @@
     40.7374,
     72.0481
    ],
-   "gbName": "Shakhrixan"
+   "gbName": "Shakhrixan",
+   "polygon": "adm2"
   },
   {
    "id": "AN-ulugnor",
@@ -280,7 +293,8 @@
     40.7763,
     71.6971
    ],
-   "gbName": "Ulugnar"
+   "gbName": "Ulugnar",
+   "polygon": "adm2"
   },
   {
    "id": "AN-xojaobod",
@@ -291,7 +305,8 @@
     40.6429,
     72.6372
    ],
-   "gbName": "Khadjaabad"
+   "gbName": "Khadjaabad",
+   "polygon": "adm2"
   },
   {
    "id": "AN-xonobod-sh",
@@ -302,7 +317,8 @@
     40.8253,
     72.9848
    ],
-   "gbName": "Khanabad city"
+   "gbName": "Khanabad city",
+   "polygon": "adm2"
   },
   {
    "id": "BU-buxoro",
@@ -313,7 +329,8 @@
     39.5812,
     64.6411
    ],
-   "gbName": "Bukhara"
+   "gbName": "Bukhara",
+   "polygon": "adm2"
   },
   {
    "id": "BU-buxoro-sh",
@@ -324,7 +341,8 @@
     39.7102,
     64.4119
    ],
-   "gbName": "Bukhara city"
+   "gbName": "Bukhara city",
+   "polygon": "adm2"
   },
   {
    "id": "BU-gijduvon",
@@ -335,7 +353,8 @@
     40.4374,
     64.8889
    ],
-   "gbName": "Gijduvan"
+   "gbName": "Gijduvan",
+   "polygon": "adm2"
   },
   {
    "id": "BU-jondor",
@@ -346,7 +365,8 @@
     39.9277,
     63.623
    ],
-   "gbName": "Jondor"
+   "gbName": "Jondor",
+   "polygon": "adm2"
   },
   {
    "id": "BU-kogon",
@@ -357,7 +377,8 @@
     39.6983,
     64.5822
    ],
-   "gbName": "Kagan city"
+   "gbName": "Kagan city",
+   "polygon": "adm2"
   },
   {
    "id": "BU-kogon-sh",
@@ -368,7 +389,8 @@
     39.6765,
     64.5447
    ],
-   "gbName": "Kagan"
+   "gbName": "Kagan",
+   "polygon": "adm2"
   },
   {
    "id": "BU-olot",
@@ -379,7 +401,8 @@
     39.1909,
     64.1294
    ],
-   "gbName": "Alat"
+   "gbName": "Alat",
+   "polygon": "adm2"
   },
   {
    "id": "BU-pesku",
@@ -390,7 +413,8 @@
     40.6847,
     63.2538
    ],
-   "gbName": "Peshku"
+   "gbName": "Peshku",
+   "polygon": "adm2"
   },
   {
    "id": "BU-qorakol",
@@ -401,7 +425,8 @@
     39.8519,
     62.9726
    ],
-   "gbName": "Karakul"
+   "gbName": "Karakul",
+   "polygon": "adm2"
   },
   {
    "id": "BU-qorovulbozor",
@@ -412,7 +437,8 @@
     39.3842,
     64.7974
    ],
-   "gbName": "Karaulbazar"
+   "gbName": "Karaulbazar",
+   "polygon": "adm2"
   },
   {
    "id": "BU-romitan",
@@ -423,7 +449,8 @@
     40.6666,
     62.5679
    ],
-   "gbName": "Rаmitan"
+   "gbName": "Rаmitan",
+   "polygon": "adm2"
   },
   {
    "id": "BU-sofirkon",
@@ -434,7 +461,8 @@
     40.4507,
     64.2044
    ],
-   "gbName": "Shafirkan"
+   "gbName": "Shafirkan",
+   "polygon": "adm2"
   },
   {
    "id": "BU-vobkent",
@@ -445,7 +473,8 @@
     39.931,
     64.5245
    ],
-   "gbName": "Vabkent"
+   "gbName": "Vabkent",
+   "polygon": "adm2"
   },
   {
    "id": "FA-bagdod",
@@ -456,7 +485,8 @@
     40.4971,
     71.231
    ],
-   "gbName": "Bagdad"
+   "gbName": "Bagdad",
+   "polygon": "adm2"
   },
   {
    "id": "FA-besariq",
@@ -467,7 +497,8 @@
     40.3635,
     70.6068
    ],
-   "gbName": "Besharik"
+   "gbName": "Besharik",
+   "polygon": "adm2"
   },
   {
    "id": "FA-buvayda",
@@ -478,7 +509,8 @@
     40.6503,
     71.1092
    ],
-   "gbName": "Buvayda"
+   "gbName": "Buvayda",
+   "polygon": "adm2"
   },
   {
    "id": "FA-dangara",
@@ -489,7 +521,8 @@
     40.6262,
     70.8148
    ],
-   "gbName": "Dangara"
+   "gbName": "Dangara",
+   "polygon": "adm2"
   },
   {
    "id": "FA-fargona",
@@ -500,7 +533,8 @@
     40.3206,
     71.7314
    ],
-   "gbName": "Fergana"
+   "gbName": "Fergana",
+   "polygon": "adm2"
   },
   {
    "id": "FA-fargona-sh",
@@ -511,7 +545,8 @@
     40.3898,
     71.8049
    ],
-   "gbName": "Fergana city"
+   "gbName": "Fergana city",
+   "polygon": "adm2"
   },
   {
    "id": "FA-furqat",
@@ -522,7 +557,8 @@
     40.5021,
     70.7661
    ],
-   "gbName": "Furkat"
+   "gbName": "Furkat",
+   "polygon": "adm2"
   },
   {
    "id": "FA-margilon-sh",
@@ -533,7 +569,8 @@
     40.4839,
     71.7255
    ],
-   "gbName": "Margilan city"
+   "gbName": "Margilan city",
+   "polygon": "adm2"
   },
   {
    "id": "FA-oltiariq",
@@ -544,7 +581,8 @@
     40.4953,
     71.4575
    ],
-   "gbName": "Altiarik"
+   "gbName": "Altiarik",
+   "polygon": "adm2"
   },
   {
    "id": "FA-ozbekiston",
@@ -555,7 +593,8 @@
     40.3397,
     70.8595
    ],
-   "gbName": "Uzbekistan"
+   "gbName": "Uzbekistan",
+   "polygon": "adm2"
   },
   {
    "id": "FA-qoqon-sh",
@@ -566,7 +605,8 @@
     40.5302,
     70.9318
    ],
-   "gbName": "Kokand city"
+   "gbName": "Kokand city",
+   "polygon": "adm2"
   },
   {
    "id": "FA-qostepa",
@@ -577,7 +617,8 @@
     40.5364,
     71.6
    ],
-   "gbName": "Kushtepa"
+   "gbName": "Kushtepa",
+   "polygon": "adm2"
   },
   {
    "id": "FA-quva",
@@ -588,7 +629,8 @@
     40.5314,
     72.0392
    ],
-   "gbName": "Kuva"
+   "gbName": "Kuva",
+   "polygon": "adm2"
   },
   {
    "id": "FA-quvasoy-sh",
@@ -599,7 +641,8 @@
     40.3289,
     71.9429
    ],
-   "gbName": "Kuvasay city"
+   "gbName": "Kuvasay city",
+   "polygon": "adm2"
   },
   {
    "id": "FA-riston",
@@ -610,7 +653,8 @@
     40.3871,
     71.2407
    ],
-   "gbName": "Rishtan"
+   "gbName": "Rishtan",
+   "polygon": "adm2"
   },
   {
    "id": "FA-sox",
@@ -621,7 +665,8 @@
     40.0469,
     71.0731
    ],
-   "gbName": "Sokh"
+   "gbName": "Sokh",
+   "polygon": "adm2"
   },
   {
    "id": "FA-tosloq",
@@ -632,7 +677,8 @@
     40.5363,
     71.8248
    ],
-   "gbName": "Tashlak"
+   "gbName": "Tashlak",
+   "polygon": "adm2"
   },
   {
    "id": "FA-uckoprik",
@@ -643,7 +689,8 @@
     40.5106,
     71.0385
    ],
-   "gbName": "Uchkuprik"
+   "gbName": "Uchkuprik",
+   "polygon": "adm2"
   },
   {
    "id": "FA-yozyovon",
@@ -654,7 +701,8 @@
     40.661,
     71.7216
    ],
-   "gbName": "Yazyavan"
+   "gbName": "Yazyavan",
+   "polygon": "adm2"
   },
   {
    "id": "JI-arnasoy",
@@ -665,7 +713,8 @@
     40.5499,
     67.7926
    ],
-   "gbName": "Arnasay"
+   "gbName": "Arnasay",
+   "polygon": "adm2"
   },
   {
    "id": "JI-baxmal",
@@ -676,7 +725,8 @@
     39.7023,
     67.8243
    ],
-   "gbName": "Bakhmal"
+   "gbName": "Bakhmal",
+   "polygon": "adm2"
   },
   {
    "id": "JI-dostlik",
@@ -687,7 +737,8 @@
     40.4758,
     68.0674
    ],
-   "gbName": "Dustlik"
+   "gbName": "Dustlik",
+   "polygon": "adm2"
   },
   {
    "id": "JI-foris",
@@ -698,7 +749,8 @@
     40.6603,
     67.2747
    ],
-   "gbName": "Farish"
+   "gbName": "Farish",
+   "polygon": "adm2"
   },
   {
    "id": "JI-gallaorol",
@@ -709,7 +761,8 @@
     39.988,
     67.3757
    ],
-   "gbName": "Gallyaaral"
+   "gbName": "Gallyaaral",
+   "polygon": "adm2"
   },
   {
    "id": "JI-jizzax-sh",
@@ -720,7 +773,8 @@
     40.0835,
     67.819
    ],
-   "gbName": "Dzhizak city"
+   "gbName": "Dzhizak city",
+   "polygon": "adm2"
   },
   {
    "id": "JI-mirzacol",
@@ -731,7 +785,8 @@
     40.6776,
     68.0745
    ],
-   "gbName": "Mirzachul"
+   "gbName": "Mirzachul",
+   "polygon": "adm2"
   },
   {
    "id": "JI-paxtakor",
@@ -742,7 +797,8 @@
     40.3062,
     68.0396
    ],
-   "gbName": "Paxtakor"
+   "gbName": "Paxtakor",
+   "polygon": "adm2"
   },
   {
    "id": "JI-sarofrasidov",
@@ -753,7 +809,8 @@
     40.0258,
     67.8646
    ],
-   "gbName": "Sharof Rashidov"
+   "gbName": "Sharof Rashidov",
+   "polygon": "adm2"
   },
   {
    "id": "JI-yangiobod",
@@ -764,7 +821,8 @@
     39.9876,
     68.7218
    ],
-   "gbName": "Yangiabad"
+   "gbName": "Yangiabad",
+   "polygon": "adm2"
   },
   {
    "id": "JI-zafarobod",
@@ -775,7 +833,8 @@
     40.3237,
     67.815
    ],
-   "gbName": "Zafarabad"
+   "gbName": "Zafarabad",
+   "polygon": "adm2"
   },
   {
    "id": "JI-zarbdor",
@@ -786,7 +845,8 @@
     40.1112,
     68.1518
    ],
-   "gbName": "Zarbdar"
+   "gbName": "Zarbdar",
+   "polygon": "adm2"
   },
   {
    "id": "JI-zomin",
@@ -797,7 +857,8 @@
     39.8868,
     68.3205
    ],
-   "gbName": "Zaаmin"
+   "gbName": "Zaаmin",
+   "polygon": "adm2"
   },
   {
    "id": "NG-cortoq",
@@ -808,7 +869,8 @@
     41.2532,
     71.8348
    ],
-   "gbName": "Chartak"
+   "gbName": "Chartak",
+   "polygon": "adm2"
   },
   {
    "id": "NG-cust",
@@ -819,7 +881,8 @@
     41.0286,
     71.1668
    ],
-   "gbName": "Chust"
+   "gbName": "Chust",
+   "polygon": "adm2"
   },
   {
    "id": "NG-davlatobod",
@@ -830,7 +893,8 @@
     41.03,
     71.6
    ],
-   "gbName": null
+   "gbName": null,
+   "polygon": null
   },
   {
    "id": "NG-kosonsoy",
@@ -841,7 +905,8 @@
     41.1706,
     71.5522
    ],
-   "gbName": "Kasansay"
+   "gbName": "Kasansay",
+   "polygon": "adm2"
   },
   {
    "id": "NG-mingbuloq",
@@ -852,7 +917,8 @@
     40.7665,
     71.3187
    ],
-   "gbName": "Mingbulak"
+   "gbName": "Mingbulak",
+   "polygon": "adm2"
   },
   {
    "id": "NG-namangan",
@@ -863,7 +929,8 @@
     40.9704,
     71.628
    ],
-   "gbName": "Namangan"
+   "gbName": "Namangan",
+   "polygon": "adm2"
   },
   {
    "id": "NG-namangan-sh",
@@ -874,7 +941,8 @@
     41.0101,
     71.652
    ],
-   "gbName": "Namangan city"
+   "gbName": "Namangan city",
+   "polygon": "adm2"
   },
   {
    "id": "NG-norin",
@@ -885,7 +953,8 @@
     40.9502,
     71.9238
    ],
-   "gbName": "Narin"
+   "gbName": "Narin",
+   "polygon": "adm2"
   },
   {
    "id": "NG-pop",
@@ -896,7 +965,8 @@
     41.093,
     70.6787
    ],
-   "gbName": "Pap"
+   "gbName": "Pap",
+   "polygon": "adm2"
   },
   {
    "id": "NG-toraqorgon",
@@ -907,7 +977,8 @@
     40.9917,
     71.4529
    ],
-   "gbName": "Turakurgan"
+   "gbName": "Turakurgan",
+   "polygon": "adm2"
   },
   {
    "id": "NG-ucqorgon",
@@ -918,7 +989,8 @@
     41.0557,
     72.0959
    ],
-   "gbName": "Uchkurgan"
+   "gbName": "Uchkurgan",
+   "polygon": "adm2"
   },
   {
    "id": "NG-uyci",
@@ -929,7 +1001,8 @@
     41.0568,
     71.9051
    ],
-   "gbName": "Uychi"
+   "gbName": "Uychi",
+   "polygon": "adm2"
   },
   {
    "id": "NG-yanginamangan",
@@ -940,7 +1013,8 @@
     40.98,
     71.69
    ],
-   "gbName": null
+   "gbName": null,
+   "polygon": null
   },
   {
    "id": "NG-yangiqorgon",
@@ -951,7 +1025,8 @@
     41.2958,
     71.6719
    ],
-   "gbName": "Yangikurgan"
+   "gbName": "Yangikurgan",
+   "polygon": "adm2"
   },
   {
    "id": "NW-gozgon-sh",
@@ -962,7 +1037,8 @@
     40.59,
     65.49
    ],
-   "gbName": null
+   "gbName": null,
+   "polygon": null
   },
   {
    "id": "NW-karmana",
@@ -973,7 +1049,8 @@
     40.0126,
     65.1924
    ],
-   "gbName": "Karmana"
+   "gbName": "Karmana",
+   "polygon": "adm2"
   },
   {
    "id": "NW-konimex",
@@ -984,7 +1061,8 @@
     40.9473,
     64.4747
    ],
-   "gbName": "Kanimekh"
+   "gbName": "Kanimekh",
+   "polygon": "adm2"
   },
   {
    "id": "NW-navbahor",
@@ -995,7 +1073,8 @@
     40.1537,
     65.2801
    ],
-   "gbName": "Navbakhor"
+   "gbName": "Navbakhor",
+   "polygon": "adm2"
   },
   {
    "id": "NW-navoiy-sh",
@@ -1006,7 +1085,8 @@
     40.0459,
     65.3554
    ],
-   "gbName": "Navoi city"
+   "gbName": "Navoi city",
+   "polygon": "adm2"
   },
   {
    "id": "NW-nurota",
@@ -1017,7 +1097,8 @@
     40.552,
     65.8077
    ],
-   "gbName": "Nurata"
+   "gbName": "Nurata",
+   "polygon": "adm2"
   },
   {
    "id": "NW-qiziltepa",
@@ -1028,7 +1109,8 @@
     39.8076,
     64.8984
    ],
-   "gbName": "Kiziltepa"
+   "gbName": "Kiziltepa",
+   "polygon": "adm2"
   },
   {
    "id": "NW-tomdi",
@@ -1039,7 +1121,8 @@
     42.345,
     65.1641
    ],
-   "gbName": "Tamdi"
+   "gbName": "Tamdi",
+   "polygon": "adm2"
   },
   {
    "id": "NW-ucquduq",
@@ -1050,7 +1133,8 @@
     42.3312,
     63.0879
    ],
-   "gbName": "Uchkuduk"
+   "gbName": "Uchkuduk",
+   "polygon": "adm2"
   },
   {
    "id": "NW-xatirci",
@@ -1061,7 +1145,8 @@
     40.1597,
     65.9142
    ],
-   "gbName": "Khatirchi"
+   "gbName": "Khatirchi",
+   "polygon": "adm2"
   },
   {
    "id": "NW-zarafson-sh",
@@ -1072,7 +1157,8 @@
     41.5045,
     64.1872
    ],
-   "gbName": "Zarafshan city"
+   "gbName": "Zarafshan city",
+   "polygon": "adm2"
   },
   {
    "id": "QA-ciroqci",
@@ -1083,7 +1169,8 @@
     39.1139,
     66.3444
    ],
-   "gbName": "Chirakchi"
+   "gbName": "Chirakchi",
+   "polygon": "adm2"
   },
   {
    "id": "QA-dehqonobod",
@@ -1094,7 +1181,8 @@
     38.3478,
     66.6542
    ],
-   "gbName": "Dehkanabad"
+   "gbName": "Dehkanabad",
+   "polygon": "adm2"
   },
   {
    "id": "QA-guzor",
@@ -1105,7 +1193,8 @@
     38.5205,
     66.185
    ],
-   "gbName": "Guzar"
+   "gbName": "Guzar",
+   "polygon": "adm2"
   },
   {
    "id": "QA-kasbi",
@@ -1116,7 +1205,8 @@
     38.8643,
     65.4785
    ],
-   "gbName": "Kasbi"
+   "gbName": "Kasbi",
+   "polygon": "adm2"
   },
   {
    "id": "QA-kitob",
@@ -1127,7 +1217,8 @@
     39.0823,
     67.1845
    ],
-   "gbName": "Kitab"
+   "gbName": "Kitab",
+   "polygon": "adm2"
   },
   {
    "id": "QA-kokdala",
@@ -1138,7 +1229,8 @@
     38.92,
     66.38
    ],
-   "gbName": null
+   "gbName": null,
+   "polygon": null
   },
   {
    "id": "QA-koson",
@@ -1149,7 +1241,8 @@
     39.1277,
     65.7517
    ],
-   "gbName": "Kasan"
+   "gbName": "Kasan",
+   "polygon": "adm2"
   },
   {
    "id": "QA-miriskor",
@@ -1160,7 +1253,8 @@
     38.7981,
     64.974
    ],
-   "gbName": "Mirishkar"
+   "gbName": "Mirishkar",
+   "polygon": "adm2"
   },
   {
    "id": "QA-muborak",
@@ -1171,7 +1265,8 @@
     39.2113,
     65.2121
    ],
-   "gbName": "Mubarek"
+   "gbName": "Mubarek",
+   "polygon": "adm2"
   },
   {
    "id": "QA-nison",
@@ -1182,7 +1277,8 @@
     38.4742,
     65.563
    ],
-   "gbName": "Nishan"
+   "gbName": "Nishan",
+   "polygon": "adm2"
   },
   {
    "id": "QA-qamasi",
@@ -1193,7 +1289,8 @@
     38.7631,
     67.2374
    ],
-   "gbName": "Kamashi"
+   "gbName": "Kamashi",
+   "polygon": "adm2"
   },
   {
    "id": "QA-qarsi",
@@ -1204,7 +1301,8 @@
     38.7318,
     65.7207
    ],
-   "gbName": "Karshi"
+   "gbName": "Karshi",
+   "polygon": "adm2"
   },
   {
    "id": "QA-qarsi-sh",
@@ -1215,7 +1313,8 @@
     38.8088,
     65.82
    ],
-   "gbName": "Karshi city"
+   "gbName": "Karshi city",
+   "polygon": "adm2"
   },
   {
    "id": "QA-sahrisabz",
@@ -1226,7 +1325,8 @@
     39.03,
     66.88
    ],
-   "gbName": null
+   "gbName": null,
+   "polygon": null
   },
   {
    "id": "QA-sahrisabz-sh",
@@ -1237,7 +1337,8 @@
     39.057,
     66.834
    ],
-   "gbName": null
+   "gbName": null,
+   "polygon": null
   },
   {
    "id": "QA-yakkabog",
@@ -1248,7 +1349,8 @@
     38.8537,
     66.8741
    ],
-   "gbName": "Yakkabag"
+   "gbName": "Yakkabag",
+   "polygon": "adm2"
   },
   {
    "id": "QR-amudaryo",
@@ -1259,7 +1361,8 @@
     42.1226,
     60.098
    ],
-   "gbName": "Amudarya"
+   "gbName": "Amudarya",
+   "polygon": "adm2"
   },
   {
    "id": "QR-beruniy",
@@ -1270,7 +1373,8 @@
     42.0127,
     60.9457
    ],
-   "gbName": "Beruniy"
+   "gbName": "Beruniy",
+   "polygon": "adm2"
   },
   {
    "id": "QR-bozatov",
@@ -1281,7 +1385,8 @@
     43.03,
     59.3
    ],
-   "gbName": null
+   "gbName": null,
+   "polygon": null
   },
   {
    "id": "QR-cimboy",
@@ -1292,7 +1397,8 @@
     43.0321,
     59.5423
    ],
-   "gbName": "Chimbay"
+   "gbName": "Chimbay",
+   "polygon": "adm2"
   },
   {
    "id": "QR-ellikqala",
@@ -1303,7 +1409,8 @@
     42.2068,
     61.6926
    ],
-   "gbName": "Ellikkala"
+   "gbName": "Ellikkala",
+   "polygon": "adm2"
   },
   {
    "id": "QR-kegeyli",
@@ -1314,7 +1421,8 @@
     42.8641,
     59.3364
    ],
-   "gbName": "Kegeyli"
+   "gbName": "Kegeyli",
+   "polygon": "adm2"
   },
   {
    "id": "QR-moynoq",
@@ -1325,7 +1433,8 @@
     44.3548,
     59.6526
    ],
-   "gbName": "Muynak"
+   "gbName": "Muynak",
+   "polygon": "adm2"
   },
   {
    "id": "QR-nukus",
@@ -1336,7 +1445,8 @@
     42.542,
     59.4413
    ],
-   "gbName": "Nukus"
+   "gbName": "Nukus",
+   "polygon": "adm2"
   },
   {
    "id": "QR-nukus-sh",
@@ -1347,7 +1457,8 @@
     42.4187,
     59.5708
    ],
-   "gbName": "Nukus city"
+   "gbName": "Nukus city",
+   "polygon": "adm2"
   },
   {
    "id": "QR-qanlikol",
@@ -1358,7 +1469,8 @@
     42.7373,
     59.0374
    ],
-   "gbName": "Kanlikul"
+   "gbName": "Kanlikul",
+   "polygon": "adm2"
   },
   {
    "id": "QR-qongirot",
@@ -1369,7 +1481,8 @@
     43.429,
     57.1455
    ],
-   "gbName": "Kungrad"
+   "gbName": "Kungrad",
+   "polygon": "adm2"
   },
   {
    "id": "QR-qoraozak",
@@ -1380,7 +1493,8 @@
     42.6927,
     60.1123
    ],
-   "gbName": "Karauzyak"
+   "gbName": "Karauzyak",
+   "polygon": "adm2"
   },
   {
    "id": "QR-sumanay",
@@ -1391,7 +1505,8 @@
     42.6637,
     58.8844
    ],
-   "gbName": "Shumanay"
+   "gbName": "Shumanay",
+   "polygon": "adm2"
   },
   {
    "id": "QR-taxiatos-sh",
@@ -1402,7 +1517,8 @@
     42.32,
     59.6
    ],
-   "gbName": null
+   "gbName": null,
+   "polygon": null
   },
   {
    "id": "QR-taxtakopir",
@@ -1413,7 +1529,8 @@
     43.1966,
     61.231
    ],
-   "gbName": "Takhtakupir"
+   "gbName": "Takhtakupir",
+   "polygon": "adm2"
   },
   {
    "id": "QR-tortkol",
@@ -1424,7 +1541,8 @@
     41.459,
     61.4677
    ],
-   "gbName": "Turtkul"
+   "gbName": "Turtkul",
+   "polygon": "adm2"
   },
   {
    "id": "QR-xojayli",
@@ -1435,7 +1553,8 @@
     42.4736,
     59.3072
    ],
-   "gbName": "Khojeyli"
+   "gbName": "Khojeyli",
+   "polygon": "adm2"
   },
   {
    "id": "SA-bulungur",
@@ -1446,7 +1565,8 @@
     39.6892,
     67.354
    ],
-   "gbName": "Bulungur"
+   "gbName": "Bulungur",
+   "polygon": "adm2"
   },
   {
    "id": "SA-istixon",
@@ -1457,7 +1577,8 @@
     40.0063,
     66.5551
    ],
-   "gbName": "Ishtikhan"
+   "gbName": "Ishtikhan",
+   "polygon": "adm2"
   },
   {
    "id": "SA-jomboy",
@@ -1468,7 +1589,8 @@
     39.7316,
     67.1018
    ],
-   "gbName": "Dzhambay"
+   "gbName": "Dzhambay",
+   "polygon": "adm2"
   },
   {
    "id": "SA-kattaqorgon",
@@ -1479,7 +1601,8 @@
     39.922,
     66.2248
    ],
-   "gbName": "Kattakurgan"
+   "gbName": "Kattakurgan",
+   "polygon": "adm2"
   },
   {
    "id": "SA-kattaqorgon-sh",
@@ -1490,7 +1613,8 @@
     39.8598,
     66.276
    ],
-   "gbName": "Kattakurgan city"
+   "gbName": "Kattakurgan city",
+   "polygon": "adm2"
   },
   {
    "id": "SA-narpay",
@@ -1501,7 +1625,8 @@
     39.8626,
     66.0045
    ],
-   "gbName": "Narpay"
+   "gbName": "Narpay",
+   "polygon": "adm2"
   },
   {
    "id": "SA-nurobod",
@@ -1512,7 +1637,8 @@
     39.5656,
     65.8658
    ],
-   "gbName": "Nurabad"
+   "gbName": "Nurabad",
+   "polygon": "adm2"
   },
   {
    "id": "SA-oqdaryo",
@@ -1523,7 +1649,8 @@
     39.7868,
     66.7544
    ],
-   "gbName": "Akdarya"
+   "gbName": "Akdarya",
+   "polygon": "adm2"
   },
   {
    "id": "SA-pastdargom",
@@ -1534,7 +1661,8 @@
     39.6793,
     66.6831
    ],
-   "gbName": "Pastdargom"
+   "gbName": "Pastdargom",
+   "polygon": "adm2"
   },
   {
    "id": "SA-paxtaci",
@@ -1545,7 +1673,8 @@
     39.8713,
     65.6274
    ],
-   "gbName": "Pakhtachi"
+   "gbName": "Pakhtachi",
+   "polygon": "adm2"
   },
   {
    "id": "SA-payariq",
@@ -1556,7 +1685,8 @@
     40.0866,
     66.8544
    ],
-   "gbName": "Payarik"
+   "gbName": "Payarik",
+   "polygon": "adm2"
   },
   {
    "id": "SA-qosrabot",
@@ -1567,7 +1697,8 @@
     40.3392,
     66.5306
    ],
-   "gbName": "Koshrabad"
+   "gbName": "Koshrabad",
+   "polygon": "adm2"
   },
   {
    "id": "SA-samarqand",
@@ -1578,7 +1709,8 @@
     39.5632,
     66.9305
    ],
-   "gbName": "Samarkand"
+   "gbName": "Samarkand",
+   "polygon": "adm2"
   },
   {
    "id": "SA-samarqand-sh",
@@ -1589,7 +1721,8 @@
     39.6248,
     66.9725
    ],
-   "gbName": "Samarkand city"
+   "gbName": "Samarkand city",
+   "polygon": "adm2"
   },
   {
    "id": "SA-tayloq",
@@ -1600,7 +1733,8 @@
     39.5445,
     67.1658
    ],
-   "gbName": "Taylak"
+   "gbName": "Taylak",
+   "polygon": "adm2"
   },
   {
    "id": "SA-urgut",
@@ -1611,29 +1745,32 @@
     39.3704,
     67.1912
    ],
-   "gbName": "Urgut"
+   "gbName": "Urgut",
+   "polygon": "adm2"
   },
   {
    "id": "SI-boyovut",
    "regionId": "SI",
    "name": "Boyovut tumani",
-   "population": 98100,
+   "population": 92900,
    "center": [
     40.3374,
     68.9426
    ],
-   "gbName": "Bayaut"
+   "gbName": "Bayaut",
+   "polygon": "adm2"
   },
   {
    "id": "SI-guliston",
    "regionId": "SI",
    "name": "Guliston tumani",
-   "population": 84100,
+   "population": 79600,
    "center": [
     40.4775,
     68.9433
    ],
-   "gbName": "Gulistan"
+   "gbName": "Gulistan",
+   "polygon": "adm2"
   },
   {
    "id": "SI-guliston-sh",
@@ -1644,62 +1781,68 @@
     40.4726,
     68.7642
    ],
-   "gbName": "Gulistan city"
+   "gbName": "Gulistan city",
+   "polygon": "adm2"
   },
   {
    "id": "SI-mirzaobod",
    "regionId": "SI",
    "name": "Mirzaobod tumani",
-   "population": 115600,
+   "population": 109500,
    "center": [
     40.4762,
     68.6184
    ],
-   "gbName": "Mirzaabad"
+   "gbName": "Mirzaabad",
+   "polygon": "adm2"
   },
   {
    "id": "SI-oqoltin",
    "regionId": "SI",
    "name": "Oqoltin tumani",
-   "population": 98800,
+   "population": 93600,
    "center": [
     40.5442,
     68.3236
    ],
-   "gbName": "Akaltin"
+   "gbName": "Akaltin",
+   "polygon": "adm2"
   },
   {
    "id": "SI-sardoba",
    "regionId": "SI",
    "name": "Sardoba tumani",
-   "population": 84400,
+   "population": 79900,
    "center": [
     40.3343,
     68.3109
    ],
-   "gbName": "Sardoba"
+   "gbName": "Sardoba",
+   "polygon": "adm2"
   },
   {
    "id": "SI-sayxunobod",
    "regionId": "SI",
    "name": "Sayxunobod tumani",
-   "population": 80400,
+   "population": 95100,
    "center": [
-    40.66,
-    68.76
+    40.665,
+    68.8151
    ],
-   "gbName": null
+   "gbName": null,
+   "polygon": "adm1-hole"
   },
   {
    "id": "SI-sirdaryo",
    "regionId": "SI",
    "name": "Sirdaryo tumani",
-   "population": 86200,
+   "population": 102100,
    "center": [
-    40.85,
-    68.66
+    40.868,
+    68.6428
    ],
-   "gbName": null
+   "gbName": null,
+   "polygon": "adm1-hole"
   },
   {
    "id": "SI-sirin-sh",
@@ -1710,18 +1853,20 @@
     40.2168,
     69.1164
    ],
-   "gbName": "Shirin city"
+   "gbName": "Shirin city",
+   "polygon": "adm2"
   },
   {
    "id": "SI-xovos",
    "regionId": "SI",
    "name": "Xovos tumani",
-   "population": 97500,
+   "population": 92300,
    "center": [
     40.2616,
     68.7324
    ],
-   "gbName": "Khavas"
+   "gbName": "Khavas",
+   "polygon": "adm2"
   },
   {
    "id": "SI-yangiyer-sh",
@@ -1732,7 +1877,8 @@
     40.254,
     68.8183
    ],
-   "gbName": "Yangiyer city"
+   "gbName": "Yangiyer city",
+   "polygon": "adm2"
   },
   {
    "id": "SU-angor",
@@ -1743,7 +1889,8 @@
     37.4433,
     67.2524
    ],
-   "gbName": "Angor"
+   "gbName": "Angor",
+   "polygon": "adm2"
   },
   {
    "id": "SU-bandixon",
@@ -1754,7 +1901,8 @@
     37.88,
     67.41
    ],
-   "gbName": null
+   "gbName": null,
+   "polygon": null
   },
   {
    "id": "SU-boysun",
@@ -1765,7 +1913,8 @@
     38.1444,
     67.1759
    ],
-   "gbName": "Baysun"
+   "gbName": "Baysun",
+   "polygon": "adm2"
   },
   {
    "id": "SU-denov",
@@ -1776,7 +1925,8 @@
     38.2935,
     67.8834
    ],
-   "gbName": "Denau"
+   "gbName": "Denau",
+   "polygon": "adm2"
   },
   {
    "id": "SU-jarqorgon",
@@ -1787,7 +1937,8 @@
     37.5545,
     67.4934
    ],
-   "gbName": "Dzharkurgan"
+   "gbName": "Dzharkurgan",
+   "polygon": "adm2"
   },
   {
    "id": "SU-muzrabot",
@@ -1798,7 +1949,8 @@
     37.4262,
     66.9487
    ],
-   "gbName": "Muzrabad"
+   "gbName": "Muzrabad",
+   "polygon": "adm2"
   },
   {
    "id": "SU-oltinsoy",
@@ -1809,7 +1961,8 @@
     38.1736,
     67.7787
    ],
-   "gbName": "Altinsay"
+   "gbName": "Altinsay",
+   "polygon": "adm2"
   },
   {
    "id": "SU-qiziriq",
@@ -1820,7 +1973,8 @@
     37.7019,
     67.3375
    ],
-   "gbName": "Kizirik"
+   "gbName": "Kizirik",
+   "polygon": "adm2"
   },
   {
    "id": "SU-qumqorgon",
@@ -1831,7 +1985,8 @@
     37.9264,
     67.6242
    ],
-   "gbName": "Kumkurgan"
+   "gbName": "Kumkurgan",
+   "polygon": "adm2"
   },
   {
    "id": "SU-sariosiyo",
@@ -1842,7 +1997,8 @@
     38.6922,
     67.9024
    ],
-   "gbName": "Sariasiya"
+   "gbName": "Sariasiya",
+   "polygon": "adm2"
   },
   {
    "id": "SU-serobod",
@@ -1853,7 +2009,8 @@
     37.6528,
     66.8871
    ],
-   "gbName": "Sherabad"
+   "gbName": "Sherabad",
+   "polygon": "adm2"
   },
   {
    "id": "SU-sorci",
@@ -1864,7 +2021,8 @@
     37.951,
     67.9011
    ],
-   "gbName": "Shurchi"
+   "gbName": "Shurchi",
+   "polygon": "adm2"
   },
   {
    "id": "SU-termiz",
@@ -1875,7 +2033,8 @@
     37.2797,
     67.4714
    ],
-   "gbName": "Termez"
+   "gbName": "Termez",
+   "polygon": "adm2"
   },
   {
    "id": "SU-termiz-sh",
@@ -1886,7 +2045,8 @@
     37.2399,
     67.3226
    ],
-   "gbName": "Termez city"
+   "gbName": "Termez city",
+   "polygon": "adm2"
   },
   {
    "id": "SU-uzun",
@@ -1897,7 +2057,8 @@
     38.0907,
     68.1583
    ],
-   "gbName": "Uzun"
+   "gbName": "Uzun",
+   "polygon": "adm2"
   },
   {
    "id": "TK-bektemir",
@@ -1908,7 +2069,8 @@
     41.1854,
     69.2782
    ],
-   "gbName": "Bektemir"
+   "gbName": "Bektemir",
+   "polygon": "adm2"
   },
   {
    "id": "TK-cilonzor",
@@ -1919,7 +2081,8 @@
     41.229,
     69.1576
    ],
-   "gbName": "Chilanzar"
+   "gbName": "Chilanzar",
+   "polygon": "adm2"
   },
   {
    "id": "TK-mirobod",
@@ -1930,7 +2093,8 @@
     41.2389,
     69.2615
    ],
-   "gbName": "Mirabad"
+   "gbName": "Mirabad",
+   "polygon": "adm2"
   },
   {
    "id": "TK-mirzoulugbek",
@@ -1941,7 +2105,8 @@
     41.3014,
     69.3199
    ],
-   "gbName": "Mirzo Ulugbek"
+   "gbName": "Mirzo Ulugbek",
+   "polygon": "adm2"
   },
   {
    "id": "TK-olmazor",
@@ -1952,7 +2117,8 @@
     41.3325,
     69.1879
    ],
-   "gbName": "Almazar"
+   "gbName": "Almazar",
+   "polygon": "adm2"
   },
   {
    "id": "TK-sayxontohur",
@@ -1963,7 +2129,8 @@
     41.2917,
     69.2215
    ],
-   "gbName": "Shaykhantokhur"
+   "gbName": "Shaykhantokhur",
+   "polygon": "adm2"
   },
   {
    "id": "TK-sergeli",
@@ -1974,7 +2141,8 @@
     41.1845,
     69.1953
    ],
-   "gbName": "Sergeli"
+   "gbName": "Sergeli",
+   "polygon": "adm2"
   },
   {
    "id": "TK-uctepa",
@@ -1985,7 +2153,8 @@
     41.2649,
     69.1376
    ],
-   "gbName": "Uchtepa"
+   "gbName": "Uchtepa",
+   "polygon": "adm2"
   },
   {
    "id": "TK-yakkasaroy",
@@ -1996,7 +2165,8 @@
     41.2475,
     69.2224
    ],
-   "gbName": "Yakkasaray"
+   "gbName": "Yakkasaray",
+   "polygon": "adm2"
   },
   {
    "id": "TK-yangihayot",
@@ -2007,7 +2177,8 @@
     41.229,
     69.205
    ],
-   "gbName": null
+   "gbName": null,
+   "polygon": null
   },
   {
    "id": "TK-yasnobod",
@@ -2018,7 +2189,8 @@
     41.243,
     69.3074
    ],
-   "gbName": "Yashnobod"
+   "gbName": "Yashnobod",
+   "polygon": "adm2"
   },
   {
    "id": "TK-yunusobod",
@@ -2029,7 +2201,8 @@
     41.3198,
     69.2742
    ],
-   "gbName": "Yunusabad"
+   "gbName": "Yunusabad",
+   "polygon": "adm2"
   },
   {
    "id": "TO-angren-sh",
@@ -2040,18 +2213,20 @@
     40.9957,
     70.0482
    ],
-   "gbName": "Angren city"
+   "gbName": "Angren city",
+   "polygon": "adm2"
   },
   {
    "id": "TO-bekobod",
    "regionId": "TO",
    "name": "Bekobod tumani",
-   "population": 139600,
+   "population": 135800,
    "center": [
     40.4438,
     69.1817
    ],
-   "gbName": "Bekabad"
+   "gbName": "Bekabad",
+   "polygon": "adm2"
   },
   {
    "id": "TO-bekobod-sh",
@@ -2062,40 +2237,44 @@
     40.2245,
     69.2501
    ],
-   "gbName": "Bekabad city"
+   "gbName": "Bekabad city",
+   "polygon": "adm2"
   },
   {
    "id": "TO-boka",
    "regionId": "TO",
    "name": "Böka tumani",
-   "population": 172200,
+   "population": 167400,
    "center": [
     40.7037,
     69.1951
    ],
-   "gbName": "Buka"
+   "gbName": "Buka",
+   "polygon": "adm2"
   },
   {
    "id": "TO-bostonliq",
    "regionId": "TO",
    "name": "Böstonliq tumani",
-   "population": 128900,
+   "population": 125400,
    "center": [
     41.7474,
     70.2376
    ],
-   "gbName": "Bostanlik"
+   "gbName": "Bostanlik",
+   "polygon": "adm2"
   },
   {
    "id": "TO-cinoz",
    "regionId": "TO",
    "name": "Çinoz tumani",
-   "population": 103900,
+   "population": 126300,
    "center": [
-    40.94,
-    68.77
+    41.0071,
+    68.8469
    ],
-   "gbName": null
+   "gbName": null,
+   "polygon": "adm1-hole"
   },
   {
    "id": "TO-circiq-sh",
@@ -2106,7 +2285,8 @@
     41.4484,
     69.5304
    ],
-   "gbName": "Chirchik city"
+   "gbName": "Chirchik city",
+   "polygon": "adm2"
   },
   {
    "id": "TO-nurafson-sh",
@@ -2117,18 +2297,20 @@
     41.0463,
     69.3593
    ],
-   "gbName": "Nurafshon city"
+   "gbName": "Nurafshon city",
+   "polygon": "adm2"
   },
   {
    "id": "TO-ohangaron",
    "regionId": "TO",
    "name": "Ohangaron tumani",
-   "population": 133500,
+   "population": 129800,
    "center": [
     40.9779,
     69.9223
    ],
-   "gbName": "Akhangaran"
+   "gbName": "Akhangaran",
+   "polygon": "adm2"
   },
   {
    "id": "TO-ohangaron-sh",
@@ -2139,7 +2321,8 @@
     40.8803,
     69.6116
    ],
-   "gbName": "Akhangaran city"
+   "gbName": "Akhangaran city",
+   "polygon": "adm2"
   },
   {
    "id": "TO-olmaliq-sh",
@@ -2150,95 +2333,104 @@
     40.8271,
     69.5756
    ],
-   "gbName": "Almalik city"
+   "gbName": "Almalik city",
+   "polygon": "adm2"
   },
   {
    "id": "TO-oqqorgon",
    "regionId": "TO",
    "name": "Oqqörğon tumani",
-   "population": 150700,
+   "population": 183200,
    "center": [
-    40.88,
-    69.05
+    40.8178,
+    68.9959
    ],
-   "gbName": null
+   "gbName": null,
+   "polygon": "adm1-hole"
   },
   {
    "id": "TO-ortacirciq",
    "regionId": "TO",
    "name": "Örtaçirçiq tumani",
-   "population": 135500,
+   "population": 131800,
    "center": [
     41.0448,
     69.2439
    ],
-   "gbName": "Urtachirchik"
+   "gbName": "Urtachirchik",
+   "polygon": "adm2"
   },
   {
    "id": "TO-parkent",
    "regionId": "TO",
    "name": "Parkent tumani",
-   "population": 135100,
+   "population": 131400,
    "center": [
     41.2635,
     69.73
    ],
-   "gbName": "Parkent"
+   "gbName": "Parkent",
+   "polygon": "adm2"
   },
   {
    "id": "TO-piskent",
    "regionId": "TO",
    "name": "Piskent tumani",
-   "population": 134200,
+   "population": 130500,
    "center": [
     40.7965,
     69.4864
    ],
-   "gbName": "Pskent"
+   "gbName": "Pskent",
+   "polygon": "adm2"
   },
   {
    "id": "TO-qibray",
    "regionId": "TO",
    "name": "Qibray tumani",
-   "population": 180200,
+   "population": 175300,
    "center": [
     41.4544,
     69.4512
    ],
-   "gbName": "Kibray"
+   "gbName": "Kibray",
+   "polygon": "adm2"
   },
   {
    "id": "TO-quyicirciq",
    "regionId": "TO",
    "name": "Quyiçirçiq tumani",
-   "population": 164300,
+   "population": 159700,
    "center": [
     40.952,
     69.0261
    ],
-   "gbName": "Kuyichirchik"
+   "gbName": "Kuyichirchik",
+   "polygon": "adm2"
   },
   {
    "id": "TO-toskent",
    "regionId": "TO",
    "name": "Toşkent tumani",
-   "population": 182200,
+   "population": 177200,
    "center": [
     41.3692,
     69.1804
    ],
-   "gbName": "Tashkent"
+   "gbName": "Tashkent",
+   "polygon": "adm2"
   },
   {
    "id": "TO-yangiyol",
    "regionId": "TO",
    "name": "Yangiyöl tumani",
-   "population": 170600,
+   "population": 165900,
    "center": [
     41.1009,
     68.9245
    ],
-   "gbName": "Yangiyul"
+   "gbName": "Yangiyul",
+   "polygon": "adm2"
   },
   {
    "id": "TO-yangiyol-sh",
@@ -2249,29 +2441,32 @@
     41.0837,
     69.0258
    ],
-   "gbName": "Yangiyul city"
+   "gbName": "Yangiyul city",
+   "polygon": "adm2"
   },
   {
    "id": "TO-yuqoricirciq",
    "regionId": "TO",
    "name": "Yuqoriçirçiq tumani",
-   "population": 168900,
+   "population": 164300,
    "center": [
     41.2135,
     69.4336
    ],
-   "gbName": "Yukarichirchik"
+   "gbName": "Yukarichirchik",
+   "polygon": "adm2"
   },
   {
    "id": "TO-zangiota",
    "regionId": "TO",
    "name": "Zangiota tumani",
-   "population": 150300,
+   "population": 146100,
    "center": [
     41.2208,
     69.0554
    ],
-   "gbName": "Zangiata"
+   "gbName": "Zangiata",
+   "polygon": "adm2"
   },
   {
    "id": "XO-bogot",
@@ -2282,7 +2477,8 @@
     41.3041,
     60.8205
    ],
-   "gbName": "Bagat"
+   "gbName": "Bagat",
+   "polygon": "adm2"
   },
   {
    "id": "XO-gurlan",
@@ -2293,7 +2489,8 @@
     41.8327,
     60.2988
    ],
-   "gbName": "Gurlen"
+   "gbName": "Gurlen",
+   "polygon": "adm2"
   },
   {
    "id": "XO-hazorasp",
@@ -2304,7 +2501,8 @@
     40.9664,
     62.0621
    ],
-   "gbName": "Khazarasp"
+   "gbName": "Khazarasp",
+   "polygon": "adm2"
   },
   {
    "id": "XO-qoskopir",
@@ -2315,7 +2513,8 @@
     41.4911,
     60.2384
    ],
-   "gbName": "Koshkupir"
+   "gbName": "Koshkupir",
+   "polygon": "adm2"
   },
   {
    "id": "XO-sovot",
@@ -2326,7 +2525,8 @@
     41.6879,
     60.2137
    ],
-   "gbName": "Shavat"
+   "gbName": "Shavat",
+   "polygon": "adm2"
   },
   {
    "id": "XO-tuproqqala",
@@ -2337,7 +2537,8 @@
     41.18,
     61.3
    ],
-   "gbName": null
+   "gbName": null,
+   "polygon": null
   },
   {
    "id": "XO-urganc",
@@ -2348,7 +2549,8 @@
     41.5705,
     60.5107
    ],
-   "gbName": "Urgench"
+   "gbName": "Urgench",
+   "polygon": "adm2"
   },
   {
    "id": "XO-urganc-sh",
@@ -2359,7 +2561,8 @@
     41.5134,
     60.5792
    ],
-   "gbName": "Urgench city"
+   "gbName": "Urgench city",
+   "polygon": "adm2"
   },
   {
    "id": "XO-xiva",
@@ -2370,7 +2573,8 @@
     41.3591,
     60.3337
    ],
-   "gbName": "Khiva"
+   "gbName": "Khiva",
+   "polygon": "adm2"
   },
   {
    "id": "XO-xiva-sh",
@@ -2381,7 +2585,8 @@
     41.3825,
     60.3608
    ],
-   "gbName": "Khiva city"
+   "gbName": "Khiva city",
+   "polygon": "adm2"
   },
   {
    "id": "XO-xonqa",
@@ -2392,7 +2597,8 @@
     41.438,
     60.7417
    ],
-   "gbName": "Khanka"
+   "gbName": "Khanka",
+   "polygon": "adm2"
   },
   {
    "id": "XO-yangiariq",
@@ -2403,7 +2609,8 @@
     41.306,
     60.5421
    ],
-   "gbName": "Yangiarik"
+   "gbName": "Yangiarik",
+   "polygon": "adm2"
   },
   {
    "id": "XO-yangibozor",
@@ -2414,7 +2621,8 @@
     41.6774,
     60.4413
    ],
-   "gbName": "Yangibazar"
+   "gbName": "Yangibazar",
+   "polygon": "adm2"
   }
  ]
 }

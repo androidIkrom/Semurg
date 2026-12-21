@@ -112,12 +112,19 @@ class Ontology:
     # ---- events ----
     def event(self, oid: str, at: str, kind: str, title: str, source: str, related: list[str],
               geo=None, detail: str | None = None) -> None:
-        self._ev += 1
-        e = {"id": f"ev{self._ev}", "objectId": oid, "at": at, "kind": kind, "title": title}
-        if detail:
-            e["detail"] = detail
-        if geo is not None:
-            e["geo"] = [float(geo[0]), float(geo[1])]
-        e["related"] = related
-        e["source"] = source
-        self.events[oid].append(e)
+        """Events are kept as compact tuples until finish() caps the timelines and gives them ids."""
+        self.events[oid].append((at, kind, title, source, related, geo, detail))
+
+    def materialize(self, oid: str, rows: list[tuple]) -> list[dict]:
+        out = []
+        for at, kind, title, source, related, geo, detail in rows:
+            self._ev += 1
+            e = {"id": f"ev{self._ev}", "objectId": oid, "at": at, "kind": kind, "title": title}
+            if detail:
+                e["detail"] = detail
+            if geo is not None:
+                e["geo"] = [float(geo[0]), float(geo[1])]
+            e["related"] = related
+            e["source"] = source
+            out.append(e)
+        return out

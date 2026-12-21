@@ -48,11 +48,11 @@ def regions() -> list[dict]:
 
 
 def districts() -> list[dict]:
-    return [{k: v for k, v in d.items() if k != "gbName"} for d in _ref()["districts"]]
+    return [{k: v for k, v in d.items() if k not in ("gbName", "polygon")} for d in _ref()["districts"]]
 
 
 def point_only_districts() -> list[dict]:
-    return [d for d in _ref()["districts"] if d["gbName"] is None]
+    return [d for d in _ref()["districts"] if d["polygon"] is None]
 
 
 def geojson(name: str) -> dict:

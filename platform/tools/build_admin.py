@@ -14,8 +14,8 @@ import json
 import sys
 from pathlib import Path
 
-from shapely.geometry import mapping, shape
-from shapely.ops import unary_union
+from shapely.geometry import MultiPoint, Point, mapping, shape
+from shapely.ops import unary_union, voronoi_diagram
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from semurg.admin_ref import (  # noqa: E402
@@ -75,12 +75,33 @@ def main(raw: Path) -> None:
         c = geom.representative_point()
         districts.append({"id": did, "regionId": rid, "name": name, "gbName": gb, "geom": geom,
                           "center": [round(c.y, 4), round(c.x, 4)], "area": geom.area})
+    # districts missing from the 2020 ADM2 set: where ADM2 leaves a hole inside the region (ADM1), the hole becomes
+    # their polygon (split between them by nearest center); districts that ADM2 folded into a neighbour stay points
+    covered = unary_union([d["geom"] for d in districts]).buffer(0.003)
+    region_geom = dict(regions)
+    holes: dict[str, list] = {}
+    for rid in {m[0] for m in MISSING_DISTRICTS}:
+        g = region_geom[rid].buffer(0).difference(covered)
+        holes[rid] = [x for x in getattr(g, "geoms", [g]) if x.area > 0.02]
     for rid, name, lat, lon in MISSING_DISTRICTS:
         did = district_id(rid, name)
         assert did not in used_ids, did
         used_ids.add(did)
-        districts.append({"id": did, "regionId": rid, "name": name, "gbName": None, "geom": None,
-                          "center": [lat, lon], "area": 0.0})
+        geom = None
+        mine = [h for h in holes.get(rid, []) if h.distance(Point(lon, lat)) < 0.15]
+        if mine:
+            rivals = [(m[3], m[2]) for m in MISSING_DISTRICTS if m[0] == rid and m[1] != name
+                      and any(h.distance(Point(m[3], m[2])) < 0.15 for h in mine)]
+            geom = unary_union(mine)
+            if rivals:
+                cells = voronoi_diagram(MultiPoint([(lon, lat), *rivals]), envelope=geom.envelope.buffer(1))
+                cell = next(c for c in cells.geoms if c.contains(Point(lon, lat)))
+                geom = geom.intersection(cell)
+            geom = geom.buffer(0.004).intersection(region_geom[rid].buffer(0)).buffer(0)
+        c = geom.representative_point() if geom is not None else None
+        districts.append({"id": did, "regionId": rid, "name": name, "gbName": None, "geom": geom,
+                          "center": [round(c.y, 4), round(c.x, 4)] if c else [lat, lon],
+                          "area": geom.area if geom is not None else 0.0, "filled": geom is not None})
 
     # populations: known city sizes, the rest of the region split over rural districts by sqrt(area) with a floor
     for rid, _, rpop in REGIONS:
@@ -109,7 +130,8 @@ def main(raw: Path) -> None:
     district_rows, district_feats = [], []
     for d in sorted(districts, key=lambda d: (d["regionId"], d["id"])):
         district_rows.append({"id": d["id"], "regionId": d["regionId"], "name": d["name"],
-                              "population": d["population"], "center": d["center"], "gbName": d["gbName"]})
+                              "population": d["population"], "center": d["center"], "gbName": d["gbName"],
+                              "polygon": "adm2" if d["gbName"] else ("adm1-hole" if d.get("filled") else None)})
         if d["geom"] is not None:
             g = d["geom"].simplify(0.003, preserve_topology=True)
             district_feats.append({"type": "Feature", "properties": {"id": d["id"], "name": d["name"]},
@@ -121,6 +143,8 @@ def main(raw: Path) -> None:
                                                 ensure_ascii=False, indent=1), "utf-8")
     for fname, feats in (("regions.geojson", region_feats), ("districts.geojson", district_feats)):
         (DATA / fname).write_text(json.dumps({"type": "FeatureCollection", "features": feats}, **dump), "utf-8")
+    print("filled from holes:", [d["name"] for d in districts if d.get("filled")])
+    print("point only:", [d["name"] for d in districts if d["geom"] is None])
     print(len(region_rows), "regions", len(district_rows), "districts",
           sum(r["population"] for r in region_rows), "people")
 

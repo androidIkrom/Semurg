@@ -6,6 +6,8 @@ Writes the files listed in contracts/contract.ts. Output is byte-identical for t
 from __future__ import annotations
 
 import argparse
+import gzip
+import io
 import json
 import shutil
 import sys
@@ -27,6 +29,23 @@ FORECAST_MONTHS = ["2026-12", "2027-01", "2027-02"]
 def dump(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def dump_gz(path: Path, data) -> None:
+    """Deterministic gzip: no file name, mtime 0, level 9."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    buf = io.BytesIO()
+    with gzip.GzipFile(filename="", mode="wb", fileobj=buf, compresslevel=9, mtime=0) as gz:
+        gz.write(raw)
+    path.write_bytes(buf.getvalue())
+
+
+def by_shard(ids, shards: int) -> list[list[str]]:
+    out: list[list[str]] = [[] for _ in range(shards)]
+    for oid in ids:
+        out[shard_of(oid, shards)].append(oid)
+    return out
 
 
 def object_out(o: dict) -> dict:
@@ -178,26 +197,18 @@ def run(out: Path, scale: str, seed: int) -> dict:
     dump(out / "geo/regions.geojson", admin.geojson("regions"))
     dump(out / "geo/districts.geojson", admin.geojson("districts"))
 
-    # objects, links, events, sharded
-    obj_sh: list[dict] = [dict() for _ in range(shards)]
-    for oid in onto.objects:
-        obj_sh[shard_of(oid, shards)][oid] = object_out(onto.objects[oid])
-    for i, d in enumerate(obj_sh):
-        dump(out / f"objects/{i}.json", d)
+    # objects, links, events: written shard by shard so only one serialized shard is in memory
+    for i, ids in enumerate(by_shard(onto.objects, shards)):
+        dump_gz(out / f"objects/{i}.json.gz", {oid: object_out(onto.objects[oid]) for oid in ids})
     per_links, n_links = link_lists(onto)
-    link_sh: list[dict] = [dict() for _ in range(shards)]
-    for oid in sorted(per_links):
-        link_sh[shard_of(oid, shards)][oid] = per_links[oid]
-    for i, d in enumerate(link_sh):
-        dump(out / f"links/{i}.json", d)
-    ev_sh: list[dict] = [dict() for _ in range(shards)]
+    for i, ids in enumerate(by_shard(sorted(per_links), shards)):
+        dump_gz(out / f"links/{i}.json.gz", {oid: per_links[oid] for oid in ids})
+    del per_links
     n_events = 0
-    for oid in sorted(onto.events):
-        if oid in onto.objects:
-            ev_sh[shard_of(oid, shards)][oid] = onto.events[oid]
-            n_events += len(onto.events[oid])
-    for i, d in enumerate(ev_sh):
-        dump(out / f"events/{i}.json", d)
+    ev_ids = [oid for oid in sorted(onto.events) if oid in onto.objects]
+    for i, ids in enumerate(by_shard(ev_ids, shards)):
+        dump_gz(out / f"events/{i}.json.gz", {oid: onto.events[oid] for oid in ids})
+        n_events += sum(len(onto.events[oid]) for oid in ids)
 
     # search
     buckets: dict[str, list[dict]] = defaultdict(list)
@@ -217,7 +228,7 @@ def run(out: Path, scale: str, seed: int) -> dict:
             buckets[k].append(hit)
     for k, hits in sorted(buckets.items()):
         hits.sort(key=lambda h: (h["terms"][0], h["id"]))
-        dump(out / f"search/{k}.json", hits)
+        dump_gz(out / f"search/{k}.json.gz", hits)
 
     # sources, entity resolution, cases
     dump(out / "sources.json", source_info(res, gen_at))

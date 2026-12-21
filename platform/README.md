@@ -37,20 +37,28 @@ module draws from its own named random stream (`semurg/rng.py`).
    at two or more scenes. `linkEvidence` names the shared objects and gives the reason in Uzbek.
 5. `export.py`: the bundle in `contracts/contract.ts`. Links are stored under both ends (`dir: "in"`, id + `:r`).
    Timelines keep up to 80-120 latest events for objects tied to a case, complaint or watch-list and the latest 5 for
-   other objects (their full history is in the aggregated links: weight, firstSeen, lastSeen).
+   other objects (their full history is in the aggregated links: weight, firstSeen, lastSeen); cameras keep the
+   latest 40 passes. objects/links/events/search are written as deterministic `.json.gz` (level 9, mtime 0, no name),
+   one shard at a time.
 
 ## Admin data
 
-`semurg/data/` is built once by `tools/build_admin.py` from geoBoundaries UZB ADM2 (OCHA ROCCA 2020, CC BY 3.0 IGO;
-map attribution "Boundaries: geoBoundaries (OCHA ROCCA), CC BY 3.0 IGO"). ADM1 (OSM, ODbL) was used only to assign
-districts to regions and is not shipped: region polygons are the union of their districts.
+`semurg/data/` is built once by `tools/build_admin.py` from geoBoundaries UZB ADM2 (OCHA ROCCA 2020, CC BY 3.0 IGO)
+and ADM1 (OpenStreetMap, ODbL). Map attribution: "Boundaries: geoBoundaries (OCHA ROCCA, CC BY 3.0 IGO; © OpenStreetMap
+contributors, ODbL)". ADM1 assigns districts to regions and fills the places where ADM2 has no polygon.
 
 - 14 regions (ids are ISO 3166-2:UZ suffixes: TK, TO, AN, ...), 208 districts and cities, ids like `TK-olmazor`, `AN-andijon-sh`.
+  Region polygons are the union of their districts.
 - Names are in the 2026 alphabet. Populations are approximate: rounded 2025 regional estimates, known sizes of the
   larger cities and the Tashkent city districts, the rest of a region split over its rural districts by area.
-- 15 districts are not in the 2020 boundary set (newer or merged there); they have a point center and no polygon:
-  Yangihayot tumani (Toşkent şahri); Çinoz, Oqqörğon (Toşkent viloyati); Sayxunobod, Sirdaryo (Sirdaryo);
-  Davlatobod, Yangi Namangan (Namangan); Ğozğon şahri (Navoiy); Şahrisabz tumani, Şahrisabz şahri, Kökdala (Qaşqadaryo);
-  Bozatov, Taxiatoş şahri (Qoraqalpoğiston); Bandixon (Surxondaryo); Tuproqqalʼa (Xorazm).
+- 193 districts have their ADM2 polygon (each geoBoundaries name maps to ours in `semurg/admin_ref.py`).
+- 15 districts are not in the 2020 ADM2 set at all (checked by name and by location, not a spelling issue):
+  - 4 sit in places ADM2 leaves empty; their polygon is that hole of the region (ADM1 minus ADM2), split between them
+    by nearest center: Çinoz, Oqqörğon (Toşkent viloyati), Sayxunobod, Sirdaryo (Sirdaryo viloyati).
+  - 11 are newer or folded into a neighbour's ADM2 polygon, so they have a point center only and the map shows no hole:
+    Yangihayot tumani (Toşkent şahri); Davlatobod, Yangi Namangan (Namangan); Ğozğon şahri (Navoiy);
+    Şahrisabz tumani, Şahrisabz şahri (inside Kitob in ADM2), Kökdala (inside Qamaşi) (Qaşqadaryo);
+    Bozatov, Taxiatoş şahri (inside Nukus tumani) (Qoraqalpoğiston); Bandixon (Surxondaryo); Tuproqqalʼa (Xorazm).
+    `tests/test_bundle.py::test_point_only_districts_are_known` fails if this list changes.
 - Mahallas are synthetic: about one per 3,800 residents (9,623 in total), generic names, centers sampled inside the
   district polygon, synthetic risk factors (share of youth without work, probation, previously convicted).

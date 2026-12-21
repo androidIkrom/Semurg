@@ -6,7 +6,7 @@ Source of truth: `docs/product/semurg-spec.md` (screens, scenarios, security), `
 Branch `ikrom/s2-web`, one PR for today (P1+P2), a second for P3 if needed.
 
 ## Rules that do not change
-- Never push to `main`; never push at all: the coordinator pushes after the user says go. No commit without the user's `/commit`.
+- Never push to `main`; never push at all: the coordinator pushes after the user says go. Commit on your branch at every green checkpoint and logical step (user approved 2026-12-21).
 - No AI co-author lines in commit messages.
 - `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` green before you report a checkpoint.
 - Touch only `web/**` (except `web/public/data/`, generated and gitignored) and `.github/workflows/**`. Never edit `contracts/`, `docs/`, `platform/`, root files: ask the coordinator.

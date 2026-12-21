@@ -22,11 +22,11 @@ HYPE = ("-2%", "+9Hz", "+16%")    # hook and final call
 LINES = {
     "st": [(SERIOUS, 300, [("Toshkent.", 1)]),
            (SERIOUS, 240, [("Uch tumanda —", 0), ("uchta oʻgʻirlik.", 1)]),
-           (SERIOUS, 260, [("Uch tergovchi,", 0), ("toʻqqiz xil baza.", 1)]),
+           (SERIOUS, 260, [("Uch tergovchi,", 0), ("turli bazalar.", 1)]),
            (SAD, 0, [("Ular bitta guruh ekanini", 0), ("aniqlash qiyin…", 1)])],
     "s0": [(("-6%", "+4Hz", "+8%"), 320, [("Yechim bu —", 1)]), (HYPE, 380, [("Semurgʻ!", 1)]),
            (WARM, 0, [("Jamoat xavfsizligi uchun", 0), ("yagona maʼlumot platformasi.", 1)])],
-    "p1": [(LABEL, 300, [("Birinchi muammo.", 1)]), (SERIOUS, 0, [("Maʼlumot toʻqqiz xil bazada tarqoq,", 1), ("bir odam esa har joyda har xil yozilgan.", 0)])],
+    "p1": [(LABEL, 300, [("Birinchi muammo.", 1)]), (SERIOUS, 0, [("Maʼlumot turli bazalarda tarqoq,", 1), ("bir odam esa har joyda har xil yozilgan.", 0)])],
     "s1_0": [(BRIGHT, 0, [("Semurgʻ bilan esa,", 1), ("bitta qidiruv barcha bazalar boʻyicha ishlaydi.", 0)])],
     "s1_1": [(WARM, 0, [("Lotin yoki kirill —", 0), ("natija bitta shaxs.", 1)])],
     "s1_2": [(WARM, 0, [("Har bir qiymat", 0), ("qaysi bazadan kelgani", 1), ("koʻrinib turadi.", 0)])],

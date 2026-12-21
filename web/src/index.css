@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans-condensed/500.css';
+@import '@fontsource/ibm-plex-sans-condensed/600.css';
+
+/*
+  Semurg theme: night-shift operations room. Deep blue ink, not black; one accent,
+  "Semurg gold", used only for the brand, focus and the primary action.
+  Colour elsewhere carries data: per-source hues, per-type glyphs, risk categories.
+*/
+/* Plex draws the tutuq (U+02BC) with wide side bearings, so "maʼlumot" reads as two words.
+   Take only that glyph from a system sans with a tight apostrophe. */
+@font-face {
+  font-family: 'Tutuq';
+  src: local('Arial'), local('Helvetica'), local('Segoe UI'), local('Liberation Sans'), local('DejaVu Sans');
+  unicode-range: U+02BB-02BC, U+2018-2019;
+}
+
+@theme {
+  --font-sans: 'Tutuq', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-cond: 'Tutuq', 'IBM Plex Sans Condensed', 'IBM Plex Sans', system-ui, sans-serif;
+
+  --color-ink: #0f1c2b;
+  --color-deck: #142536;
+  --color-panel: #182c40;
+  --color-raised: #1e364e;
+  --color-line: #284660;
+  --color-line-soft: #203a52;
+  --color-text: #e8eef4;
+  --color-dim: #9fb2c6;
+  --color-faint: #7189a1;
+  --color-gold: #e8b04b;
+  --color-gold-deep: #b8862e;
+
+  --color-risk-green: #3fb68b;
+  --color-risk-yellow: #e3c341;
+  --color-risk-red: #ef5a5f;
+
+  --color-src-aholi: #5aa9e6;
+  --color-src-avto: #f28c38;
+  --color-src-mobil: #a08bf0;
+  --color-src-ishlar: #ef5a5f;
+  --color-src-murojaat: #e3c341;
+  --color-src-kamera: #3fc1c9;
+  --color-src-bank: #3fb68b;
+  --color-src-chegara: #d38bc4;
+  --color-src-mahalla: #a9bd73;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ink);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-gold) 35%, transparent);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-cond);
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    margin: 0;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* The banner is hatched like warning tape so it never reads as page chrome. */
+  .synthetic-band {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--color-gold) 16%, var(--color-ink)) 0 10px,
+      var(--color-ink) 10px 20px
+    );
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--color-line);
+    background: var(--color-raised);
+    padding: 0.4rem 0.8rem;
+    font-weight: 500;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .btn:hover {
+    border-color: var(--color-dim);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-ink);
+  }
+  .btn-primary:hover {
+    background: #f0bf63;
+    border-color: #f0bf63;
+  }
+  .field {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid var(--color-line);
+    background: var(--color-ink);
+    padding: 0.5rem 0.7rem;
+    color: var(--color-text);
+  }
+  .field::placeholder {
+    color: var(--color-faint);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Map: dark tiles under the brand palette; OSM data, only the rendering is filtered. */
+.leaflet-container { background: var(--color-ink); font-family: inherit; }
+.map-tiles { filter: invert(1) hue-rotate(185deg) brightness(0.78) contrast(0.92) saturate(0.35); }
+.leaflet-container .leaflet-control-attribution.leaflet-control { background: rgb(15 28 43 / 0.88); color: var(--color-dim); font-size: 11px; padding: 1px 6px; }
+.leaflet-container .leaflet-control-attribution a { color: var(--color-gold); }
+.leaflet-bar a, .leaflet-bar a:hover { background: var(--color-panel); color: var(--color-text); border-color: var(--color-line); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--color-deck); color: var(--color-text); border: 1px solid var(--color-line); }
+.leaflet-popup-content { font-size: 14px; line-height: 1.45; }
+.leaflet-popup-content a { color: var(--color-gold); }
+.leaflet-container a.leaflet-popup-close-button { color: var(--color-dim); }
+.leaflet-tooltip.map-tip { background: var(--color-deck); color: var(--color-text); border: 1px solid var(--color-line); font-size: 13px; box-shadow: none; }
+.leaflet-tooltip.map-tip::before { display: none; }
+.map-step span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--color-gold); color: var(--color-ink); font-weight: 700; font-size: 13px; border: 2px solid var(--color-ink); }

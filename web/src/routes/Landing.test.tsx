@@ -30,6 +30,16 @@ describe('landing', () => {
     expect(screen.queryByText(uz.dashboard.title)).toBeNull()
   })
 
+  it('shows video search under the verbs, with a link to a real track', async () => {
+    resetSession()
+    app('/')
+    const band = (await screen.findByRole('heading', { name: uz.landing.videoSearch.title })).closest('section')!
+    const cta = screen.getByRole('link', { name: uz.landing.videoSearch.cta })
+    expect(band.contains(cta)).toBe(true)
+    expect(cta.getAttribute('href')).toBe('/video-qidiruv?track=trk-clip06-11')
+    expect(screen.getByText('Biometrik vektorlar saqlanmaydi; yuz öxşaşligi faqat asos bilan körsatiladi.')).toBeTruthy()
+  })
+
   it('the demo CTA opens the sign-in', async () => {
     resetSession()
     app('/')

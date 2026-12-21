@@ -108,6 +108,41 @@ function verbLinks(list: Scenario[] | undefined): (string | undefined)[] {
   ]
 }
 
+/** Video search, shown wide under the four verbs: a real player frame beside what it does. */
+function VideoSearchBand() {
+  const B = L.videoSearch
+  return (
+    <section aria-labelledby="video-search-h" className="mt-6 grid overflow-hidden rounded-lg border border-gold/40 bg-panel/60 md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+      <img
+        src={`${MEDIA}${B.image}.webp`}
+        alt={B.alt}
+        width={1200}
+        height={887}
+        loading="lazy"
+        decoding="async"
+        className="block h-full w-full border-b border-line-soft object-cover object-top md:border-r md:border-b-0"
+      />
+      <div className="flex flex-col justify-center p-6 md:p-8">
+        <p className="m-0 text-[14px] font-medium text-gold">{uz.nav.video}</p>
+        <h3 id="video-search-h" className="mt-1 text-[26px] leading-tight">
+          {B.title}
+        </h3>
+        <ul className="m-0 mt-4 list-none space-y-2.5 p-0">
+          {B.points.map((p) => (
+            <li key={p} className="flex gap-3 text-[16px] text-dim">
+              <Star size={12} className="mt-1.5 shrink-0 text-gold" />
+              {p}
+            </li>
+          ))}
+        </ul>
+        <Link to={B.route} className="btn btn-primary mt-6 self-start no-underline">
+          {B.cta}
+        </Link>
+      </div>
+    </section>
+  )
+}
+
 function Numbers() {
   const manifest = useQuery('manifest', (c) => c.manifest())
   const regions = useQuery('regions', (c) => c.regions())
@@ -228,6 +263,7 @@ export function Landing() {
                 </li>
               ))}
             </ol>
+            <VideoSearchBand />
           </Section>
 
           {/* 5. Video */}

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { uz } from '../i18n/uz'
 
 export function Loading({ label = uz.common.loading }: { label?: string }) {
@@ -36,5 +37,20 @@ export function PageHeader({ title, lead, children }: { title: string; lead?: st
       </div>
       {children}
     </header>
+  )
+}
+
+/** An id that is not in the bundle: say so and lead back to search. */
+export function NotFound({ id }: { id: string }) {
+  return (
+    <section aria-labelledby="nf" className="max-w-2xl">
+      <h1 id="nf" className="text-[28px]">
+        {uz.object.notFound}
+      </h1>
+      <p className="text-dim">{uz.object.notFoundLead(id)}</p>
+      <Link to="/qidiruv" className="btn no-underline">
+        {uz.nav.search}
+      </Link>
+    </section>
   )
 }

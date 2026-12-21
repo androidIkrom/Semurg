@@ -2,7 +2,7 @@
 // Screens must stay usable when the P2 files (forecast, risk, causes, stats) are missing from the bundle.
 import { describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { FixtureClient } from '../data/client'
 import { DataProvider } from '../data/DataProvider'
 import { buildFixtureFiles } from '../fixtures'
@@ -10,6 +10,8 @@ import { resetSession, setRole } from '../state/store'
 import { uz } from '../i18n/uz'
 import { Forecast } from './Forecast'
 import { Dashboard } from './Dashboard'
+import { Timeline } from './Timeline'
+import { ObjectCard } from './ObjectCard'
 
 function bare() {
   const files = buildFixtureFiles()
@@ -44,5 +46,22 @@ describe('screens without forecast data', () => {
     at('/', <Dashboard />)
     expect(await screen.findByText(uz.dashboard.scenarios)).toBeTruthy()
     expect(screen.getByText(uz.dashboard.redMahallas)).toBeTruthy()
+  })
+
+  it('an unknown id says "Obyekt topilmadi" on the timeline and the card', async () => {
+    for (const [path, el] of [
+      ['/vaqt/person/person%3Ax', <Route key="t" path="/vaqt/:type/:id" element={<Timeline />} />],
+      ['/obyekt/person/person%3Ax', <Route key="o" path="/obyekt/:type/:id" element={<ObjectCard />} />],
+    ] as const) {
+      const view = render(
+        <DataProvider client={bare()}>
+          <MemoryRouter initialEntries={[path]}>
+            <Routes>{el}</Routes>
+          </MemoryRouter>
+        </DataProvider>,
+      )
+      expect(await screen.findByText(uz.object.notFound)).toBeTruthy()
+      view.unmount()
+    }
   })
 })

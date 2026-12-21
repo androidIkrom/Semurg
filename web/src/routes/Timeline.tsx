@@ -8,7 +8,7 @@ import { sourceColor } from '../lib/colors'
 import { objectRoute } from '../lib/routes'
 import { SourceBadge } from '../components/Badges'
 import { ObjectChips } from '../components/ObjectChips'
-import { Empty, ErrorState, Loading, PageHeader } from '../components/States'
+import { Empty, ErrorState, Loading, NotFound, PageHeader } from '../components/States'
 
 export function Timeline() {
   const { type = '', id: raw = '' } = useParams()
@@ -37,6 +37,7 @@ export function Timeline() {
 
   const label = obj.data?.label ?? id
   const total = events.data?.length ?? 0
+  if (obj.status === 'ready' && obj.data === null) return <NotFound id={id} />
 
   return (
     <>

@@ -189,7 +189,7 @@ export const uz = {
       open: 'Tergovda',
       suspended: 'Töxtatilgan',
       closed: 'Yopilgan',
-      court: 'Sudga yuborilgan',
+      court: 'Sudda',
     },
     shown: (n: number, total: number) => `${total} ta işdan ${n} tasi körsatilgan`,
     more: 'Yana 100 ta körsatiş',

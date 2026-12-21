@@ -11,7 +11,7 @@ import { sourceColor } from '../lib/colors'
 import { linkLabel } from '../lib/links'
 import { MaskedValue } from '../components/MaskedValue'
 import { TypeIcon } from '../components/TypeIcon'
-import { Empty, ErrorState, Loading } from '../components/States'
+import { Empty, ErrorState, Loading, NotFound } from '../components/States'
 
 /** One property, with the provenance rail: one colour segment per source that supplied it. */
 function PropertyRow({ objectId, prop }: { objectId: string; prop: Property }) {
@@ -166,17 +166,7 @@ export function ObjectCard() {
   if (obj.status === 'loading') return <Loading />
   if (obj.status === 'error') return <ErrorState error={obj.error} onRetry={obj.reload} />
   const o = obj.data
-  if (!o) {
-    return (
-      <>
-        <h1 className="text-[28px]">{uz.object.notFound}</h1>
-        <p className="text-dim">{uz.object.notFoundLead(id)}</p>
-        <Link to="/qidiruv" className="btn">
-          {uz.nav.search}
-        </Link>
-      </>
-    )
-  }
+  if (!o) return <NotFound id={id} />
 
   return (
     <article>

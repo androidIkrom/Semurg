@@ -83,8 +83,15 @@ export function MapView() {
     return { object, events: located.filter((e) => Date.parse(e.at) >= from) }
   })
 
-  // With a route on screen, the route is the only strong colour: incidents and red mahallas start hidden.
-  const [layers, setLayers] = useState({ incidents: !objectId, red: !objectId, density: false, cameras: true })
+  // Point layers are dense nationally and compete with a route, so they open with a region only.
+  // The toggles still override this until the scope changes again.
+  const detail = Boolean(regionId) && !objectId
+  const [layers, setLayers] = useState({ incidents: detail, red: detail, density: false, cameras: true })
+  const [scopeKey, setScopeKey] = useState(`${regionId}|${objectId}`)
+  if (scopeKey !== `${regionId}|${objectId}`) {
+    setScopeKey(`${regionId}|${objectId}`)
+    setLayers((l) => ({ ...l, incidents: detail, red: detail }))
+  }
   const [win, setWin] = useState(3)
   const [untilIdx, setUntilIdx] = useState(-1)
   const [selDistrict, setSelDistrict] = useState('')

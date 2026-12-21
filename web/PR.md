@@ -12,10 +12,10 @@ A static React app that reads the bundle exported by `python -m semurg.export` a
 | `/` | Dashboard: last month's crimes against a year ago, red mahallas, active alerts, ontology size, scenario shortcuts A–D, region choropleth (SVG), national trend, top crime types, latest alerts |
 | `/qidiruv` | Unified search: Latin, Cyrillic and old-alphabet spellings, phone, plate, card and PINFL keys |
 | `/obyekt/:type/:id` | Object card: properties with provenance per source, masked sensitive values (unmask needs a purpose and writes to the audit log), links, mini timeline, map route link |
-| `/graf` | Link graph (Cytoscape): expand, filter link types, community colours, shortest path in gold, legend, PNG export with banner |
+| `/graf` | Link graph (Cytoscape): expand, filter link types, community colours, shortest path in gold, legend, node list for keyboard users, PNG export with banner |
 | `/ishlar`, `/ishlar/:id` | Cases: recent and per region; linked-case suggestions with evidence chips; merge (audited); open the group in the graph |
-| `/xarita` | Map (Leaflet): region choropleth per 10 000 people, district drill-down, point-only districts as dashed markers, incidents with a month window, density, red mahallas, watchlist camera hits; `?object=<id>` draws the last 24 hours of camera passes as a numbered route |
-| `/vaqt/:type/:id` | Timeline of one object's events |
+| `/xarita` | Map (Leaflet): region choropleth per 10 000 people, district drill-down, point-only districts as dashed markers; nationally choropleth and camera alerts only, inside a region also incidents (month window), density and red mahallas; `?object=<id>` draws the last 24 hours of camera passes as a numbered route |
+| `/vaqt/:type/:id` | Timeline of one object's events (unknown ids show "Obyekt topilmadi", as on the card) |
 | `/ogohlantirishlar` | Alerts with evidence, acknowledge (audited), watchlist; camera alerts link to the map route |
 | `/prognoz` | Forecast (PF-241): `?scope=region\|district\|mahalla&id=<id>&type=<CrimeType>`; fact + forecast + band, model vs seasonal-naive backtest, child table, red mahallas with drivers and recommendations, causes register |
 | `/integratsiya` | Connected sources, field mappings, entity-resolution stats |

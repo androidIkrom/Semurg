@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from datetime import date, datetime, timedelta
 
 from . import scenario_ids as ids
@@ -61,6 +62,23 @@ def _nearest_camera(w: World, district: str, geo: tuple[float, float]):
     return min(cams, key=lambda c: (c.geo[0] - geo[0]) ** 2 + (c.geo[1] - geo[1]) ** 2)
 
 
+def _clear_scene_passes(w: World, cases: list[Case], keep_plate: str, km: float = 1.5, hours: int = 6) -> None:
+    """Move background ANPR passes at cameras near the scenario scenes, inside the scene's time window, two days back.
+    Link analysis flags a vehicle seen near two scenes; at full density ordinary traffic near a scenario scene would
+    otherwise link the scenario case to unrelated background cases."""
+    near: dict[str, list[datetime]] = {}
+    for cam in w.cameras:
+        for c in cases:
+            dy = (cam.geo[0] - c.geo[0]) * 111.0
+            dx = (cam.geo[1] - c.geo[1]) * 111.0 * math.cos(math.radians(c.geo[0]))
+            if math.hypot(dx, dy) <= km:
+                near.setdefault(cam.id, []).append(c.opened)
+    span = timedelta(hours=hours)
+    for k, (cid, plate, t) in enumerate(w.passes):
+        if plate != keep_plate and any(abs(t - at) <= span for at in near.get(cid, ())):
+            w.passes[k] = (cid, plate, t - timedelta(days=2))
+
+
 def plant(w: World) -> None:
     rng = stream(w.seed, "scenarios")
     taken: set[int] = _involved(w)
@@ -105,6 +123,7 @@ def plant(w: World) -> None:
             near = abs(bc.geo[0] - c.geo[0]) < 0.02 and abs(bc.geo[1] - c.geo[1]) < 0.025
             if near and abs((bc.opened - c.opened).total_seconds()) < 12 * 3600:
                 bc.opened -= timedelta(days=3)
+    _clear_scene_passes(w, cases, car_plate)
     w.cases.extend(cases)
     for i, a in enumerate(group):
         for b in group[i + 1:]:

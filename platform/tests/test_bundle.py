@@ -130,7 +130,8 @@ def test_scenario_a_cases(bundle):
     a = [idx[f"case:A{i}"] for i in (1, 2, 3)]
     assert [c["districtId"] for c in a] == ["TK-olmazor", "TK-cilonzor", "TK-yunusobod"]
     assert len({c["investigator"] for c in a}) == 3
-    assert set(a[0]["linkedCaseIds"]) >= {"case:A2", "case:A3"}
+    for c, others in zip(a, [{"case:A2", "case:A3"}, {"case:A1", "case:A3"}, {"case:A1", "case:A2"}], strict=True):
+        assert set(c["linkedCaseIds"]) == others, c["id"]
     ev = {e["caseId"]: e for e in a[0]["linkEvidence"]}
     assert "phone:998901112233" in ev["case:A2"]["via"] and "vehicle:01A555KA" in ev["case:A3"]["via"]
     for c in a:

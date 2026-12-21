@@ -71,7 +71,7 @@ After submission (2026-12-23..25): live backend mode, LLM assistant, Postgres, m
 | risk | mitigation |
 | --- | --- |
 | Full bundle too large for Pages or the browser | sharded files; initial load only manifest, admin, geo, dashboard stats; budget: initial download at most 3 MB, total bundle at most 300 MB |
-| District boundaries for Uzbekistan | S1 uses geoBoundaries UZB ADM1/ADM2 (CC BY 4.0, attribution on the map); if a district has no polygon, it gets a point |
+| District boundaries for Uzbekistan | S1 uses geoBoundaries UZB ADM2 (OCHA ROCCA 2020, CC BY 3.0 IGO, attribution "Boundaries: geoBoundaries (OCHA ROCCA), CC BY 3.0 IGO"); regions merged from districts; newer districts missing in 2020 (e.g. Yangihayot); if a district has no polygon, it gets a point |
 | Merge conflict between streams | disjoint folders; only the coordinator touches contracts and root files |
 | Deadline | at 19:00 whatever is green ships; screens not done get hidden, not shown broken |
 | Video longer than 2:00 or larger than 100 MB | coordinator checks with ffprobe before upload |

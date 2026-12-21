@@ -16,7 +16,7 @@ Branch `ikrom/s2-web`, one PR for today (P1+P2), a second for P3 if needed.
 
 ## Stack
 Vite + React + TypeScript (strict). Router: `HashRouter` (GitHub Pages, no 404 on reload). Styling: Tailwind CSS.
-Graph: Cytoscape.js. Map: Leaflet (react-leaflet) with OSM tiles and attribution plus geoBoundaries attribution. Charts: ECharts or Recharts.
+Graph: Cytoscape.js. Map: Leaflet (react-leaflet) with OSM tiles and attribution plus "Boundaries: geoBoundaries (OCHA ROCCA), CC BY 3.0 IGO". Charts: ECharts or Recharts.
 Tests: Vitest (+ Testing Library); one Playwright smoke test is welcome but optional today.
 `vite.config.ts` `base: "/Semurg/"`.
 

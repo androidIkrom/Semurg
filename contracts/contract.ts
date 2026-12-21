@@ -5,7 +5,7 @@
 // Static bundle root: web/public/data/  (generated, gitignored; built in CI by
 //   `python -m semurg.export --out web/public/data`)
 // All JSON is UTF-8, no BOM. Dates: ISO 8601 strings; months: "YYYY-MM".
-// Compression: objects/<shard>, links/<shard>, events/<shard> and search/<key> are stored gzipped as
+// Compression: objects/<shard>, links/<shard>, events/<shard>, search/<key> and forecast/mahallas/<districtId> are stored gzipped as
 //   `.json.gz` at every scale (deterministic: gzip mtime 0, no file name). Readers fetch the bytes, check the gzip
 //   magic 1f 8b, and if present decompress with DecompressionStream("gzip"); if a server already decoded them
 //   (no magic), parse as is. Every other file stays plain `.json` / `.geojson`.
@@ -36,7 +36,7 @@
 //   stats/regions/<regionId>.json         SeriesSet
 //   forecast/regions.json                 Forecast[]  (one per region x crime type)
 //   forecast/districts/<regionId>.json    Forecast[]
-//   forecast/mahallas/<districtId>.json   Forecast[]
+//   forecast/mahallas/<districtId>.json.gz Forecast[]  (gzipped, same rule as objects)
 //   risk/mahallas.json                    MahallaRisk[] (every mahalla, sorted by score desc)
 //   causes.json                           CauseEntry[]
 //   alerts.json                           Alert[]

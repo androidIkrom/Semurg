@@ -4,7 +4,7 @@ Real open-licence footage is a user-approved exception to the synthetic-only rul
 
 All clips are from Wikimedia Commons. Changes for every clip: cut to the time range below, scaled to 1280 px wide at 25 fps, audio removed, every face blurred (YuNet face boxes expanded 30 %, plus the head region of every detected person), re-encoded as H.264 (CRF 28). The camera id, district and time in index.json are synthetic and conditional; the real places are listed here.
 
-Licence of the published files: every source is CC BY-SA, so each derived clip and its thumbnails (cut, scaled, faces blurred) are released under the same CC BY-SA version as their source, with the attribution below (author, title, link). Semurg's code is not covered by this.
+Licence of the published files: every source is CC BY-SA, so each derived clip and its thumbnails (cut, scaled, faces blurred) are released under the same CC BY-SA version as their source, with the attribution below (author, title, link). Semurğ's code is not covered by this.
 
 | clip | title | author | licence | source | cut |
 | --- | --- | --- | --- | --- | --- |

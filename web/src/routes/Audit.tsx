@@ -5,10 +5,11 @@ import { useQuery } from '../data/hooks'
 import { formatDateTime } from '../lib/format'
 import { objectRoute, typeOfId } from '../lib/routes'
 import { isRole } from '../state/roles'
-import { useSession, type AuditAction, type SessionAuditEntry } from '../state/store'
+import type { AuditEntry } from '../types/contract'
+import { useSession } from '../state/store'
 import { Empty, ErrorState, Loading, PageHeader } from '../components/States'
 
-const ACTIONS = Object.keys(uz.audit.actions) as AuditAction[]
+const ACTIONS = Object.keys(uz.audit.actions) as AuditEntry['action'][]
 const OBJECT_TYPES = new Set(Object.keys(uz.types))
 
 function Target({ target }: { target: string }) {
@@ -32,7 +33,7 @@ export function Audit() {
   const [action, setAction] = useState('')
 
   const localIds = useMemo(() => new Set(local.map((e) => e.id)), [local])
-  const all = useMemo(() => ([...local, ...(seed.data ?? [])] as SessionAuditEntry[]).sort((a, b) => b.at.localeCompare(a.at)), [local, seed.data])
+  const all = useMemo(() => [...local, ...(seed.data ?? [])].sort((a, b) => b.at.localeCompare(a.at)), [local, seed.data])
   const users = useMemo(() => [...new Set(all.map((e) => e.user))].sort(), [all])
   const rows = all.filter((e) => (!user || e.user === user) && (!action || e.action === action))
 

@@ -4,13 +4,9 @@ import { useSyncExternalStore } from 'react'
 import type { AuditEntry } from '../types/contract'
 import { DEMO_USER, isRole, type RoleId } from './roles'
 
-/** Audit actions this browser writes: the contract's, plus a face search on video tracks. */
-export type AuditAction = AuditEntry['action'] | 'face_search'
-export type SessionAuditEntry = Omit<AuditEntry, 'action'> & { action: AuditAction }
-
 export interface SessionState {
   role: RoleId | null
-  audit: SessionAuditEntry[]
+  audit: AuditEntry[]
   ackedAlerts: string[]
   graph: string[]
   merges: { id: string; caseIds: string[]; at: string }[]
@@ -80,10 +76,10 @@ function nowIso(): string {
   return d.toISOString().replace(/\.\d{3}Z$/, '+05:00')
 }
 
-export function writeAudit(action: AuditAction, target: string, purpose?: string): SessionAuditEntry {
+export function writeAudit(action: AuditEntry['action'], target: string, purpose?: string): AuditEntry {
   const role = state.role ?? 'tergovchi'
   seq += 1
-  const entry: SessionAuditEntry = {
+  const entry: AuditEntry = {
     id: `local:${Date.now().toString(36)}${seq}`,
     at: nowIso(),
     user: DEMO_USER[role],

@@ -240,7 +240,7 @@ export interface EntityResolutionStats {
 
 export interface AuditEntry {
   id: string; at: Iso; user: string; role: string;
-  action: "search" | "view" | "unmask" | "export" | "merge_cases" | "ack_alert";
+  action: "search" | "view" | "unmask" | "export" | "merge_cases" | "ack_alert" | "face_search";
   target: string; purpose?: string;
 }
 

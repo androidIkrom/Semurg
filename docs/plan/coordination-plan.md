@@ -23,7 +23,7 @@ Shared-file owners: `contracts/contract.ts` and `contracts/normalize_cases.json`
 
 - Contract: `contracts/contract.ts` (bundle layout in its header, shapes, API list).
 - Build command, frozen: `python -m semurg.export --out <dir> [--scale full|small] [--seed 2026]`, run from `platform/` after `pip install -e .`.
-  `--scale small` (~5,000 persons) must finish in under 30 s for S2's development loop; `--scale full` must finish in under 4 minutes in CI.
+  `--scale small` (~5,000 persons) must finish in under 30 s for S2's development loop; `--scale full` must finish in under 10 minutes and 2.5 GB RAM in CI.
 - S2 gets data before S1 merges by running S1's exporter from S1's worktree into its own folder:
   `cd D:\projects\semurg\s1-platform\platform; python -m semurg.export --out D:\projects\semurg\s2-web\web\public\data --scale small`
   Until checkpoint 1, S2 works on its own fixtures in `web/src/fixtures/` that follow the contract.
@@ -70,7 +70,7 @@ After submission (2026-12-23..25): live backend mode, LLM assistant, Postgres, m
 
 | risk | mitigation |
 | --- | --- |
-| Full bundle too large for Pages or the browser | sharded files; initial load only manifest, admin, geo, dashboard stats; budget: initial download at most 3 MB, total bundle at most 300 MB |
+| Full bundle too large for Pages or the browser | sharded files; initial load only manifest, admin, geo, dashboard stats; budget: initial download at most 3 MB, big files gzipped (`.json.gz`), compressed bundle at most 250 MB |
 | District boundaries for Uzbekistan | S1 uses geoBoundaries UZB ADM2 (OCHA ROCCA 2020, CC BY 3.0 IGO, attribution "Boundaries: geoBoundaries (OCHA ROCCA), CC BY 3.0 IGO"); regions merged from districts; newer districts missing in 2020 (e.g. Yangihayot); if a district has no polygon, it gets a point |
 | Merge conflict between streams | disjoint folders; only the coordinator touches contracts and root files |
 | Deadline | at 19:00 whatever is green ships; screens not done get hidden, not shown broken |

@@ -11,6 +11,10 @@ import { Pending } from './routes/Pending'
 import { Cases } from './routes/Cases'
 import { CaseDetail } from './routes/CaseDetail'
 import { Loading } from './components/States'
+import { Timeline } from './routes/Timeline'
+import { Alerts } from './routes/Alerts'
+import { Integration } from './routes/Integration'
+import { Audit } from './routes/Audit'
 
 const Graph = lazy(() => import('./routes/Graph').then((m) => ({ default: m.Graph })))
 
@@ -39,13 +43,13 @@ export function AppRoutes() {
         <Route path="obyekt/:type/:id" element={<ObjectCard />} />
         <Route path="graf" element={page(<Graph />)} />
         <Route path="xarita" element={<Pending title={uz.nav.map} />} />
-        <Route path="vaqt/:type/:id" element={<Pending title="Vaqt çiziği" />} />
-        <Route path="ogohlantirishlar" element={<Pending title={uz.nav.alerts} />} />
+        <Route path="vaqt/:type/:id" element={<Timeline />} />
+        <Route path="ogohlantirishlar" element={<Alerts />} />
         <Route path="prognoz" element={<Pending title={uz.nav.forecast} />} />
         <Route path="ishlar" element={<Cases />} />
         <Route path="ishlar/:id" element={<CaseDetail />} />
-        <Route path="integratsiya" element={<Pending title={uz.nav.integration} />} />
-        <Route path="audit" element={<Pending title={uz.nav.audit} />} />
+        <Route path="integratsiya" element={<Integration />} />
+        <Route path="audit" element={<Audit />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

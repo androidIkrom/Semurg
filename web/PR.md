@@ -1,4 +1,4 @@
-# S2: Semurg web app
+# S2: Semurğ web app
 
 Branch `ikrom/s2-web`. The whole web client (`web/`) and the Pages workflow (`.github/workflows/pages.yml`).
 

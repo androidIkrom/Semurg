@@ -4,7 +4,7 @@ import type { RoleId } from '../state/roles'
 
 export const uz = {
   app: {
-    name: 'Semurg',
+    name: 'Semurğ',
     tagline: 'Jamoat xavfsizligi maʼlumotlari platformasi',
     banner: 'SINTETIK MAʼLUMOT: real şaxslarga aloqasi yöq',
     bannerVideo: 'SINTETIK MAʼLUMOT: real şaxslarga aloqasi yöq · Videolar: oçiq litsenziyali köça yozuvlari, yuzlar xiralaştirilgan',
@@ -203,7 +203,7 @@ export const uz = {
     participants: 'Iştirokçilar',
     objectCard: 'Obyekt kartasi',
     suggestions: 'Boğliq işlar',
-    suggestionsLead: 'Semurg bu işni boşqa işlar bilan umumiy obyektlar orqali boğladi. Dalilni tekşirib, bitta tergovga birlaştiriş mumkin.',
+    suggestionsLead: 'Semurğ bu işni boşqa işlar bilan umumiy obyektlar orqali boğladi. Dalilni tekşirib, bitta tergovga birlaştiriş mumkin.',
     suggestionsNone: 'Bu iş uçun boğliq iş topilmadi.',
     via: 'Dalil',
     select: (n: string) => `${n} sonli işni tanlaş`,
@@ -329,7 +329,7 @@ export const uz = {
     decree: 'Prezident farmoni PF-241 (06.11.2026): kriminogen maʼlumotlarning yagona platformasi.',
     decreeSteps: ['2027 · Olmazorda sinov', '2028 · butun respublika'],
     solutionTitle: 'Yeçim: töqqiz baza, bitta ekran',
-    solutionLead: 'Semurg idoralar bazalarini bitta ontologiyaga boğlaydi: şaxs, telefon, avtomobil, karta, iş va voqea bir-biriga ulangan obyektlar böladi.',
+    solutionLead: 'Semurğ idoralar bazalarini bitta ontologiyaga boğlaydi: şaxs, telefon, avtomobil, karta, iş va voqea bir-biriga ulangan obyektlar böladi.',
     verbs: [
       { title: 'Topadi', text: 'Bitta qidiruv barça bazalar böyiça: lotin, kirill, eski va yangi alifbo.', image: 'topadi', alt: 'Yagona qidiruv: «Шерзод» kirillda yozilganda lotindagi Şerzodlar topiladi' },
       { title: 'Boğlaydi', text: 'Işlarni umumiy telefon, karta va avtomobil orqali boğlaydi; graf va eng qisqa yöl.', image: 'boglaydi', alt: 'Boğlanişlar grafi: ikki şaxs orasidagi eng qisqa yöl oltin rangda' },
@@ -359,9 +359,9 @@ export const uz = {
       route: '/video-qidiruv?track=trk-clip06-11',
       frameAlt: 'Çilonzor kamerasi kadri: odamlar ramkalarda, yuzlar xiralaştirilgan; Kuzatuv #240 oltin ramkada',
     },
-    videoTitle: 'Ikki daqiqada Semurg',
+    videoTitle: 'Ikki daqiqada Semurğ',
     videoLead: 'Tergovçi qidiruvdan boşlab guruhni topadi, rahbar qizil mahallani köradi.',
-    videoLabel: 'Semurg demo videosi, 1 daqiqa 54 soniya',
+    videoLabel: 'Semurğ demo videosi, 1 daqiqa 54 soniya',
     securityTitle: 'Xavfsizlik va işonç',
     security: [
       'Maxfiy maydon faqat asos körsatilganda oçiladi.',
@@ -375,7 +375,7 @@ export const uz = {
     numbersLead: 'Sintetik demo töplamidan, sahifa oçilganda hisoblanadi.',
     numPersons: 'şaxs obyekti',
     numPersonsNote:
-      'Şaxs obyektlari: aholi reyestridagi şaxslar va aniqlanmagan abonent yozuvlari. Adaşlar va bir xil tuğilgan yil uçraganda Semurg majburan birlaştirmaydi, tahlilçiga belgilaydi.',
+      'Şaxs obyektlari: aholi reyestridagi şaxslar va aniqlanmagan abonent yozuvlari. Adaşlar va bir xil tuğilgan yil uçraganda Semurğ majburan birlaştirmaydi, tahlilçiga belgilaydi.',
     numObjects: 'obyekt',
     numLinks: 'boğlaniş',
     numEvents: 'hodisa',

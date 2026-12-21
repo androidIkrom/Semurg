@@ -93,6 +93,24 @@ export function matchScore(hit: SearchHit, query: string): number {
   return score + Math.min(hit.score ?? 0, 10)
 }
 
+/** A person record that entity resolution could not tie to the population register ("person:U<source>-<record>"). */
+export const isUnresolved = (h: SearchHit) => h.type === 'person' && h.id.startsWith('person:U')
+
+/**
+ * Order hits of equal match quality: register-resolved before unresolved records, then more source
+ * systems, then name, then id. The index carries no link counts, so links do not take part.
+ */
+export function compareHits(a: { h: SearchHit; s: number }, b: { h: SearchHit; s: number }): number {
+  return (
+    b.s - a.s ||
+    Number(isUnresolved(a.h)) - Number(isUnresolved(b.h)) ||
+    b.h.sources.length - a.h.sources.length ||
+    a.h.label.localeCompare(b.h.label) ||
+    // Last, the id in code-unit order: pinned scenario ids (person:000…) come before random PINFLs.
+    (a.h.id < b.h.id ? -1 : a.h.id > b.h.id ? 1 : 0)
+  )
+}
+
 /** Shared implementation over a JSON file reader with the bundle layout from the contract. */
 abstract class BundleClient implements DataClient {
   abstract readonly mode: DataMode
@@ -192,7 +210,7 @@ abstract class BundleClient implements DataClient {
       if (s > 0) scored.push({ h, s })
     }
     return scored
-      .sort((a, b) => b.s - a.s || a.h.label.localeCompare(b.h.label))
+      .sort(compareHits)
       .slice(0, options.limit ?? 200)
       .map((x) => x.h)
   }

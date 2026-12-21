@@ -2,12 +2,17 @@ import { useMemo, useState } from 'react'
 import type { Alert } from '../types/contract'
 import { uz } from '../i18n/uz'
 import { useQuery } from '../data/hooks'
+import { Link } from 'react-router-dom'
 import { formatDateTime } from '../lib/format'
+import { typeOfId } from '../lib/routes'
 import { ackAlert, useSession } from '../state/store'
 import { ObjectChips } from '../components/ObjectChips'
 import { Empty, ErrorState, Loading, PageHeader } from '../components/States'
 
 const SEV_COLOR = { high: 'var(--color-risk-red)', medium: 'var(--color-risk-yellow)', low: 'var(--color-dim)' } as const
+/** The watched object of a camera alert (not the camera itself). */
+const mapTarget = (a: Alert) => a.objectIds.find((id) => typeOfId(id) !== 'camera')
+
 const SEV_ORDER = { high: 0, medium: 1, low: 2 } as const
 
 export function Alerts() {
@@ -87,6 +92,11 @@ export function Alerts() {
                         <div className="flex flex-wrap items-center gap-2 text-sm">
                           <span className="text-faint">{uz.alerts.evidence}:</span>
                           <ObjectChips ids={a.objectIds} />
+                          {a.kind === 'watchlist_camera' && mapTarget(a) && (
+                            <Link className="text-gold underline underline-offset-4" to={`/xarita?object=${encodeURIComponent(mapTarget(a)!)}`}>
+                              {uz.map.showOnMap}
+                            </Link>
+                          )}
                         </div>
                       </div>
                       {done ? (

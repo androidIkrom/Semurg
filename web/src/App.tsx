@@ -1,13 +1,11 @@
 import { lazy, Suspense, type ReactNode } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { uz } from './i18n/uz'
 import { useSession } from './state/store'
 import { Shell } from './components/Shell'
 import { Login } from './routes/Login'
 import { Dashboard } from './routes/Dashboard'
 import { Search } from './routes/Search'
 import { ObjectCard } from './routes/ObjectCard'
-import { Pending } from './routes/Pending'
 import { Cases } from './routes/Cases'
 import { CaseDetail } from './routes/CaseDetail'
 import { Loading } from './components/States'
@@ -17,6 +15,7 @@ import { Integration } from './routes/Integration'
 import { Audit } from './routes/Audit'
 
 const Graph = lazy(() => import('./routes/Graph').then((m) => ({ default: m.Graph })))
+const MapView = lazy(() => import('./routes/MapView').then((m) => ({ default: m.MapView })))
 const Forecast = lazy(() => import('./routes/Forecast').then((m) => ({ default: m.Forecast })))
 
 const page = (el: ReactNode) => <Suspense fallback={<Loading />}>{el}</Suspense>
@@ -43,7 +42,7 @@ export function AppRoutes() {
         <Route path="qidiruv" element={<Search />} />
         <Route path="obyekt/:type/:id" element={<ObjectCard />} />
         <Route path="graf" element={page(<Graph />)} />
-        <Route path="xarita" element={<Pending title={uz.nav.map} />} />
+        <Route path="xarita" element={page(<MapView />)} />
         <Route path="vaqt/:type/:id" element={<Timeline />} />
         <Route path="ogohlantirishlar" element={<Alerts />} />
         <Route path="prognoz" element={page(<Forecast />)} />

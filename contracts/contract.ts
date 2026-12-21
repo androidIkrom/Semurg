@@ -120,6 +120,9 @@ export interface Link {
   id: string;
   from: string; to: string;  // object ids
   type: LinkType;
+  dir: "out" | "in";        // "out": `from` is the subject of `type` (person owns vehicle).
+                             // "in": reversed copy stored under the other end (vehicle <- owns <- person);
+                             // its id = original id + ":r". UI labels by (type, dir): owns/out "egalik qiladi", owns/in "egasi".
   toType: ObjectType;        // type of `to`, for UI grouping without loading it
   toLabel: string;
   weight: number;            // count or strength

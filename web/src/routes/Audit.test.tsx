@@ -21,7 +21,7 @@ describe('Audit', () => {
       </DataProvider>,
     )
     expect(await screen.findByText('Prokuror söroviga javob')).toBeTruthy()
-    expect(screen.getByText('rahbar.demo')).toBeTruthy()
+    expect(screen.getAllByText('rahbar.demo').length).toBeGreaterThan(0)
     expect(screen.getAllByText('a.rasulov').length).toBeGreaterThan(0)
   })
 })

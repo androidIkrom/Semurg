@@ -200,7 +200,7 @@ def stage25d(img, to, s, T):
     out.paste((4, 7, 14), (0, 0, OW, OH), sh)
     out.paste(warped, (0, 0), warped)
     edge = Image.new("RGBA", (OW, OH), (0, 0, 0, 0))
-    ImageDraw.Draw(edge).line(dst + [dst[0]], fill=(227, 179, 65, int(90 * min(1, depth * 2))), width=2)
+    ImageDraw.Draw(edge).line(dst + [dst[0]], fill=(47, 155, 255, int(90 * min(1, depth * 2))), width=2)
     return Image.alpha_composite(out.convert("RGBA"), edge).convert("RGB")
 
 CALL_IMG = {}

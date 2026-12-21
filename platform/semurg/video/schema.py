@@ -1,8 +1,10 @@
-"""Shapes of web/public/video/index.json and faces.json, and the int8 embedding codec the browser decodes."""
+"""Shapes of web/public/video/index.json and faces.json, and the offline face-similarity helpers.
+
+Face embeddings are biometric data of real passers-by: they are computed offline, used only to score track pairs,
+and never written to the repo or the published output. faces.json carries only the precomputed similarity.
+"""
 
 from __future__ import annotations
-
-import base64
 
 import numpy as np
 
@@ -15,17 +17,28 @@ NOTE = ("Haqiqiy köça videolari (litsenziyasi SOURCES.md da); yuzlar xiralaşt
         "(sintetik). Kuzatuvlar anonim, hec bir şaxs, iş yoki gumonlanuvçiga boğlanmagan.")
 
 
-def encode(vec) -> str:
-    """L2-normalise, scale by 127, round to int8, base64."""
+FACE_MODEL, METRIC, TOP_K = "SFace 2021dec", "cosine", 10
+
+
+def normalise(vec) -> np.ndarray:
     v = np.asarray(vec, dtype=np.float64)
-    v = v / (np.linalg.norm(v) or 1.0)
-    return base64.b64encode(np.clip(np.round(v * 127), -127, 127).astype(np.int8).tobytes()).decode("ascii")
+    return v / (np.linalg.norm(v) or 1.0)
 
 
-def decode(s: str) -> np.ndarray:
-    return np.frombuffer(base64.b64decode(s), dtype=np.int8).astype(np.float64) / 127.0
+def cosine(a, b) -> float:
+    return float(normalise(a) @ normalise(b))
 
 
-def cosine(a: str, b: str) -> float:
-    x, y = decode(a), decode(b)
-    return float(x @ y / (np.linalg.norm(x) * np.linalg.norm(y)))
+def similar_items(embs: dict[str, np.ndarray], threshold: float, top_k: int = TOP_K) -> list[dict]:
+    """[{trackId, similar: [{trackId, score}]}] for every face track: its top_k most similar other face tracks with a
+    score at or above the threshold, score rounded to 2 decimals. Only these scores are published."""
+    ids = sorted(embs)
+    if not ids:
+        return []
+    m = np.stack([normalise(embs[i]) for i in ids])
+    sim = m @ m.T
+    out = []
+    for a, tid in enumerate(ids):
+        order = [b for b in np.argsort(-sim[a], kind="stable") if b != a and sim[a, b] >= threshold][:top_k]
+        out.append({"trackId": tid, "similar": [{"trackId": ids[b], "score": round(float(sim[a, b]), 2)} for b in order]})
+    return out

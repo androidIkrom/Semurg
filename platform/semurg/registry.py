@@ -110,7 +110,7 @@ def alerts(w, onto, risks, cases, cam_name) -> list[dict]:
     # B: complaints mentioning numbers already seen in earlier complaints
     first_seen: dict[str, int] = {}
     hits = []
-    comp = sorted((o for o in onto.objects.values() if o["type"] == "complaint"), key=lambda o: (o["props"]["at"]["value"], o["id"]))
+    comp = sorted((o for o in onto.objects.values() if o["type"] == "complaint"), key=lambda o: (o["props"]["at"][0], o["id"]))
     mentions: dict[str, list[str]] = {}
     for (a, b, t) in onto.links:
         if t == "mentioned_in" and b.startswith("complaint:"):
@@ -125,7 +125,7 @@ def alerts(w, onto, risks, cases, cam_name) -> list[dict]:
     b_hits = [h for h in hits if h[0]["id"] in ids.B_COMPLAINTS]
     other_hits = [h for h in hits if h[0]["id"] not in ids.B_COMPLAINTS][-10:]
     for k, (o, rep) in enumerate(b_hits[-1:] + other_hits):
-        at = o["props"]["at"]["provenance"][0][3] or o["props"]["at"]["value"]
+        at = o["props"]["at"][2][0][3] or o["props"]["at"][0]
         label = ", ".join(mask_phone(x.split(":", 1)[1]) if x.startswith("phone:") else onto.objects[x]["label"] for x in rep)
         out.append({"id": "alert:B1" if k == 0 and b_hits else f"alert:M{k:03d}", "at": at,
                     "kind": "new_complaint_match", "severity": "high" if k == 0 and b_hits else "low",

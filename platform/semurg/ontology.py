@@ -50,6 +50,15 @@ def prov(source: str, record_id: str, field: str | None = None, raw: str | None 
     return (source, record_id, field or None, None if raw is None else str(raw), seen or None)
 
 
+def prop_dict(key: str, cur: list) -> dict:
+    d = {"key": key, "label": LABELS.get(key, key), "value": cur[0]}
+    if cur[1] is not None:
+        d["sensitive"] = True
+        d["rawValue"] = cur[1]
+    d["provenance"] = [prov_dict(t) for t in cur[2]]
+    return d
+
+
 def prov_dict(t: tuple) -> dict:
     d = {"source": t[0], "recordId": t[1]}
     if t[2]:
@@ -109,18 +118,14 @@ class Ontology:
     def prop(self, oid: str, key: str, value, p: dict, sensitive: bool = False, display: str | None = None) -> None:
         o = self.objects[oid]
         o["sources"] |= SOURCE_BIT[p[0]]
-        cur = o["props"].get(key)
+        cur = o["props"].get(key)  # [display value, raw value when sensitive, provenance tuples]
         if cur is None:
-            cur = {"key": key, "label": LABELS.get(key, key), "value": display if display is not None else str(value),
-                   "provenance": []}
-            if sensitive:
-                cur["sensitive"] = True
-                cur["rawValue"] = str(value)
+            cur = [display if display is not None else str(value), str(value) if sensitive else None, []]
             o["props"][key] = cur
-        if len(cur["provenance"]) < MAX_PROV:
-            if p[3] is not None and (sensitive or p[3] == cur["value"]):
+        if len(cur[2]) < MAX_PROV:
+            if p[3] is not None and (cur[1] is not None or p[3] == cur[0]):
                 p = (p[0], p[1], p[2], None, p[4])
-            cur["provenance"].append(p)
+            cur[2].append(p)
 
     # ---- links ----
     def link(self, a: str, b: str, ltype: str, p: dict, at: str | None = None, weight: float = 1.0) -> None:

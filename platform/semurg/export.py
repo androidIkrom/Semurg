@@ -18,7 +18,7 @@ from pathlib import Path
 from . import admin, forecast, graph, registry, risk, stats, world
 from .activity import CRIME_LABEL, CRIME_TYPES
 from .normalize import index_term, key_of_term
-from .ontology import prov_dict, source_list
+from .ontology import prop_dict, prov_dict, source_list
 from .resolve import Resolver, source_info
 from .shard import shard_of
 
@@ -52,8 +52,7 @@ def object_out(o: dict) -> dict:
     out = {"id": o["id"], "type": o["type"], "label": o["label"]}
     if o.get("subtitle"):
         out["subtitle"] = o["subtitle"]
-    out["properties"] = [{**{k: v for k, v in p.items() if k != "provenance"},
-                          "provenance": [prov_dict(t) for t in p["provenance"]]} for p in o["props"].values()]
+    out["properties"] = [prop_dict(k, cur) for k, cur in o["props"].items()]
     out["sources"] = source_list(o["sources"])
     seen, merged = set(), []
     for k in o["mergedFrom"]:
@@ -111,13 +110,13 @@ def search_terms(o: dict) -> list[str]:
         vals = [label, " ".join(reversed(parts)), *parts]
         for k in ("pinfl", "passport"):
             if k in p:
-                vals.append(p[k].get("rawValue", p[k]["value"]))
+                vals.append(p[k][1] or p[k][0])
     elif t in ("phone", "card"):
-        vals = [p["number"]["rawValue"]]
+        vals = [p["number"][1]]
     elif t == "vehicle":
         vals = [o["label"]]
     elif t in ("case", "complaint"):
-        vals = [p["number"]["value"]]
+        vals = [p["number"][0]]
     elif t in ("mahalla", "organization", "camera"):
         vals = [o["label"], *o["label"].split()]
     terms, seen = [], set()
@@ -183,6 +182,7 @@ def run(out: Path, scale: str, seed: int) -> dict:
     res.extra_interest = {x["objectId"] for x in registry.watchlist(w)}
     onto = res.run()
     linked = graph.link_cases(res)
+    res.cam_passes = None
     res.finish()
     agg = stats.build(w)
     fc = forecast.run(agg, FORECAST_MONTHS)

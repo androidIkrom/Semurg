@@ -208,7 +208,7 @@ export function VideoShowcase({ onHow }: { onHow: (e: React.MouseEvent) => void 
                   return (
                     <div
                       key={t.id}
-                      className={`absolute ${sel ? 'border-2 border-gold shadow-[0_0_0_1px_rgba(0,0,0,.55),0_0_24px_rgba(232,176,75,.35)]' : 'border border-white/45'}`}
+                      className={`absolute ${sel ? 'border-2 border-gold shadow-[0_0_0_1px_rgba(0,0,0,.55),0_0_24px_rgba(47,155,255,.35)]' : 'border border-white/45'}`}
                       style={{ left: `${b[0] * 100}%`, top: `${b[1] * 100}%`, width: `${b[2] * 100}%`, height: `${b[3] * 100}%` }}
                     >
                       {sel && (

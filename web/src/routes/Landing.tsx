@@ -7,17 +7,16 @@ import { ATTRIBUTION, GITHUB_URL, TEAM_NAME } from '../lib/project'
 import { useSession } from '../state/store'
 import { SyntheticBanner } from '../components/Shell'
 import { VideoShowcase } from '../components/VideoShowcase'
+import { Phoenix } from '../components/Phoenix'
 
 const L = uz.landing
 const MEDIA = `${import.meta.env.BASE_URL}media/`
 
-/** The brand's four-point star. */
-function Star({ size = 28, className = '' }: { size?: number; className?: string }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <path d="M16 1c1.2 8.3 6.7 13.8 15 15-8.3 1.2-13.8 6.7-15 15C14.8 22.7 9.3 17.2 1 16 9.3 14.8 14.8 9.3 16 1z" fill="currentColor" />
-    </svg>
-  )
+const BRAND = `${import.meta.env.BASE_URL}brand/`
+
+/** A small blue dot: the list marker of the New Era look. */
+function Dot({ className = '' }: { className?: string }) {
+  return <span className={`inline-block size-2 shrink-0 rounded-full bg-gold shadow-[0_0_8px_rgb(47_155_255/0.7)] ${className}`} aria-hidden="true" />
 }
 
 // Threads between scattered points: the link graph, quietly, behind the hero.
@@ -50,7 +49,9 @@ function TopBar({ cta }: { cta: { to: string; label: string } }) {
     <header className="sticky top-0 z-30 border-b border-line-soft bg-ink/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3">
         <Link to="/" className="flex items-center gap-2 text-text no-underline">
-          <Star size={22} className="text-gold" />
+          <span className="brand-tile">
+            <img src={`${BRAND}phoenix-mark-128.png`} alt="" width={28} height={28} />
+          </span>
           <span className="font-cond text-[20px] font-semibold">{uz.app.name}</span>
         </Link>
         <nav aria-label={uz.app.name} className="hidden flex-1 gap-5 text-sm md:flex">
@@ -158,15 +159,16 @@ export function Landing() {
           {/* 1. Hero */}
           <section className="relative overflow-hidden border-b border-line-soft">
             <Threads />
-            <div className="relative mx-auto max-w-6xl px-5 pt-16 pb-20 md:pt-24 md:pb-28">
+            <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 pt-10 pb-16 md:grid-cols-[minmax(0,1fr)_minmax(0,520px)] md:pt-20 md:pb-24">
+              <Phoenix className="mx-auto w-[260px] md:order-2 md:w-[520px]" />
+              <div className="min-w-0">
               <p className="m-0">
                 <span className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-gold/10 px-3 py-1 text-[14px] font-medium text-gold">
-                  <Star size={12} />
+                  <Dot />
                   {L.heroPill}
                 </span>
               </p>
               <h1 className="mt-6 flex items-center gap-4 font-cond text-[64px] leading-none font-semibold tracking-tight md:text-[104px]">
-                <Star size={64} className="hidden shrink-0 text-gold sm:block md:h-[88px] md:w-[88px]" />
                 {uz.app.name}
               </h1>
               <p className="mt-5 max-w-2xl text-[20px] leading-snug text-text md:text-[26px]">{L.heroSub}</p>
@@ -177,6 +179,7 @@ export function Landing() {
                 <a href="#video" onClick={(e) => jump(e, 'video')} className="btn px-5 py-2.5 text-[16px] no-underline">
                   {L.ctaVideo}
                 </a>
+              </div>
               </div>
             </div>
           </section>
@@ -200,7 +203,6 @@ export function Landing() {
           {/* 3. Decree band */}
           <section aria-label="PF-241" className="bg-gold text-ink">
             <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 md:flex-row md:items-center md:gap-10 md:py-12">
-              <Star size={40} className="hidden shrink-0 md:block" />
               <p className="m-0 flex-1 font-cond text-[24px] leading-snug font-semibold md:text-[28px]">{L.decree}</p>
               <ol className="m-0 flex list-none flex-wrap gap-2 p-0 md:flex-col">
                 {L.decreeSteps.map((s) => (
@@ -253,7 +255,7 @@ export function Landing() {
             <ul className="m-0 grid list-none gap-x-10 gap-y-5 p-0 md:grid-cols-2">
               {L.security.map((t) => (
                 <li key={t} className="flex gap-3 text-[17px]">
-                  <Star size={14} className="mt-1.5 shrink-0 text-gold" />
+                  <Dot className="mt-2.5" />
                   {t}
                 </li>
               ))}
@@ -284,7 +286,7 @@ export function Landing() {
           <div className="mx-auto grid max-w-6xl gap-6 px-5 py-10 text-sm md:grid-cols-[1fr_auto]">
             <div className="space-y-2">
               <p className="m-0 flex items-center gap-2 font-medium text-text">
-                <Star size={16} className="text-gold" />
+                <img src={`${BRAND}logo-32.png`} alt="" width={24} height={24} className="size-6" />
                 {L.footerEvent}
               </p>
               <p className="m-0 text-dim">

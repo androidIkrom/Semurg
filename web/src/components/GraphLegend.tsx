@@ -15,7 +15,7 @@ const SHAPES: Record<ObjectType, string> = {
   camera: 'M8 1.5l6.5 4.7-2.5 7.8H4l-2.5-7.8Z',
   organization: 'M5.3 1.5h5.4l3.8 3.8v5.4l-3.8 3.8H5.3l-3.8-3.8V5.3Z',
 }
-const COMMUNITY = ['#5aa9e6', '#f28c38', '#a08bf0', '#3fb68b', '#ef5a5f', '#3fc1c9']
+const COMMUNITY = ['#b9c8e6', '#f28c38', '#a08bf0', '#3fb68b', '#ef5a5f', '#3fc1c9']
 
 export function GraphLegend({ types, communities, path }: { types: ObjectType[]; communities: number; path: boolean }) {
   if (types.length === 0) return null
@@ -25,7 +25,7 @@ export function GraphLegend({ types, communities, path }: { types: ObjectType[];
         {types.map((t) => (
           <li key={t} className="flex items-center gap-1.5">
             <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-              <path d={SHAPES[t] ?? SHAPES.event} fill="#1e364e" stroke="#9fb2c6" strokeWidth="1.2" />
+              <path d={SHAPES[t] ?? SHAPES.event} fill="#102552" stroke="#8fb3e0" strokeWidth="1.2" />
             </svg>
             {uz.types[t]?.one ?? t}
           </li>

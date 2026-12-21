@@ -81,13 +81,13 @@ export function RegionMap({
       <svg viewBox={`-8 -8 ${shapes.W + 16} ${shapes.H + 16}`} className="block h-auto w-full" role="img" aria-label={label}>
         {shapes.list.map((s) => {
           const v = values.get(s.id)
-          const fill = v === undefined ? '#1e364e' : MAP_SCALE[classOf(v, breaks)]!
+          const fill = v === undefined ? '#102552' : MAP_SCALE[classOf(v, breaks)]!
           return (
             <path
               key={s.id}
               d={s.d}
               fill={fill}
-              stroke={hover === s.id ? '#e8eef4' : '#0f1c2b'}
+              stroke={hover === s.id ? '#eaf4ff' : '#030b24'}
               strokeWidth={hover === s.id ? 3 : 1.5}
               className={onPick ? 'cursor-pointer' : undefined}
               onMouseEnter={() => setHover(s.id)}

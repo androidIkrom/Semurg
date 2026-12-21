@@ -13,10 +13,10 @@ export interface ChartSeries {
   forecast?: { month: string; value: number; lo: number; hi: number }[]
 }
 
-const INK = '#0f1c2b'
-const GOLD = '#e8b04b'
-const TEXT = '#9fb2c6'
-const LINE = '#284660'
+const INK = '#030b24'
+const GOLD = '#2f9bff'
+const TEXT = '#8fb3e0'
+const LINE = '#1b3a75'
 
 /** History line plus forecast line with its confidence band (lo..hi as a stacked area). */
 export function ForecastChart({ data, height = 300 }: { data: ChartSeries; height?: number }) {
@@ -54,11 +54,11 @@ export function ForecastChart({ data, height = 300 }: { data: ChartSeries; heigh
         textStyle: { fontFamily: 'Tutuq, IBM Plex Sans, sans-serif', color: TEXT, fontSize: 13 },
         grid: { left: 56, right: 16, top: 36, bottom: 32 },
         legend: { top: 0, left: 0, textStyle: { color: TEXT, fontSize: 13 }, data: [uz.forecast.history, uz.forecast.forecast, uz.forecast.band] },
-        tooltip: { trigger: 'axis', backgroundColor: INK, borderColor: LINE, textStyle: { color: '#e8eef4' }, valueFormatter: (v: unknown) => (typeof v === 'number' ? formatDecimal(v) : '–') },
+        tooltip: { trigger: 'axis', backgroundColor: INK, borderColor: LINE, textStyle: { color: '#eaf4ff' }, valueFormatter: (v: unknown) => (typeof v === 'number' ? formatDecimal(v) : '–') },
         xAxis: { type: 'category', data: months, boundaryGap: false, axisLine: { lineStyle: { color: LINE } }, axisLabel: { color: TEXT, fontSize: 12 } },
-        yAxis: { type: 'value', scale: true, splitLine: { lineStyle: { color: '#1e364e' } }, axisLabel: { color: TEXT, fontSize: 12, formatter: (v: number) => formatNumber(v) } },
+        yAxis: { type: 'value', scale: true, splitLine: { lineStyle: { color: '#102552' } }, axisLabel: { color: TEXT, fontSize: 12, formatter: (v: number) => formatNumber(v) } },
         series: [
-          { name: uz.forecast.history, type: 'line', data: [...data.history.map((p) => p.value), ...pad(fc.length)], symbol: 'none', lineStyle: { color: '#e8eef4', width: 2 }, itemStyle: { color: '#e8eef4' } },
+          { name: uz.forecast.history, type: 'line', data: [...data.history.map((p) => p.value), ...pad(fc.length)], symbol: 'none', lineStyle: { color: '#eaf4ff', width: 2 }, itemStyle: { color: '#eaf4ff' } },
           { name: 'lo', type: 'line', data: lo, stack: 'band', symbol: 'none', lineStyle: { opacity: 0 }, tooltip: { show: false } },
           { name: uz.forecast.band, type: 'line', data: span, stack: 'band', symbol: 'none', lineStyle: { opacity: 0 }, areaStyle: { color: GOLD, opacity: 0.22 }, itemStyle: { color: GOLD }, tooltip: { show: false } },
           {

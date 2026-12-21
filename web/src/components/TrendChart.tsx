@@ -18,16 +18,16 @@ export function TrendChart({ points, label }: { points: { month: string; value: 
   const peak = points.reduce((a, p, i) => (p.value > a.v ? { v: p.value, i } : a), { v: -Infinity, i: 0 })
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={label}>
-      <path d={area} fill="#e8b04b" opacity="0.14" />
-      <path d={line} fill="none" stroke="#e8b04b" strokeWidth="2.5" strokeLinejoin="round" />
-      <circle cx={x(points.length - 1)} cy={y(last.value)} r="4.5" fill="#e8b04b" stroke="#0f1c2b" strokeWidth="2" />
-      <text x={x(peak.i)} y={y(peak.v) - 5} textAnchor="middle" fontSize="13" fill="#9fb2c6">
+      <path d={area} fill="#2f9bff" opacity="0.14" />
+      <path d={line} fill="none" stroke="#2f9bff" strokeWidth="2.5" strokeLinejoin="round" />
+      <circle cx={x(points.length - 1)} cy={y(last.value)} r="4.5" fill="#2f9bff" stroke="#030b24" strokeWidth="2" />
+      <text x={x(peak.i)} y={y(peak.v) - 5} textAnchor="middle" fontSize="13" fill="#8fb3e0">
         {formatNumber(peak.v)}
       </text>
-      <text x={pad.l} y={H - 6} fontSize="13" fill="#9fb2c6">
+      <text x={pad.l} y={H - 6} fontSize="13" fill="#8fb3e0">
         {points[0]!.month}
       </text>
-      <text x={W - pad.r} y={H - 6} fontSize="13" fill="#9fb2c6" textAnchor="end">
+      <text x={W - pad.r} y={H - 6} fontSize="13" fill="#8fb3e0" textAnchor="end">
         {last.month}
       </text>
     </svg>

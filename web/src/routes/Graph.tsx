@@ -14,7 +14,7 @@ import { TYPE_PATHS } from '../components/typePaths'
 import { PageHeader } from '../components/States'
 
 const EXPAND_LIMIT = 60
-const COMMUNITY = ['#5aa9e6', '#f28c38', '#a08bf0', '#3fb68b', '#ef5a5f', '#3fc1c9', '#d38bc4', '#a9bd73']
+const COMMUNITY = ['#b9c8e6', '#f28c38', '#a08bf0', '#3fb68b', '#ef5a5f', '#3fc1c9', '#d38bc4', '#a9bd73']
 const SHAPE: Record<ObjectType, cytoscape.Css.NodeShape> = {
   person: 'ellipse',
   vehicle: 'round-rectangle',
@@ -40,7 +40,7 @@ function fitNodes(c: Core) {
 
 function iconUri(type: ObjectType): string {
   const d = TYPE_PATHS[type] ?? TYPE_PATHS.event
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64"><path d="${d}" fill="none" stroke="#e8eef4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64"><path d="${d}" fill="none" stroke="#eaf4ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
 }
 
@@ -51,14 +51,14 @@ const STYLE: cytoscape.StylesheetJson = [
       width: 46,
       height: 46,
       shape: (n: cytoscape.NodeSingular) => SHAPE[n.data('type') as ObjectType] ?? 'ellipse',
-      'background-color': (n: cytoscape.NodeSingular) => n.data('color') ?? '#1e364e',
+      'background-color': (n: cytoscape.NodeSingular) => n.data('color') ?? '#102552',
       'background-image': (n: cytoscape.NodeSingular) => iconUri(n.data('type') as ObjectType),
       'background-width': '58%',
       'background-height': '58%',
       'border-width': 1.5,
-      'border-color': '#4a6a88',
+      'border-color': '#2c4f8f',
       label: 'data(label)',
-      color: '#e8eef4',
+      color: '#eaf4ff',
       'font-family': 'Tutuq, IBM Plex Sans, sans-serif',
       'font-size': 17,
       'font-weight': 500,
@@ -66,38 +66,38 @@ const STYLE: cytoscape.StylesheetJson = [
       'text-margin-y': 6,
       'text-wrap': 'ellipsis',
       'text-max-width': '190px',
-      'text-outline-color': '#0f1c2b',
+      'text-outline-color': '#030b24',
       'text-outline-width': 3,
     },
   },
-  { selector: 'node:selected', style: { 'border-color': '#e8b04b', 'border-width': 3 } },
+  { selector: 'node:selected', style: { 'border-color': '#2f9bff', 'border-width': 3 } },
   {
     selector: 'edge',
     style: {
       width: (e: cytoscape.EdgeSingular) => Math.min(5, 1 + Math.log2(1 + (e.data('weight') as number))),
-      'line-color': '#3a5875',
+      'line-color': '#2a4a85',
       'curve-style': 'bezier',
       'target-arrow-shape': 'triangle',
-      'target-arrow-color': '#3a5875',
+      'target-arrow-color': '#2a4a85',
       'arrow-scale': 0.6,
     },
   },
   { selector: '.faded', style: { opacity: 0.18 } },
-  { selector: 'node.onpath', style: { 'border-color': '#e8b04b', 'border-width': 4, color: '#e8b04b' } },
+  { selector: 'node.onpath', style: { 'border-color': '#2f9bff', 'border-width': 4, color: '#2f9bff' } },
   {
     selector: 'edge.onpath',
     style: {
-      'line-color': '#e8b04b',
-      'target-arrow-color': '#e8b04b',
+      'line-color': '#2f9bff',
+      'target-arrow-color': '#2f9bff',
       width: 5,
       label: 'data(typeLabel)',
       'font-family': 'Tutuq, IBM Plex Sans, sans-serif',
       'font-size': 14,
-      color: '#e8b04b',
-      'text-outline-color': '#0f1c2b',
+      color: '#2f9bff',
+      'text-outline-color': '#030b24',
       'text-outline-width': 2,
       'text-rotation': 'autorotate',
-      'text-background-color': '#0f1c2b',
+      'text-background-color': '#030b24',
       'text-background-opacity': 0.9,
       'text-background-padding': '2px',
     },
@@ -114,11 +114,11 @@ async function withBanner(dataUrl: string): Promise<string> {
   canvas.width = img.width
   canvas.height = img.height + band
   const ctx = canvas.getContext('2d')!
-  ctx.fillStyle = '#0f1c2b'
+  ctx.fillStyle = '#030b24'
   ctx.fillRect(0, 0, canvas.width, canvas.height)
-  ctx.fillStyle = '#e8b04b'
+  ctx.fillStyle = '#2f9bff'
   ctx.fillRect(0, 0, canvas.width, band)
-  ctx.fillStyle = '#0f1c2b'
+  ctx.fillStyle = '#030b24'
   ctx.font = '600 22px "IBM Plex Sans Condensed", sans-serif'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
@@ -357,7 +357,7 @@ export function Graph() {
   const exportPng = async () => {
     const c = cy.current
     if (!c) return
-    const url = await withBanner(c.png({ full: true, scale: 2, bg: '#0f1c2b' }))
+    const url = await withBanner(c.png({ full: true, scale: 2, bg: '#030b24' }))
     const a = document.createElement('a')
     a.href = url
     a.download = 'semurg-graf-sintetik.png'

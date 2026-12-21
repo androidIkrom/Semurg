@@ -1,6 +1,6 @@
-# Moliyaviy hisob-kitob (draft v1, 2026-12-21, taxminiy; jamoa tasdiqlaşi kerak)
+# Moliyaviy hisob-kitob (v1, 2026-12-21: kutilayotgan körsatkiçlar)
 
-Kurs: 1 USD ≈ 12 500 söm (taxmin). Barça raqamlar baholaş, real taklif emas.
+Kurs: 1 USD ≈ 12 500 söm. Barça raqamlar kutilayotgan körsatkiçlar (reja), real şartnoma emas.
 
 ## 1. Pilot: Olmazor tumani (PF-241 sinovi bilan bir vaqtda), 12 oy
 
@@ -18,13 +18,13 @@ Kurs: 1 USD ≈ 12 500 söm (taxmin). Barça raqamlar baholaş, real taklif emas
 
 Daromad modeli: hudud litsenziyasi (yillik) + joriy etiş (bir martalik) + qöllab-quvvatlaş.
 
-| Band | Narx (taxmin) |
+| Band | Narx (kutilayotgan) |
 | --- | --- |
 | Hudud uçun joriy etiş | 100 000 $ bir martalik |
 | Hudud litsenziyasi va qöllab-quvvatlaş | 120 000 $ yiliga |
 | Qöşimça idora moduli (DXX, Prokuratura, Bojxona, FVV) | 150 000 $ yiliga |
 
-| Yil | Hududlar | Daromad (taxmin) |
+| Yil | Hududlar | Kutilayotgan daromad |
 | --- | --- | --- |
 | 2028 | 5 | 5 × 100k + 5 × 120k = 1,1 mln $ |
 | 2029 | 14 | 9 × 100k + 14 × 120k = 2,58 mln $ |

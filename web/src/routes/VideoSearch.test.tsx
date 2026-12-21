@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import { FixtureClient } from '../data/client'
@@ -113,7 +113,13 @@ describe('video search page', () => {
     Object.defineProperty(v, 'paused', { configurable: true, get: () => false })
     Object.defineProperty(v, 'currentTime', { configurable: true, get: () => 6.35, set: () => {} })
     v.pause = pause
-    fireEvent(v, new Event('timeupdate'))
+    // The player attaches its media listeners in a passive effect, which React may run a task after the
+    // heading is committed; keep sending the tick until the listener is there. Once the stop fires it
+    // disarms, so later ticks cannot pause again and the count below stays exact.
+    await waitFor(() => {
+      fireEvent(v, new Event('timeupdate'))
+      expect(pause).toHaveBeenCalled()
+    })
     expect(pause).toHaveBeenCalledTimes(1)
     expect(screen.getByText(`${V.track(1)} · 91%`)).toBeTruthy()
     // Played again: no second stop, and the box goes once past the hold.
